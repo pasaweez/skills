@@ -2,7 +2,7 @@
 
 ## Result, 2026-12-27
 
-**Not added.** The tenth man tied with the plain review on all four cases, and a tie is a fail.
+**Not added, and not settled.** The tenth man tied with the plain review on all four cases. Under the pass rule a tie is a fail, so the pattern stays out. The test is too small to show that the brief does not help.
 
 | Case | Plain review | Tenth man |
 |---|---|---|
@@ -18,9 +18,25 @@
 
 The reports are in `results/`, the grades are in `results/GRADES.md`, and `results/key.json` says which brief made which report. `make_briefs.py` holds both briefs.
 
-My reading: with a fresh agent, the files, and a rule that each objection needs proof, the order to disagree adds nothing here. Neither brief made the agent question what the spec asks for.
+## What this test can and cannot say
 
-Test it again when a real decision fails after a fresh reviewer agreed with it. Use that decision as a case.
+Checked against published advice on 2026-12-27, after the runs.
+
+| Part of the test | Advice | Match |
+|---|---|---|
+| Pass rule written before the runs | [Nosek et al. 2018](https://www.pnas.org/doi/10.1073/pnas.1708274114) (read only as search excerpts) | Yes |
+| Real cases, both wrong and kept decisions | [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) | Yes |
+| Each run starts clean | Same guide | Yes |
+| 4 cases | Same guide: "20-50 simple tasks drawn from real failures is a great start" | No |
+| 1 run for each case and brief | Same guide: "we run multiple trials to produce more consistent results" | No |
+| An Opus grader for Sonnet reports, with no human check of its grades | Same guide: "LLM-as-judge graders should be closely calibrated with human experts" | No |
+
+- Both briefs scored 0 of 2 hits, so the cases could not separate them. The hit rule may be too narrow: on `live-push`, both reports gave the right verdict for another reason.
+- The person who picked the cases and wrote the rule already knew how each decision ended.
+- The full idea was not tested. Every run used the same model, and no case started from several agents that agreed.
+- There was no run without a fresh agent or without the proof rule, so this test cannot say what those two add.
+
+Test it again when a real decision fails after a fresh reviewer agreed with it. Keep such decisions as cases.
 
 ## Question
 
@@ -52,6 +68,6 @@ Both briefs ask for at most 3 objections with file and line, allow "none found",
 
 ## Limits
 
-- One run per cell, so this can only say "worth a try" or "not worth it".
+- One run per cell. See "What this test can and cannot say".
 - "Kept" means kept for about a week, not proven right.
 - Both wrong decisions were "not needed yet". The test says nothing about wrong facts.
