@@ -32,7 +32,7 @@ Tested on macOS with Apple Silicon. Linux should work but is untested. Recording
 
 ### What `/pasaweez:readme` needs
 
-Pictures and clips of a web page need Node.js, `ffmpeg`, and Playwright. A terminal clip needs [VHS](https://github.com/charmbracelet/vhs). The text needs none of them.
+Pictures and clips of a web page need Node.js, `ffmpeg`, and Playwright. A terminal clip needs [VHS](https://github.com/charmbracelet/vhs). The text needs none of them. The skill has its own rules against AI-sounding text, so you need no other writing skill.
 
 The templates are in [skills/readme/assets/templates](skills/readme/assets/templates): web app, CLI or library, agent skill, starter, settings, service, device, and experiment.
 
@@ -54,6 +54,7 @@ Settings for each project live in `.debrief/` at the project root: `debrief.md`,
 
 ## Credits
 
+- The writing check of `/pasaweez:readme` uses rules from [humanizer](https://github.com/blader/humanizer), [no-ai-slop](https://github.com/petergyang/no-ai-slop), and [unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) (all MIT).
 - The checkpoint questions follow the approach of [Matt Pocock's grilling skill](https://github.com/mattpocock/skills) (MIT).
 - Minutes content follows ISO/IEC 29110-5-1-2 (Meeting Record).
 - The article ends with action items that each have an owner and a due date, as in [Atlassian's meeting notes guidance](https://www.atlassian.com/software/confluence/templates/meeting-notes): "Assigning a specific person and a due date to each task keeps work moving forward."

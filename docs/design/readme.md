@@ -49,6 +49,30 @@ Sonnet at medium effort, one run each.
 
 Not tested: writing with the other 7 templates, and the rules we added after these runs.
 
+## Writing check, added in 0.7.0
+
+The user wanted the rules inside this skill, so that it does not need other skills. An agent also cannot start `unslop`, because that skill has `disable-model-invocation: true`.
+
+We read [humanizer](https://github.com/blader/humanizer) 5.0.2 (26 patterns), [no-ai-slop](https://github.com/petergyang/no-ai-slop), and [unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) 0.15.42 on 2026-12-29. All three have an MIT license. Many rules are in two or three of them.
+
+| Topic | Decision | Why |
+|---|---|---|
+| Kept | Praise, stock words, "not X but Y", `-ing` endings, run-ups, closers, repeated headings, vague sources, bold labels, em dashes, and similar | They can all show up in a README. |
+| Kept from humanizer | The list of what an edit must not change | A style edit can break a number, a limit, or a "not tested". |
+| Added | History ("now supports") and a grep command | A README says how the project works today. A search finds the stock words in a second. |
+| Left out | Matching a personal voice, chat and letter style, rants, biographies | A README is reference text. |
+| Left out | Hyphenated pairs, repeated sentence openings, vague "associated with" | Rare in a README, or correct there. Lists of features often start the same way. |
+| Changed | Em dashes: none. The others allow a few. | The author's own rule. |
+
+### Tests, 2026-12-29
+
+Sonnet at medium effort, one run each, before the last changes to the wording.
+
+- **A bad README.** We wrote a 33-line README with stock AI phrases and 14 facts in it. The agent removed the phrases and kept all 14 facts. It was unsure about 4 rules, so we made them clearer.
+- **A good README.** On the README of Secretfill, the agent changed nothing.
+
+Not tested: a README in Thai, and the same task without the rules.
+
 ## Tests, 2026-12-25
 
 Claude Code 2.1.354, Sonnet at medium effort, in new sessions. This is a small sample. The sessions did not load the user's own `CLAUDE.md` or other plugins.
