@@ -2,6 +2,13 @@
 
 Make them with a script that stays in the project, so that the next update can make them again.
 
+| What you show | How |
+|---|---|
+| A web page | `record.mjs`, below |
+| A terminal, or an agent in a terminal | `demo.tape`, see [A terminal](#a-terminal) |
+| A device | Frames from the code that draws the screen, or a film of the real device made by the user. Say in the README which one it is. |
+| How the parts work together | A diagram, as a light and dark pair. Keep its source file in the repo. |
+
 ## Files
 
 Put everything in `docs/showcase/`, or where the project already keeps such files:
@@ -27,6 +34,14 @@ Put everything in `docs/showcase/`, or where the project already keeps such file
 - End on a screen like the first one, so that the loop has no hard jump.
 - Aim for 10 to 15 seconds and less than 3 MB. If it is larger, cut steps first.
 - Close first-use tips and messages before you record.
+
+## A terminal
+
+1. Copy [assets/demo.tape](../assets/demo.tape) into `docs/showcase/`. Change the commands and the size.
+2. Run `vhs docs/showcase/demo.tape` from the root of the project. It needs [VHS](https://github.com/charmbracelet/vhs) (`brew install vhs`).
+3. Use sample files. Check that no home path, user name, host name, or key is on the screen.
+
+VHS runs the commands for real, so use no command that changes data or costs money. An agent gives a different answer each time and can take minutes. For an agent, put the prompt and a part of the real result in the text, and make a clip only when the session takes less than a minute.
 
 ## Why the script stops the clock
 
