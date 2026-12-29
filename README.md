@@ -8,6 +8,7 @@ Claude Code skills for software engineers. They work in Thai and English. `debri
 | `/pasaweez:agent-patterns` | Picks how many agents a task needs and how they work together: one agent, a verifier, lanes, best of N, a council, or reviewers. Claude reads only the steps of the pattern it picks. |
 | `/pasaweez:prior-art` | Before you design or build: checks that you need it, then finds mature sources, local sources, and failures. Also sets the rules for research and quotes. |
 | `/pasaweez:readme` | Writes or updates a project's README. It picks one of 8 templates for the kind of repo, checks every claim against the code, and shows the project in use with pictures, a short GIF, a real example, and a prompt to copy. |
+| `/pasaweez:plain-writing` | Checks, simplifies, or writes a text in Thai or English and keeps its facts. You can set the language level and other limits. The default is CEFR A1-A2 plus technical terms. |
 
 ## Install
 
@@ -32,7 +33,7 @@ Tested on macOS with Apple Silicon. Linux should work but is untested. Recording
 
 ### What `/pasaweez:readme` needs
 
-Pictures and clips of a web page need Node.js, `ffmpeg`, and Playwright. A terminal clip needs [VHS](https://github.com/charmbracelet/vhs). The text needs none of them. The skill has its own rules against AI-sounding text, so you need no other writing skill.
+Pictures and clips of a web page need Node.js, `ffmpeg`, and Playwright. A terminal clip needs [VHS](https://github.com/charmbracelet/vhs). The text needs none of them. It checks the text with `/pasaweez:plain-writing`, which is in the same plugin.
 
 It has 8 [templates](skills/readme/assets/templates): web app, CLI or library, agent skill, starter, settings, service, device, and experiment. A template is a list of [components](skills/readme/assets/components), such as `install`, `clip`, and `prompt`. To make your own template, put the components you want in a Markdown file:
 
@@ -47,6 +48,18 @@ It has 8 [templates](skills/readme/assets/templates): web app, CLI or library, a
 ```
 
 `python3 skills/readme/scripts/build.py <your file>` prints the skeleton, and `--list` shows every component. The script needs Python 3 and no packages.
+
+### Use `/pasaweez:plain-writing`
+
+Say what you want in your own words, in Thai or English:
+
+```text
+/pasaweez:plain-writing docs/guide.md
+/pasaweez:plain-writing docs/guide.md at B1, at most 200 words, do not use the word "platform"
+/pasaweez:plain-writing ตรวจ docs/คู่มือ.md อย่างเดียว ไม่ต้องแก้
+```
+
+With no level, it uses A1-A2 and keeps technical terms such as `commit` and OAuth. The levels are our own reading of CEFR, and for Thai they are only a rough guide.
 
 ## How `/pasaweez:debrief` works
 
@@ -66,7 +79,7 @@ Settings for each project live in `.debrief/` at the project root: `debrief.md`,
 
 ## Credits
 
-- The writing check of `/pasaweez:readme` uses rules from [humanizer](https://github.com/blader/humanizer), [no-ai-slop](https://github.com/petergyang/no-ai-slop), and [unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) (all MIT).
+- `/pasaweez:plain-writing` uses rules from [humanizer](https://github.com/blader/humanizer), [no-ai-slop](https://github.com/petergyang/no-ai-slop), and [unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) (all MIT). Its sentence limits draw on [ASD-STE100](https://www.asd-ste100.org/) and [GOV.UK](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-language/).
 - The checkpoint questions follow the approach of [Matt Pocock's grilling skill](https://github.com/mattpocock/skills) (MIT).
 - Minutes content follows ISO/IEC 29110-5-1-2 (Meeting Record).
 - The article ends with action items that each have an owner and a due date, as in [Atlassian's meeting notes guidance](https://www.atlassian.com/software/confluence/templates/meeting-notes): "Assigning a specific person and a due date to each task keeps work moving forward."
