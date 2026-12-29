@@ -61,6 +61,8 @@ Not tested: a full README from a skeleton that the script made.
 
 ## Writing check, added in 0.7.0
 
+In 0.9.0 these rules moved to the `plain-writing` skill, and `readme` calls it. See [plain-writing.md](plain-writing.md).
+
 The user wanted the rules inside this skill, so that it does not need other skills. An agent also cannot start `unslop`, because that skill has `disable-model-invocation: true`.
 
 We read [humanizer](https://github.com/blader/humanizer) 5.0.2 (26 patterns), [no-ai-slop](https://github.com/petergyang/no-ai-slop), and [unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) 0.15.42 on 2026-12-29. All three have an MIT license. Many rules are in two or three of them.
