@@ -1,52 +1,21 @@
-# <name>
-
-<One line: what your agent can do after you install it.>
+{{title note="Say what the agent can do after you install it."}}
 
 | Skill | What it does |
 |---|---|
 | `/<plugin>:<skill>` | <Input, then result> |
 
-## Install
+{{install note="Commands to paste into the agent. Say what works without the optional programs."}}
 
-```text
-<commands to paste into the agent>
-```
+{{prompt heading="Try it" note="A real prompt that a user would type."}}
 
-<What it needs, such as programs or keys. What works without them.>
+{{example heading="What you get" note="The result of the prompt above, cut short. Say what you cut."}}
 
-## Try it
+{{actions heading="More prompts"}}
 
-Paste this into <agent>:
+{{how-it-works}}
 
-```text
-<A real prompt that a user would type, with a real kind of input>
-```
+{{data heading="What it can read, run, and send" note="Name each file it writes and each command or network call."}}
 
-You get:
+{{limits note="Say what you tested it on."}}
 
-<!-- The real result, cut short: a few lines, a picture of the file, or a clip of the session. Say what you cut. -->
-
-> <result>
-
-## More prompts
-
-| You want | Prompt |
-|---|---|
-| <Job> | `<prompt>` |
-
-## How it works
-
-1. <What the agent does first.>
-2. <Where it stops and asks you.>
-
-## What it can read, run, and send
-
-<!-- Each file it writes, each command or network call, and where data goes. -->
-
-## Limits
-
-- <When it does not help, and what you tested it on.>
-
-## License
-
-<License. Credit each source that you adapted.>
+{{license note="Credit each source that you adapted."}}

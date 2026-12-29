@@ -17,7 +17,7 @@ A good README lets a stranger see what the project does, try it, and trust what 
 
 1. Read the code, the package files, the CI, and the license. Run the project. Do not write from the old README or the spec, because both can be wrong.
 2. Write down the facts: what it does, for whom, the live link, how to run it, and what does not work.
-3. Pick one template, and read only that file. Fill it in. Leave out a part when there is nothing true to put in it, and remove every `<placeholder>` and `<!-- note -->`.
+3. Pick one template and build its skeleton. Fill it in. Leave out a part when there is nothing true to put in it, and remove every `<placeholder>` and `<!-- note -->`.
 4. Show the project in use, as described below. Open [references/showcase.md](references/showcase.md) when you make a picture or a clip, not before.
 5. Do the claim check, then the writing check.
 
@@ -27,35 +27,37 @@ Ask what the reader comes to do.
 
 | The reader wants to | Template |
 |---|---|
-| Open it in a browser and use it | [web-app](assets/templates/web-app.md) |
-| Run it in a terminal, or import it | [cli-library](assets/templates/cli-library.md) |
-| Install it into a coding agent: a skill, plugin, or MCP server | [agent-skill](assets/templates/agent-skill.md) |
-| Copy it to start their own project | [starter](assets/templates/starter.md) |
-| Set up a machine: dotfiles, editor or server settings | [settings](assets/templates/settings.md) |
-| Send it a request or a message: an API, bot, or GitHub Action | [service](assets/templates/service.md) |
-| Flash it to a board, or build the hardware | [device](assets/templates/device.md) |
-| Learn the answer to one question: a spike or benchmark | [experiment](assets/templates/experiment.md) |
+| Open it in a browser and use it | `web-app` |
+| Run it in a terminal, or import it | `cli-library` |
+| Install it into a coding agent: a skill, plugin, or MCP server | `agent-skill` |
+| Copy it to start their own project | `starter` |
+| Set up a machine: dotfiles, editor or server settings | `settings` |
+| Send it a request or a message: an API, bot, or GitHub Action | `service` |
+| Flash it to a board, or build the hardware | `device` |
+| Learn the answer to one question: a spike or benchmark | `experiment` |
 
 - When two fit, use the one that a reader can do with the least setup, such as a live site before a GitHub Action. Take a part from the other one if you need it.
 - An app that is not online yet keeps its template. Say its status in the first lines, and leave out the link.
 - A project that is only a spike so far is an experiment, until people can install it.
-- When none fits, use the table of parts below, in its order. Do not make a new template for one project.
+- When none fits, combine components yourself, as described below.
 
-| Part | What goes in it |
-|---|---|
-| Title and one line | What the user can do with it. Not the tech stack. |
-| Facts | Two or three short sentences: price, account, where the data goes |
-| Link | `**[Open Name](url)**`, only if the link works today |
-| Picture | The real app with sample content, as a light and dark pair. It links to the app. |
-| What you can do | One bullet for each real feature: what the user does, then what happens |
-| Clip | One main flow, 10 to 15 seconds, on a phone-size screen if the app works there |
-| Questions a careful user asks | Only when the project needs it. A tool that takes secrets needs "Is it safe to paste a secret here?". |
-| Known problems | The few that a normal user will meet, and a way around each. The rest belong in the issue tracker. |
-| Run it | The fewest commands that work from a fresh clone, and what must be installed first |
-| Files | A table of the paths a new reader needs, not every folder |
-| License | The license, and the source and license of each photo, font, and word list |
+### Build the skeleton
 
-The template sets the order. The table says what each part needs. Name a heading after the task when that is clearer, such as "Fill a `.env` file" instead of "What you can do".
+A template is a list of components, like a page in a frontend app. A component is one part of a README, such as `install` or `clip`. The script puts them together:
+
+```sh
+python3 <skill dir>/scripts/build.py web-app
+```
+
+Read its output, not the files in `assets/`. A note above each part says when to use the part and what goes in it. Name a heading after the task when that is clearer, such as "Fill a `.env` file" instead of "What it does".
+
+**When no template fits,** pick the components yourself, in the order that a reader needs them. `build.py --list` shows all of them. Change the headings in the output.
+
+```sh
+python3 <skill dir>/scripts/build.py title clip install example limits license
+```
+
+**When the user wants a template for more than one repo,** write a Markdown file with lines such as `{{install heading="Put it on the device" note="Build and flash."}}` and give its path to the script. `title`, `picture`, `clip`, and `diagram` have no heading, so they take only a `note`. Write a part as plain Markdown when only that template needs it. If the user owns this skill's repo, a new template goes in `assets/templates/`, and a part that a second template needs moves to `assets/components/`.
 
 ### Show it in use
 
