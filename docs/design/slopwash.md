@@ -1,6 +1,8 @@
-# Design of `plain-writing`
+# Design of `slopwash`
 
 Added in 0.9.0 on 2026-12-29. The rules started as the writing check of `readme` ([readme.md](readme.md)). The user asked for a separate skill that `readme` calls, for Thai and English, with a language level and other requirements that the user can set. The default is A1-A2 plus technical terms.
+
+The skill was named `plain-writing` in 0.9.0. In 0.10.0 the user chose `slopwash`, because the old name did not say that it removes AI slop. There is no alias, because 0.9.0 was out for less than a day.
 
 ## Decisions
 
@@ -36,7 +38,7 @@ Sonnet at medium effort, one run each, in new sessions without the user's own `C
 | A bad Thai guide, no level given | The filler and praise are gone. All 9 facts are kept, with "not tested" and the backup warning. |
 | A bad English guide, "B1, at most 90 words, no word platform" | 89 words, the word is gone, and all 10 facts are kept. |
 | A good Thai note | One repeated word removed. The rest did not change. |
-| "Update README.md so that it matches the project" | `readme` started `plain-writing` by itself. It also fixed a wrong default in the README. |
+| "Update README.md so that it matches the project" | `readme` started `slopwash` by itself. It also fixed a wrong default in the README. |
 | "ข้อความนี้อ่านยาก ช่วยปรับเป็น A2" | The skill started. |
 | "Fix the typo in typo.md" | The skill did not start. |
 

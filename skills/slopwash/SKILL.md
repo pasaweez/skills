@@ -1,12 +1,12 @@
 ---
-name: plain-writing
-description: Check, simplify, or write a text in Thai or English at a language level the user sets, without changing its facts. The default level is A1-A2 plus technical terms.
-when_to_use: The user asks to simplify a text, make it easy to read, check its writing, remove AI-sounding phrases, or set a language level or writing limits for it ("ตรวจภาษา", "เขียนให้อ่านง่าย", "ปรับเป็น A2", "ให้ไม่เหมือน AI เขียน"). Also when another skill asks for a writing check. Skip it for a typo, a translation with no level, code, and normal chat replies.
+name: slopwash
+description: Remove AI slop from a text in Thai or English and make it easy to read, at a language level the user sets, without changing its facts. The default level is A1-A2 plus technical terms.
+when_to_use: The user asks to simplify a text, make it easy to read, check its writing, remove AI slop or AI-sounding phrases, or set a language level or writing limits for it ("ตรวจภาษา", "เขียนให้อ่านง่าย", "ปรับเป็น A2", "ให้ไม่เหมือน AI เขียน", "ลบ ai slop"). Also when another skill asks for a writing check. Skip it for a typo, a translation with no level, code, and normal chat replies.
 ---
 
-# Plain writing
+# Slopwash
 
-Make a text easy to read for the people it is for. Keep every fact.
+Wash the AI slop out of a text, and make it easy to read for the people it is for. Keep every fact.
 
 ## Settings
 

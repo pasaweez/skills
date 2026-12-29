@@ -103,7 +103,7 @@ If the code is wrong and the README is right, do not hide it in the README. Tell
 
 ## Writing check
 
-Start the `pasaweez:plain-writing` skill on the README. If you cannot start it, read [../plain-writing/SKILL.md](../plain-writing/SKILL.md) and follow it. Give it the file, the job (after an **update**, only the lines you changed), the level and limits that the user or the project set, and the rules below. With no level, it uses its default.
+Start the `pasaweez:slopwash` skill on the README. If you cannot start it, read [../slopwash/SKILL.md](../slopwash/SKILL.md) and follow it. Give it the file, the job (after an **update**, only the lines you changed), the level and limits that the user or the project set, and the rules below. With no level, it uses its default.
 
 - Cut history, such as "now supports" or "was rewritten". Say how the project works today. Keep it only when the reader must act on it, such as a rename that breaks an old install.
 - Use a badge only when a reader acts on it.
