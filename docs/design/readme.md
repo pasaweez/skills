@@ -61,7 +61,7 @@ Not tested: a full README from a skeleton that the script made.
 
 ## Writing check, added in 0.7.0
 
-In 0.9.0 these rules moved to the `plain-writing` skill, and `readme` calls it. See [plain-writing.md](plain-writing.md).
+In 0.9.0 these rules moved to their own skill, now named `slopwash`, and `readme` calls it. See [slopwash.md](slopwash.md).
 
 The user wanted the rules inside this skill, so that it does not need other skills. An agent also cannot start `unslop`, because that skill has `disable-model-invocation: true`.
 
