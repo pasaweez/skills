@@ -25,11 +25,15 @@ The user asked for several templates, so that an agent can pick one for the kind
 | Topic | Decision | Why |
 |---|---|---|
 | Which kinds | 8 templates, one for each kind of repo that the author has today, plus the library half of `cli-library` | A template that nobody uses still needs updates. |
-| One file for each | Yes | The agent reads one template of 31 to 64 lines, not all of them. |
+| One file for each | Yes | The agent reads one skeleton, not all of them. |
 | How to pick | By what the reader comes to do, not by language or framework | A web app and an API can use the same framework and need different READMEs. |
 | Clip | When something moves or changes | See the counts below. The user prefers clips, and other projects use them less. |
 | Prompt | 5 lines or less, and long steps go in a file | A 100-line prompt in our dotfiles README was hard to keep up to date, and an old copy of it would be wrong. |
+| Components, added in 0.8.0 | A template calls shared parts by name, such as `{{install}}`. A part that only one template needs stays in that template. | The user asked for it, like components in a frontend app. License was in 6 templates and limits in 6, so one fix needed 6 edits. |
+| A build script | `build.py`, standard library only | The agent gets one skeleton with one command, and does not open up to 10 component files. A wrong name stops with an error. |
 | Update of an old README | It does not move to a template unless the user asks | An update should keep the words and the order that still work. |
+
+Two tools build a README from parts too. [andreasbm/readme](https://github.com/andreasbm/readme) has a `blueprint.md` with lines such as `{{ template:title }}`, and [readme.so](https://github.com/octokatherine/readme.so) lets people pick sections in an editor.
 
 We counted parts in 37 READMEs that we picked by hand, on 2026-12-29. A script looked for file names and links, so the counts are rough.
 
@@ -48,6 +52,12 @@ Sonnet at medium effort, one run each.
 - **Terminal clip.** `demo.tape` made a 2.6 second GIF of 7 KB with VHS on macOS.
 
 Not tested: writing with the other 7 templates, and the rules we added after these runs.
+
+### Test of the components, 2026-12-29
+
+One run, Sonnet at medium effort. We asked for a template for repos with a website and a GitHub Action, and for the skeleton of a GitHub profile page. The agent made both with the script and opened no file in `assets/`. It found two gaps in the script: a wrong file path gave a confusing error, and an indented `{{...}}` line stayed in the output. Both are fixed.
+
+Not tested: a full README from a skeleton that the script made.
 
 ## Writing check, added in 0.7.0
 

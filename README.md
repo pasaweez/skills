@@ -34,7 +34,19 @@ Tested on macOS with Apple Silicon. Linux should work but is untested. Recording
 
 Pictures and clips of a web page need Node.js, `ffmpeg`, and Playwright. A terminal clip needs [VHS](https://github.com/charmbracelet/vhs). The text needs none of them. The skill has its own rules against AI-sounding text, so you need no other writing skill.
 
-The templates are in [skills/readme/assets/templates](skills/readme/assets/templates): web app, CLI or library, agent skill, starter, settings, service, device, and experiment.
+It has 8 [templates](skills/readme/assets/templates): web app, CLI or library, agent skill, starter, settings, service, device, and experiment. A template is a list of [components](skills/readme/assets/components), such as `install`, `clip`, and `prompt`. To make your own template, put the components you want in a Markdown file:
+
+```text
+{{title}}
+
+{{clip note="Show the first run."}}
+
+{{install heading="Put it on the device"}}
+
+{{license}}
+```
+
+`python3 skills/readme/scripts/build.py <your file>` prints the skeleton, and `--list` shows every component. The script needs Python 3 and no packages.
 
 ## How `/pasaweez:debrief` works
 

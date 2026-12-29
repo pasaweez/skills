@@ -1,13 +1,8 @@
-# <Name>
+{{title note="Name the board."}}
 
-<One line: what the device does on the desk, and on which board.>
+{{clip note="Say if the frames come from code and not from a camera."}}
 
-<!-- Clip: the real screen or a film of the device. Say when the frames come from code and not from a camera. -->
-<img src="docs/showcase/<file>.gif" alt="<What moves, in order>">
-
-## What it does
-
-- <What happens, then what the device shows or plays.>
+{{features note="What happens, then what the device shows or plays."}}
 
 ## What you need
 
@@ -15,34 +10,16 @@
 |---|---|---|
 | <Board> | <Exact model> | <Use> |
 
-<!-- Wiring: a table of pins or a diagram, when you connect parts yourself. -->
+<Wiring, when the reader connects parts: a table of pins or a diagram.>
 
-## Put it on the device
+{{install heading="Put it on the device" note="Build and flash. Say what the first screen shows, and what to check if it does not."}}
 
-```sh
-<commands to build and flash>
-```
+{{actions note="Buttons and gestures."}}
 
-You see <the first screen> after <time>. If not, <the first thing to check>.
+{{how-it-works note="What runs on the device, what runs on the computer, and how they talk."}}
 
-## Use it
+{{limits note="Battery time, range, or a board you did not test."}}
 
-| Press or do | What happens |
-|---|---|
-| <Button A> | <Result> |
+{{run heading="Work on it" note="How to see a change without the device, if you can."}}
 
-## How it works
-
-<What runs on the device, what runs on the computer, and how they talk.>
-
-## Limits
-
-- <Battery time, range, or a board you did not test.>
-
-## Work on it
-
-<How to see a change without the device, if you can.>
-
-## Credits and license
-
-<License. Sounds, fonts, and drawings by other people.>
+{{license}}

@@ -1,40 +1,16 @@
-# <name>
-
-<One line: which settings, for which machines, and the tool that copies them.>
-
-- **To set up a new machine,** do [Before you start](#before-you-start), then give the [prompt](#prompt-for-an-agent) to your agent.
-- **To change something later,** see [Change a setting](#change-a-setting).
+{{title note="Say which settings, for which machines, and the tool that copies them."}}
 
 ## How it works
 
-<!-- Diagram: the way of one change, from the file you edit to the other machines. Say which steps are automatic. -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/how-it-works-dark.png">
-  <img src="docs/diagrams/how-it-works-light.png" width="600" alt="<The steps in order>">
-</picture>
+{{diagram note="The way of one change, from the file you edit to the other machines. Say which steps are automatic."}}
 
 ## Before you start
 
-<!-- Only the steps that need a person: a password, a sign-in, a permission. -->
+1. <A step that needs a person: a password, a sign-in, a permission.>
 
-1. <Step>
+{{prompt heading="Prompt for an agent" note="Set up a new machine. Keep the steps in docs/new-machine.md and link that page."}}
 
-## Prompt for an agent
-
-```text
-Set up this machine from <repo>. Read the guide: <command or link to docs/new-machine.md>
-Follow every step in order. Stop where it says STOP. Never print a secret.
-```
-
-The steps are in [docs/new-machine.md](docs/new-machine.md). You can also follow that page by hand.
-
-## Project structure
-
-```text
-<folders and files, one line each>
-```
-
-<!-- Explain file names that the tool gives a meaning to. -->
+{{structure note="Explain file names that the tool gives a meaning to."}}
 
 ## Change a setting
 
@@ -42,7 +18,7 @@ The steps are in [docs/new-machine.md](docs/new-machine.md). You can also follow
 
 ## Undo or stop it
 
-<How to go back, and how to turn off anything that runs by itself. What the first run overwrites.>
+<How to go back, and how to turn off what runs by itself. What the first run overwrites.>
 
 ## Keep out of this repo
 

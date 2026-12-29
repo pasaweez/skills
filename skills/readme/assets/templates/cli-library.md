@@ -1,64 +1,19 @@
-# <name>
+{{title}}
 
-<One line: what it does to what, such as "Cuts a scanned page into one image for each slip".>
+{{clip note="Type the main command, then show the result. A library with no output to watch has no clip."}}
 
-<!-- Clip for a command: type the main command, show the result. A library with no output to watch has no clip. -->
-<img src="docs/showcase/demo.gif" alt="<The command, then the result>">
+{{install}}
 
-## Install
+{{example note="The shortest example that does the real job."}}
 
-```sh
-<one command>
-```
+{{example heading="<A second job a user has>"}}
 
-<What must be installed first, with versions. The systems you tested.>
+{{prompt note="Install and use the tool to do a job."}}
 
-## Use it
+{{options}}
 
-<!-- The shortest example that does the real job. Copy the output from a real run. -->
+{{limits}}
 
-```<language>
-<command or code>
-```
+{{run heading="Work on it" note="Build and test."}}
 
-```text
-<its real output>
-```
-
-## Examples
-
-### <A second job a user has>
-
-```<language>
-<command or code>
-```
-
-## Ask an agent
-
-<!-- Only when an agent can do the job with this tool. -->
-
-```text
-<Install and use <name> to do <job> on <input>. Read <file with the details> first.>
-```
-
-## Options
-
-| Option | What it does | Default |
-|---|---|---|
-| `<option>` | <Effect> | `<value>` |
-
-<!-- More than about 10 options: link to a reference page instead. -->
-
-## Limits
-
-- <What it does not do, or when it gives a wrong result.>
-
-## Work on it
-
-```sh
-<commands to build and test from a fresh clone>
-```
-
-## License
-
-<License>
+{{license}}

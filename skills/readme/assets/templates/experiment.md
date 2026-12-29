@@ -1,12 +1,10 @@
-# <What you tested, such as "Lingui 6 in a Vite 8 app">
+{{title note="Name what you tested."}}
 
 Question: <one question that the experiment can answer>.
 
 Result: <the answer in one or two sentences, with the main number>.
 
 Date: <date>. Versions: <each tool that changes the result>.
-
-<!-- Picture: a chart or a screenshot, only when it shows the result faster than the table. -->
 
 ## What we measured
 
@@ -16,15 +14,9 @@ Date: <date>. Versions: <each tool that changes the result>.
 
 <How many runs, on which machine, and how much the numbers moved.>
 
-## Try it
+{{run heading="Try it" note="The commands give the same result."}}
 
-```sh
-<commands that give the same result from a fresh clone>
-```
-
-## What this does not show
-
-- <A case you did not test, or another reason for the result.>
+{{limits heading="What this does not show" note="A case you did not test, or another reason for the result."}}
 
 ## What we did with it
 
