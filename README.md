@@ -7,7 +7,7 @@ Claude Code skills for software engineers. They work in Thai and English. `debri
 | `/pasaweez:debrief` | Turns a meeting recording, notes, photos or an Excalidraw board into a speaker-separated transcript and an essay-style article with pictures and diagrams that ends with open questions and action items (PDF). On request it also writes a bullet summary and ISO/IEC 29110 meeting minutes (รายงานการประชุม) as PDF and .docx. |
 | `/pasaweez:agent-patterns` | Picks how many agents a task needs and how they work together: one agent, a verifier, lanes, best of N, a council, or reviewers. Claude reads only the steps of the pattern it picks. |
 | `/pasaweez:prior-art` | Before you design or build: checks that you need it, then finds mature sources, local sources, and failures. Also sets the rules for research and quotes. |
-| `/pasaweez:readme` | Writes or updates a project's README. It checks every claim against the code, and records light and dark pictures and a short GIF of the app with a script that stays in your repo. |
+| `/pasaweez:readme` | Writes or updates a project's README. It picks one of 8 templates for the kind of repo, checks every claim against the code, and shows the project in use with pictures, a short GIF, a real example, and a prompt to copy. |
 
 ## Install
 
@@ -32,7 +32,9 @@ Tested on macOS with Apple Silicon. Linux should work but is untested. Recording
 
 ### What `/pasaweez:readme` needs
 
-The pictures and the clip need Node.js, `ffmpeg`, and Playwright. The text needs none of them.
+Pictures and clips of a web page need Node.js, `ffmpeg`, and Playwright. A terminal clip needs [VHS](https://github.com/charmbracelet/vhs). The text needs none of them.
+
+The templates are in [skills/readme/assets/templates](skills/readme/assets/templates): web app, CLI or library, agent skill, starter, settings, service, device, and experiment.
 
 ## How `/pasaweez:debrief` works
 

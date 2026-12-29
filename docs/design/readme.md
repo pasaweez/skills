@@ -18,6 +18,37 @@ Added in 0.5.0. It turns the way we wrote the READMEs of [Inlay](https://github.
 
 We looked at 28 READMEs of visual web apps, picked by hand or by search. 5 of them use a clip. In a set of 10 of them, 8 have a picture and 8 link the app before the first heading. So the picture and the link have more support than the clip.
 
+## Templates, added in 0.6.0
+
+The user asked for several templates, so that an agent can pick one for the kind of repo, and for a clip, a prompt, and a usage example, because they make a project feel alive.
+
+| Topic | Decision | Why |
+|---|---|---|
+| Which kinds | 8 templates, one for each kind of repo that the author has today, plus the library half of `cli-library` | A template that nobody uses still needs updates. |
+| One file for each | Yes | The agent reads one template of 31 to 64 lines, not all of them. |
+| How to pick | By what the reader comes to do, not by language or framework | A web app and an API can use the same framework and need different READMEs. |
+| Clip | When something moves or changes | See the counts below. The user prefers clips, and other projects use them less. |
+| Prompt | 5 lines or less, and long steps go in a file | A 100-line prompt in our dotfiles README was hard to keep up to date, and an old copy of it would be wrong. |
+| Update of an old README | It does not move to a template unless the user asks | An update should keep the words and the order that still work. |
+
+We counted parts in 37 READMEs that we picked by hand, on 2026-12-29. A script looked for file names and links, so the counts are rough.
+
+- 30 have a picture. Many of these are only logos or badges.
+- 3 have a GIF. 10 have a GIF, a video, or a link to one.
+- 30 have a code block.
+
+So an example has the most support. The clip and the prompt are mostly the choice of the user. We did not find a source that compares READMEs with and without a clip.
+
+### Tests, 2026-12-29
+
+Sonnet at medium effort, one run each.
+
+- **Pick.** An agent read only the section "Pick a template" and looked at 16 projects of the author. It gave 15 the template we expected. It said that none fits the 16th, a GitHub profile page, and we agree. It was unsure about 3, so we added the rules under the table.
+- **Write.** An agent wrote a README for a copy of [loam](https://github.com/pasaweez/loam) without its README. It picked `agent-skill`, added prompts and an example, and made no clip, because an agent session is long and could show private paths. It took 2 minutes.
+- **Terminal clip.** `demo.tape` made a 2.6 second GIF of 7 KB with VHS on macOS.
+
+Not tested: writing with the other 7 templates, and the rules we added after these runs.
+
 ## Tests, 2026-12-25
 
 Claude Code 2.1.354, Sonnet at medium effort, in new sessions. This is a small sample. The sessions did not load the user's own `CLAUDE.md` or other plugins.
