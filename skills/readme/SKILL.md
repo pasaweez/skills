@@ -101,13 +101,11 @@ If the code is wrong and the README is right, do not hide it in the README. Tell
 
 ## Writing check
 
-- Write whole sentences that say who does what. "Inlay shrinks the sheet to fit" is clearer than "Margins stay even".
-- Say what it does or give the number. Cut a sentence that could be in the README of another project.
-- Use no "powerful", "seamless", "simple", or "blazing fast". Use no emoji headings.
+- Open [references/writing.md](references/writing.md) and do its check. It has the rules, so you need no other writing skill.
 - Use a badge only when a reader acts on it.
 - The alt text says what the picture shows, and for a clip, each step.
 - Write no private paths, names, keys, or customer data, in the text or in the pictures.
-- Then run the writing checks that the user's `CLAUDE.md` names. If you cannot start one, read its file and apply its rules. If you cannot do that, report it as not run.
+- If the user's `CLAUDE.md` asks for one more writing check, run it too. If you cannot start it, report it as not run.
 
 ## Finish
 
