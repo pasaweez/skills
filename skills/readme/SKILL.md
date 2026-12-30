@@ -69,6 +69,8 @@ The first picture of a README is the **product showcase**, and it moves. A visit
 
 "The page stands still" is not a reason: use the app, and record that. A logo, a badge, or a banner is not a showcase. Do not put a still picture above it.
 
+**Tell what the project does for the user, not what its settings can do.** The clip is a short story: the user has a need, does the main step, and gets the result in the place where they use it, such as the lock screen, the printed page, or the chat. Changing a color or a layout is a feature. Leave it out, or put it lower on the page. If the result comes with time, let the time pass in the clip. Before you record, write one sentence: "After this clip, the visitor knows that they can ___." When it names a setting, pick another story.
+
 The showcase must be true today. Check an old promo video or mockup against the code before you use it.
 
 When people can open the project at a public address, in any template, put one bold link on its own line just above the showcase, and link the showcase to the same address: `**[Open <Name>](<live link>)**`. Name the project, not the address. Open the link first to check that it works. Leave it out when nothing is online.
