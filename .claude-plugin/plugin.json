@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "pasaweez",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Claude Code skills for software engineers. Thai-first, works in English. debrief turns a meeting recording, notes, or boards into a transcript and an essay-style article. agent-patterns picks how many agents a task needs. prior-art finds evidence before you design or build. readme writes or updates a README from a template for its kind of repo and checks every claim against the code. slopwash removes AI slop from a text in Thai or English and makes it easy to read at a language level you set. token-audit shows where Claude Code tokens go and tests changes that use fewer.",
   "author": { "name": "pasaweez", "url": "https://github.com/pasaweez" },
   "repository": "https://github.com/pasaweez/skills",
