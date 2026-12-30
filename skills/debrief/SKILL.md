@@ -23,6 +23,7 @@ Make these files for a meeting, each named `<DDMMYYYYNN>_<topic>_<type>`. By def
 - **Copy inputs into `record/`. Never move or delete the originals.**
 - **Personal data stays local.** Never upload recordings or transcripts to an external service. Mask ID and account numbers in transcripts.
 - **Don't edit signed minutes.** If minutes were already signed or confirmed by the customer, put corrections in a note for the next meeting.
+- **Doubt each output before you go on.** Is it right, and is something missing? Check it against the recording, the transcript, or the notes, not from memory. Fix what is weak, and mark what you cannot settle as open.
 
 ## Steps
 1. **Config.** If `.debrief/debrief.md` is missing in the project root, set it up (`references/config.md`). Read `.debrief/people.md` and `.debrief/glossary.md`.

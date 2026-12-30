@@ -57,6 +57,7 @@ Skip the test only when the change cannot affect results, such as a plugin that 
 4. **Run old and new** in turn, with the same model and effort. Give each run a new session and its own clean copy of the files, so that it cannot change the user's real files. `claude -p --output-format json` reports the tokens and the cost of a run.
 5. **Check results** with a script when you can. If a model must judge, do not tell it which version it judges. First give the check one wrong answer, to see that it fails.
 6. **Read the result:** correct answers, tokens for each correct answer, and spread, for old and new. With 4 of 4 correct, a version can still fail about half of the time. So say "no difference found in 4 runs", not "just as good".
+7. **Doubt a good result:** can something other than your change explain it, such as the cache, an easier case, or a check that is too weak? Look at the runs before you trust the number.
 
 ## 4. Change, and look again
 
