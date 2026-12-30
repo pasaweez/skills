@@ -25,6 +25,10 @@ when_to_use: The user asks to design, plan, or build something, add a feature, w
 7. Write the shared pattern and the differences. Build from it. If you do something different, say why.
 8. Take the pattern, not the work. Copy code, text, or images only when the license allows it, and credit it.
 
+## Doubt your work first
+
+Before you report or build, ask what would show that your pick is wrong, and look for it. Do the sources say what you wrote? Do they fit this project? Is there a simpler way? If the answer changes the pick, change it and check once more. Report what is still open.
+
 ## How to research
 
 - Use the cheapest model: haiku fetches, sonnet sums up, opus judges.

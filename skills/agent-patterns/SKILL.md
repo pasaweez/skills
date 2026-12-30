@@ -28,4 +28,5 @@ A big task can use several patterns in turn: council, then lanes, then reviewers
 - Start agents with the `Agent` tool, unless the pattern file names another. Start parallel ones in one message. Use a workflow script only when the user asks for one.
 - If an agent fails, go on without it and say so. In Lanes, run that lane again with a stronger model.
 - Check each result yourself before you use it.
+- Doubt a result that looks good, also when all agents agree: is it right, and what did nobody check? Settle it with a file, a source, or a run, not with a vote.
 - Run another round only for a named problem that is still open. After 2 rounds, stop and report what is open.

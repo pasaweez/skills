@@ -111,6 +111,10 @@ Start the `pasaweez:slopwash` skill on the README. If you cannot start it, read 
 - Write no private paths, names, keys, or customer data, in the text or in the pictures.
 - If the user's `CLAUDE.md` asks for one more writing check, run it too. If you cannot start it, report it as not run.
 
+## Doubt your work first
+
+Read the page once as a person who sees the project for the first time. Can they tell what it is, and can they start it? What is wrong, missing, or not needed? Check the answer against the code or the page, fix it, and look at that part once more.
+
 ## Finish
 
 Look at the page as GitHub shows it, on the branch, in light and dark. If you may not push, report this as not checked. Then report:

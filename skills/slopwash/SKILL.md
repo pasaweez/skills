@@ -67,6 +67,7 @@ CEFR levels describe what a person can do, not a text. This table is our own rea
 4. Edit the text with the shared rules, the language file, and the level.
 5. Compare the new text with your list. Every item must still be there, with the same strength.
 6. Read the new text once more as the reader. Fix a place that you must read twice or that sounds like a machine.
+7. Doubt your own edits: is each one better than the old line, or only different? Put the old line back when you cannot say why the new one is better.
 
 Edit a file in place. For text in the chat, give the new text first. Then report in a few lines: the level, what you changed, and each place where a fact or a requirement stopped you. If nothing needed a change, say so.
 
