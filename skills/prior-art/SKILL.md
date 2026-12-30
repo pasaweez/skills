@@ -22,12 +22,21 @@ when_to_use: The user asks to design, plan, or build something, add a feature, w
 4. Find failures: post-mortems, incidents, removed features, and why they failed.
 5. Date each source. Check that it is still current.
 6. For UI, take screenshots into a folder that git ignores, such as `scratch/`.
-7. Write the shared pattern and the differences. Build from it. If you do something different, say why.
+7. Write the shared pattern and the differences. Design from it. If you do something different, say why.
 8. Take the pattern, not the work. Copy code, text, or images only when the license allows it, and credit it.
 
 ## Doubt your work first
 
 Before you report or build, ask what would show that your pick is wrong, and look for it. Do the sources say what you wrote? Do they fit this project? Is there a simpler way? If the answer changes the pick, change it and check once more. Report what is still open.
+
+## Agree before you build
+
+When the work adds or changes structure, such as a feature, service, data model, or process, end with these two parts. Skip them for research only and for a small fix.
+
+1. **Concept**, one page at most: the problem and who has it, the idea, how the system does it today, where this differs and why, which source supports it, and what is left out.
+2. **Structure**: the parts, the data, the interfaces between them, where the files go, and how to undo it.
+
+Send both with your pick for each open question, then stop. Build after the user agrees. If the user already said to finish without them, write both down and go on, but still wait before a step that is hard to undo. A subagent returns both to its caller and does not wait.
 
 ## How to research
 
