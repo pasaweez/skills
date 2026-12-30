@@ -15,7 +15,7 @@ Make them with a script that stays in the project, so that the next update can m
 Put everything in `docs/showcase/`, or where the project already keeps such files:
 
 - `<screen>-light.png` and `<screen>-dark.png`: 1200 × 760, at 2x
-- `<flow>.gif`: 390 px wide for a phone, 800 to 1000 px for a computer or a terminal
+- `<flow>.gif`: 390 px wide for a phone, recorded at 800 to 1000 px for a computer or a terminal, and shown with `width="800"`
 - `record.mjs`: the script
 - `README.md`: only when there is sample content by other people. Write its source, author, and license.
 
@@ -32,7 +32,7 @@ Put everything in `docs/showcase/`, or where the project already keeps such file
 
 - Show the main task from start to result. Something must change in the first 2 seconds. Do not start with a title or a loading screen.
 - Stop for 1 to 2 seconds after each result, so that people can read it.
-- End on a screen like the first one, so that the loop has no hard jump.
+- End on a screen like the first one, so that the loop has no hard jump. A terminal clip ends on its result: hold it for 2 seconds or more.
 - Aim for 10 to 15 seconds and less than 3 MB. If it is larger, cut steps first, then use 12 frames a second. A scene full of detail, such as a map or photos, can be 5 times smaller as an animated WebP. GitHub plays it too.
 - Close first-use tips and messages before you record.
 

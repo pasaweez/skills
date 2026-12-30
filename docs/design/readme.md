@@ -75,7 +75,7 @@ This is the user's choice. The counts above did not change: most READMEs we look
 
 We used the rule on the 14 public repos of the author on 2026-12-30. 3 already opened with a GIF, 4 had a clip lower on the page, and 7 needed a new one: 4 recordings of the real thing, a chat drawn in code with the bot's real replies, and 2 animated diagrams. An old promo video of one project showed a button that the code no longer has, so the skill now says to check it.
 
-Not tested: a new session that writes a README with this version of the skill.
+One test, with a Sonnet subagent at medium effort on a small Python command line tool with no README: it picked `cli-library` and opened the page with an 11.6 second terminal GIF of 52 KB. It found two unclear lines about the width and the end of a terminal clip, and both are fixed. Not tested: an update of an old README, and the other 7 templates.
 
 ## Writing check, added in 0.7.0
 
