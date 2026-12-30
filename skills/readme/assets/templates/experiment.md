@@ -4,6 +4,8 @@ Question: <one question that the experiment can answer>.
 
 Result: <the answer in one or two sentences, with the main number>.
 
+{{showcase note="The run that gives the result, in a terminal or on a screen."}}
+
 Date: <date>. Versions: <each tool that changes the result>.
 
 ## What we measured

@@ -1,6 +1,6 @@
 {{title note="Name the board."}}
 
-{{clip note="Say if the frames come from code and not from a camera."}}
+{{showcase note="Say if the frames come from code and not from a camera."}}
 
 {{features note="What happens, then what the device shows or plays."}}
 

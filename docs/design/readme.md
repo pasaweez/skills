@@ -59,6 +59,24 @@ One run, Sonnet at medium effort. We asked for a template for repos with a websi
 
 Not tested: a full README from a skeleton that the script made.
 
+## Product showcase, added in 0.14.0
+
+The user asked that the first picture of every README moves, as a video or a GIF, and that a diagram or a still picture is only for when that cannot be done. The reason: people who open the repo, or the project in his [portfolio](https://github.com/pasaweez/portfolio), understand a moving picture faster.
+
+| Topic | Decision | Why |
+|---|---|---|
+| Place | Above the first `##` heading, before any still picture | Before, the web app template had a still picture first and the clip lower. |
+| When it cannot be recorded | An animated diagram, then a still one | An agent session takes minutes and can show private data. |
+| `animate.mjs` | Draws an HTML page frame by frame | loam and this repo both need it today. |
+| Component `clip` | Renamed to `showcase` | One name for one part. A template of your own that calls `{{clip}}` must change to `{{showcase}}`. |
+| Update of an old README | Moves or makes the showcase without asking | It is the one exception to "keep the order". |
+
+This is the user's choice. The counts above did not change: most READMEs we looked at have no clip, and we found no source that compares the two.
+
+We used the rule on the 14 public repos of the author on 2026-12-30. 3 already opened with a GIF, 4 had a clip lower on the page, and 7 needed a new one: 4 recordings of the real thing, a chat drawn in code with the bot's real replies, and 2 animated diagrams. An old promo video of one project showed a button that the code no longer has, so the skill now says to check it.
+
+Not tested: a new session that writes a README with this version of the skill.
+
 ## Writing check, added in 0.7.0
 
 In 0.9.0 these rules moved to their own skill, now named `slopwash`, and `readme` calls it. See [slopwash.md](slopwash.md).
