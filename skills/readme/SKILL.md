@@ -71,6 +71,8 @@ The first picture of a README is the **product showcase**, and it moves. A visit
 
 The showcase must be true today. Check an old promo video or mockup against the code before you use it.
 
+When people can open the project at a public address, in any template, put one bold link on its own line just above the showcase, and link the showcase to the same address: `**[Open <Name>](<live link>)**`. Name the project, not the address. Open the link first to check that it works. Leave it out when nothing is online.
+
 ### Show it in use
 
 A reader should see the project work before they install it. Use each of these that fits:
@@ -92,7 +94,7 @@ Rules for a prompt:
 2. Do the claim check on the whole README, not only on the parts that changed. A claim can be wrong from its first day.
 3. Add only what changes whether or how a visitor uses the project. A README is not a list of every feature, bug, and document. Remove what is gone. A fixed bug leaves "Known problems".
 4. Keep the words that are still right. Do not rewrite the page, change its order, or move it to a template unless the user asks. If it has no example or prompt and one would fit, offer it in the report.
-5. The product showcase is the exception to step 4. If the first picture does not move, move a clip that is lower on the page to the top, or make one.
+5. The product showcase and its "Open" link are the exception to step 4. If the first picture does not move, move a clip that is lower on the page to the top, or make one. Add the "Open" link too when the project is online.
 6. Look at each picture and the clip next to the running app. Make them again only when the look or the flow changed, with the project's own script if it has one. Then fix the alt text.
 7. Do the writing check on the lines you changed.
 

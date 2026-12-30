@@ -68,6 +68,7 @@ The user asked that the first picture of every README moves, as a video or a GIF
 | Place | Above the first `##` heading, before any still picture | Before, the web app template had a still picture first and the clip lower. |
 | When it cannot be recorded | An animated diagram, then a still one | An agent session takes minutes and can show private data. |
 | `animate.mjs` | Draws an HTML page frame by frame | loam and this repo both need it today. |
+| "Open" link, added in 0.14.1 | One bold line above the showcase, for every project that is online | The user finds that a link such as "Open Inlay" makes people want to click. Before, only the web app template had it. |
 | Component `clip` | Renamed to `showcase` | One name for one part. A template of your own that calls `{{clip}}` must change to `{{showcase}}`. |
 | Update of an old README | Moves or makes the showcase without asking | It is the one exception to "keep the order". |
 
