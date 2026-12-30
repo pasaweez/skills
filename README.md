@@ -9,6 +9,7 @@ Claude Code skills for software engineers. They work in Thai and English. `debri
 | `/pasaweez:prior-art` | Before you design or build: checks that you need it, then finds mature sources, local sources, and failures. Also sets the rules for research and quotes. |
 | `/pasaweez:readme` | Writes or updates a project's README. It picks one of 8 templates for the kind of repo, checks every claim against the code, and shows the project in use with pictures, a short GIF, a real example, and a prompt to copy. |
 | `/pasaweez:slopwash` | Removes AI slop from a text in Thai or English, makes it easy to read, and keeps its facts. You can set the language level and other limits. The default is CEFR A1-A2 plus technical terms. |
+| `/pasaweez:token-audit` | Shows where your Claude Code tokens go, from the logs on your computer. Then it helps you test one change at a time, and keep it only if the results are still right. |
 
 ## Install
 
@@ -60,6 +61,22 @@ Say what you want in your own words, in Thai or English:
 ```
 
 With no level, it uses A1-A2 and keeps technical terms such as `commit` and OAuth. The levels are our own reading of CEFR, and for Thai they are only a rough guide.
+
+### Use `/pasaweez:token-audit`
+
+```text
+/pasaweez:token-audit
+/pasaweez:token-audit last 30 days, only my-app
+/pasaweez:token-audit ทำไมอาทิตย์นี้ใช้ token เยอะ
+```
+
+You can also run only the script. It needs Python 3 and no packages, sends nothing, and changes nothing:
+
+```sh
+python3 skills/token-audit/scripts/audit.py --days 7
+```
+
+It counts in USD at API list prices, so that cheap and expensive tokens can be compared. This is not your bill. The output has the names of your project folders, but no text from your chats. It is tested on macOS only.
 
 ## How `/pasaweez:debrief` works
 
