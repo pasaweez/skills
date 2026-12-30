@@ -1,5 +1,7 @@
 {{title note="Say which settings, for which machines, and the tool that copies them."}}
 
+{{showcase note="One command in a terminal, or the way of one change as an animated diagram."}}
+
 ## How it works
 
 {{diagram note="The way of one change, from the file you edit to the other machines. Say which steps are automatic."}}

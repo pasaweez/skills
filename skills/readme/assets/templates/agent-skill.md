@@ -1,5 +1,7 @@
 {{title note="Say what the agent can do after you install it."}}
 
+{{showcase note="What the user types, then what they get. A session is often too long to record, so use an animated diagram and say so."}}
+
 | Skill | What it does |
 |---|---|
 | `/<plugin>:<skill>` | <Input, then result> |

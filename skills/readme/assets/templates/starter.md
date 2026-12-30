@@ -1,6 +1,6 @@
 {{title note="Say what kind of project you start with it."}}
 
-{{picture note="The running app."}}
+{{showcase note="The running app."}}
 
 {{features heading="What you get" note="Name the tool that each part uses."}}
 

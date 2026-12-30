@@ -1,6 +1,6 @@
 {{title}}
 
-{{clip note="Type the main command, then show the result. A library with no output to watch has no clip."}}
+{{showcase note="Type the main command, then show the result. For a library, run the shortest example."}}
 
 {{install}}
 

@@ -1,6 +1,6 @@
 {{title}}
 
-{{clip note="A chat with a bot, or a workflow run. An API without a screen has none."}}
+{{showcase note="A chat with a bot, or a workflow run. For an API, a request and its answer in a terminal."}}
 
 {{example heading="Try it" note="A real request and its answer. For a bot, a message. For a GitHub Action, a workflow file."}}
 
