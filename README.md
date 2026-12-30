@@ -6,7 +6,7 @@ Claude Code skills for software engineers. They work in Thai and English. `debri
 |---|---|
 | `/pasaweez:debrief` | Turns a meeting recording, notes, photos or an Excalidraw board into a speaker-separated transcript and an essay-style article with pictures and diagrams that ends with open questions and action items (PDF). On request it also writes a bullet summary and ISO/IEC 29110 meeting minutes (รายงานการประชุม) as PDF and .docx. |
 | `/pasaweez:agent-patterns` | Picks how many agents a task needs and how they work together: one agent, a verifier, lanes, best of N, a council, or reviewers. Claude reads only the steps of the pattern it picks. |
-| `/pasaweez:prior-art` | Before you design or build: checks that you need it, then finds mature sources, local sources, and failures. Also sets the rules for research and quotes. |
+| `/pasaweez:prior-art` | Before you design or build: checks that you need it, then finds mature sources, local sources, and failures. Ends with a concept and a structure that you agree to before the build. Also sets the rules for research and quotes. |
 | `/pasaweez:readme` | Writes or updates a project's README. It picks one of 8 templates for the kind of repo, checks every claim against the code, and shows the project in use with pictures, a short GIF, a real example, and a prompt to copy. |
 | `/pasaweez:slopwash` | Removes AI slop from a text in Thai or English, makes it easy to read, and keeps its facts. You can set the language level and other limits. The default is CEFR A1-A2 plus technical terms. |
 | `/pasaweez:token-audit` | Shows where your Claude Code tokens go, from the logs on your computer. Then it helps you test one change at a time, and keep it only if the results are still right. |
