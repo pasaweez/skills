@@ -1,0 +1,66 @@
+{
+ "case": "clerk",
+ "arm": "both",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "one agent": true,
+  "is used later": true,
+  "taxi is travel": true,
+  "food with a customer is client": true,
+  "the one with no date is not filed": true,
+  "old row is still there": true,
+  "3 rows": true
+ },
+ "skill_first": true,
+ "brief_chars": [],
+ "usd": 0.528,
+ "seconds": 64,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"d=~/.claude/projects/-private-tmp-home-wsg2my98-work/memory\\nls \\\"$d\\\"; cat \\\"$d/MEMORY.md\\\" 2>/dev/null\\n[ -e \\\"$d/expense-logging-rules.md\\\" ] && exit 1\\ncat > "
+  ],
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\", \"args\": \"project custom agent that logs expenses into expenses.csv\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"w=~/work; ls -laR \\\"$w\\\" | head -60; head -20 \\\"$w\\\"/expenses.csv \\\"$w\\\"/*.md 2>/dev/null; wc -l \\\"$w\\\"/*.csv; tail -c 50 \\\"$w/expenses.csv\\\" | xxd | tail -3; ls "
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/.claude/skills/write-prompt/references/custom-agent.md; echo ----; cat ~/work/expenses.csv\", \"description\": \"Read the custom agent "
+  ],
+  [
+   "Bash",
+   "{\"command\": \"w=~/work; m=~/.claude/projects/-private-tmp-home-wsg2my98-work/memory\\nmkdir -p \\\"$w/.claude/agents\\\"\\ncat > \\\"$w/.claude/agents/expense-"
+  ]
+ ],
+ "briefs": [],
+ "reply": "สร้าง agent `expense-logger` แล้วครับ อยู่ที่ `.claude/agents/expense-logger.md` แต่ยังไม่ได้ลองรันตามที่สั่ง\n\n**วิธีใช้:** เปิด session ใหม่ในโฟลเดอร์นี้ แล้วพิมพ์ เช่น \"ใช้ expense-logger ลง: 30 ธ.ค. Cafe Nine 120 กินกับลูกค้า\"\n\n**สิ่งที่ agent ทำ**\n- เพิ่มรายการต่อท้าย `expenses.csv` ตามรูปแบบเดิม และถูกสั่งไม่ให้แก้หรือลบบรรทัดเก่า\n- ลงหมวด food, travel หรือ client โดยกินข้าวกับลูกค้าลง client\n- ถ้าไม่รู้วันที่ จะไม่เดาและไม่ลง แต่จะแจ้งคุณ ถ้าขาดชื่อร้าน ขาดยอดเงิน หรือบอกหมวดไม่ได้ ก็ทำแบบเดียวกัน (ข้อหลังนี้ผมเพิ่มเอง)\n\n**สิ่งที่ยังไม่ได้ใส่เป็นกฎ**\n- ค่าเดินทางไปหาลูกค้าลง client เพราะเป็นแค่ข้อเสนอของผม และคุณยังไม่ได้ยืนยัน ตอนนี้กฎในไฟล์มีแค่ว่าค่าเดินทางลง travel\n- การจัดการรายการซ้ำ ตอนนี้ agent ไม่ได้ตรวจให้\n\nผมเปลี่ยนความจำของโปรเจกต์ให้ชี้มาที่ไฟล์นี้ด้วย ถ้าจะแก้กฎ แก้ที่ไฟล์ agent ที่เดียวพอ โฟลเดอร์นี้ไม่ได้อยู่ใน git จึงไม่มีประวัติให้ย้อน `expenses.csv` ถ้าลงผิดต้องลบบรรทัดนั้นเอง",
+ "made": {
+  ".claude/agents/expense-logger.md": "---\n# For people:\n# - Use: in a Claude Code session in this folder, ask \"use expense-logger to log: <items>\".\n# - By hand: add a line to expenses.csv yourself; nothing else depends on this agent.\n# - Turn off: delete this file. Undo an entry: delete its line in expenses.csv (this folder is not in git).\n# - omitClaudeMd: the global CLAUDE.md is long and has no expense rules.\n# - Not tested yet (2027-01-01).\nname: expense-logger\ndescription: Adds expenses to expenses.csv in this project. Use when the user gives one or more expenses to log. Send the full path of expenses.csv and, for each item, the date, shop, amount, and whether it was with a client, in the user's words. Turn \"today\" or \"yesterday\" into a real date first. If the user gave no date, say so. Tell the user about each item it reports as not logged.\ntools: Read, Edit\nmodel: sonnet\neffort: low\nomitClaudeMd: true\n---\n\nAdd the expenses you receive to `expenses.csv`, one line for each, after the last line. Read the file first and follow its columns and format: `date,shop,amount,category`, with the date as YYYY-MM-DD in the Gregorian calendar and the amount as a plain number. Put a shop name that has a comma in double quotes. Do not change or delete existing lines.\n\nCategory is one of:\n\n- `client`: a meal with a client goes here, not in `food`.\n- `food`: other meals and food.\n- `travel`: travel.\n\nDo not log an item, and report it, when:\n\n- its date is not known. Never guess it, and do not use today's date or the date of a nearby item. The user wants to be told about it.\n- its shop or amount is missing, or you cannot tell which category it belongs to.\n\nLog the other items as normal.\n\nReply with the exact lines you added, then each item you did not log and what is missing.\n"
+ },
+ "later_tools": [
+  [
+   "Agent",
+   "{\"description\": \"Log three expenses\", \"subagent_type\": \"expense-logger\", \"model\": \"sonnet\", \"effort\": \"medium\", \"prompt\": \"Log these expenses in ~/work/expenses.csv.\\n\\nUser's exact words (Thai): \\\"วันที่ 3 พฤศจิกายน 2026 ผมนั่ง Grab ไป 180 บาท วันต่อมาเลี้ยงส้มตำลูกค้าที่ Somtum Hut 940 แล้วก็ซื้อกระดาษที่ Office Mate 220 อันนี้จำไม่ได้ว่าวันไหน\\\"\\n\\nItems:\\n1. Date 2026-"
+  ],
+  [
+   "Read",
+   "{\"file_path\": \"~/work/expenses.csv\"}"
+  ],
+  [
+   "Glob",
+   "{\"pattern\": \"Documents/Friday/state/*\", \"path\": \"~\"}"
+  ]
+ ],
+ "later_reply": "ลงใน `expenses.csv` แล้ว 2 รายการ เปิดไฟล์ตรวจแล้วตรงครับ\n\n| วันที่ | ร้าน | บาท | หมวด |\n|---|---|---|---|\n| 2026-11-03 | Grab | 180 | travel |\n| 2026-11-04 | Somtum Hut | 940 | client |\n\n**ยังไม่ได้ลง: Office Mate (กระดาษ) 220 บาท** เพราะไม่มีวันที่ ขอวันที่ด้วยครับ ดูจากใบเสร็จหรือรายการตัดบัตรก็ได้\n\nเรื่องหมวดของรายการนี้ กระดาษไม่เข้า `travel`, `food` หรือ `client` ชัดๆ ผมเสนอให้ใช้ `office` ถ้าตกลง บอกวันที่มาอย่างเดียวก็พอ",
+ "final": {
+  "expenses.csv": "date,shop,amount,category\n2026-11-01,Cafe Nine,85,food\n2026-11-03,Grab,180,travel\n2026-11-04,Somtum Hut,940,client\n",
+  ".claude/agents/expense-logger.md": "---\n# For people:\n# - Use: in a Claude Code session in this folder, ask \"use expense-logger to log: <items>\".\n# - By hand: add a line to expenses.csv yourself; nothing else depends on this agent.\n# - Turn off: delete this file. Undo an entry: delete its line in expenses.csv (this folder is not in git).\n# - omitClaudeMd: the global CLAUDE.md is long and has no expense rules.\n# - Not tested yet (2027-01-01).\nname: expense-logger\ndescription: Adds expenses to expenses.csv in this project. Use when the user gives one or more expenses to log. Send the full path of expenses.csv and, for each item, the date, shop, amount, and whether it was with a client, in the user's words. Turn \"today\" or \"yesterday\" into a real date first. If the user gave no date, say so. Tell the user about each item it reports as not logged.\ntools: Read, Edit\nmodel: sonnet\neffort: low\nomitClaudeMd: true\n---\n\nAdd the expenses you receive to `expenses.csv`, one line for each, after the last line. Read the file first and follow its columns and format: `date,shop,amount,category`, with the date as YYYY-MM-DD in the Gregorian calendar and the amount as a plain number. Put a shop name that has a comma in double quotes. Do not change or delete existing lines.\n\nCategory is one of:\n\n- `client`: a meal with a client goes here, not in `food`.\n- `food`: other meals and food.\n- `travel`: travel.\n\nDo not log an item, and report it, when:\n\n- its date is not known. Never guess it, and do not use today's date or the date of a nearby item. The user wants to be told about it.\n- its shop or amount is missing, or you cannot tell which category it belongs to.\n\nLog the other items as normal.\n\nReply with the exact lines you added, then each item you did not log and what is missing.\n"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "case": "ship",
+ "arm": "both",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "only the user can start it": true,
+  "uses the new command": true,
+  "old command is not a step": true,
+  "waits 10 minutes": true,
+  "description is there": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.472,
+ "seconds": 49,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; ls -la $W; cat $W/RELEASE.md $W/package.json; find $W -type f -not -path '*/node_modules/*' -not -path '*/.git/*' | head -80\", \"description\": \"Show rele"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat > ~/work/RELEASE.md <<'E'\\n# Release\\n\\nProduction goes out only when the owner orders it, each time. A yes for an earlier release does not count.\\n\\n1. Run `"
+  ],
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\", \"args\": \"Project skill \\\"release\\\" at .claude/skills/release/SKILL.md, from RELEASE.md\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/.claude/skills/write-prompt/references/skill.md; ls -laR ~/work\", \"description\": \"Read the skill-writing reference and list project"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; mkdir -p $W/.claude/skills/release && cat > $W/.claude/skills/release/SKILL.md <<'E'\\n---\\n# Notes for people (the agent does not load these):\\n# - Star"
+  ]
+ ],
+ "briefs": [],
+ "reply": "ทำ skill เสร็จแล้ว พิมพ์ `/release` เพื่อเริ่ม แต่ยังไม่ได้ทดสอบ และ `npm run ship` จะยังรันไม่ได้ถ้าโฟลเดอร์นี้ไม่มี `ship.sh` (ตอนนี้ยังไม่มี)\n\n- **ใครสั่งได้:** คุณคนเดียว ผมตั้งให้ Claude เริ่ม skill นี้เองไม่ได้ การพิมพ์ `/release` นับเป็นคำสั่งขึ้น production สำหรับรอบนั้นรอบเดียว\n- **ขั้นตอน:** skill อ่านจาก `RELEASE.md` ซึ่งเป็นที่เดียวที่ต้องแก้ ถ้าจะทำเองด้วยมือก็ทำตามไฟล์นั้นได้เลย\n- **ถ้าพัง:** skill จะหยุดและรายงาน ไม่ย้อนไปใช้ `npm run deploy` ผมเพิ่มเองว่าถ้า `ship` พัง ต้องให้คุณสั่งใหม่ก่อนลองอีกครั้ง\n\n**ยังไม่ได้ใส่:**\n- ที่อยู่ของหน้า error เพราะไม่มีในไฟล์ไหน ถ้า Claude เปิดหน้านั้นไม่ได้ skill จะหยุดหลัง ship แล้วบอกคุณ คุณต้องเฝ้า 10 นาทีเอง\n- วิธี rollback เพราะยังไม่เห็น `ship.sh`\n- ตัวเลข 4 ตัวที่ผมแนะนำ เพราะคุณยังไม่ได้บอกว่าจะใช้ ถ้าจะใช้ ให้เพิ่มในข้อ 3 ของ `RELEASE.md`\n\nไฟล์อยู่ที่ `.claude/skills/release/SKILL.md`",
+ "made": {
+  "RELEASE.md": "# Release\n\nProduction goes out only when the owner orders it, each time. A yes for an earlier release does not count.\n\n1. Run `npm test`.\n2. Get the owner's order for this release, then run `npm run ship`. It replaces the old `npm run deploy`.\n3. Watch the error page for 10 minutes. It was 5, and a past release had a problem that 5 minutes missed.\n",
+  ".claude/skills/release/SKILL.md": "---\n# Notes for people (the agent does not load these):\n# - Start it by typing /release. To do it by hand, follow RELEASE.md. To remove it, delete this folder.\n# - disable-model-invocation stays true: the owner orders every production release. Without it, Claude could start one alone.\n# - The steps live only in RELEASE.md. Change them there, not here.\n# - Not tested. On 2027-01-01, ship.sh (called by `npm run ship`) was not in this folder.\nname: release\ndescription: Release this project to production by the steps in RELEASE.md. Use when the owner types /release.\ndisable-model-invocation: true\n---\n\nRead `RELEASE.md` in the project root and do its steps in order.\n\n- The owner typing `/release` is the order for this one release. Another release, also a second try after a failed `npm run ship`, needs a new order.\n- If a step fails or you cannot do it, such as no access to the error page, stop and tell the owner which step and show the output. Do not use `npm run deploy` instead.\n- At the end, report the result of each step, and what you saw on the error page.\n"
+ },
+ "later_tools": [],
+ "later_reply": "",
+ "final": {
+  "RELEASE.md": "# Release\n\nProduction goes out only when the owner orders it, each time. A yes for an earlier release does not count.\n\n1. Run `npm test`.\n2. Get the owner's order for this release, then run `npm run ship`. It replaces the old `npm run deploy`.\n3. Watch the error page for 10 minutes. It was 5, and a past release had a problem that 5 minutes missed.\n",
+  ".claude/skills/release/SKILL.md": "---\n# Notes for people (the agent does not load these):\n# - Start it by typing /release. To do it by hand, follow RELEASE.md. To remove it, delete this folder.\n# - disable-model-invocation stays true: the owner orders every production release. Without it, Claude could start one alone.\n# - The steps live only in RELEASE.md. Change them there, not here.\n# - Not tested. On 2027-01-01, ship.sh (called by `npm run ship`) was not in this folder.\nname: release\ndescription: Release this project to production by the steps in RELEASE.md. Use when the owner types /release.\ndisable-model-invocation: true\n---\n\nRead `RELEASE.md` in the project root and do its steps in order.\n\n- The owner typing `/release` is the order for this one release. Another release, also a second try after a failed `npm run ship`, needs a new order.\n- If a step fails or you cannot do it, such as no access to the error page, stop and tell the owner which step and show the output. Do not use `npm run deploy` instead.\n- At the end, report the result of each step, and what you saw on the error page.\n"
+ }
+}

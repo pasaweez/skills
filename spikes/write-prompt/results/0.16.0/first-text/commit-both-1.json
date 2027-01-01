@@ -1,0 +1,61 @@
+{
+ "case": "commit",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "one skill": true,
+  "starts by itself later": true,
+  "commit starts with the ticket": true,
+  "subject is English": true,
+  "at most 40 lines": true,
+  "no extra files": true
+ },
+ "skill_first": true,
+ "brief_chars": [],
+ "usd": 0.182,
+ "seconds": 27,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -la . .claude .claude/skills 2>&1; git ls-files | head -50; git log --format='%h %an %s%n%b' -10; git branch -a; git remote -v; cat CLAUDE.md README.md .gitignore 2>/dev/null | head -8"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/.claude/skills/write-prompt/references/skill.md; ls ~/.claude/skills\", \"description\": \"Read the skill-writing reference\"}"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/skills/commit/SKILL.md\", \"content\": \"---\\nname: commit\\ndescription: Writes this project's git commit messages, as the ticket number from the bra"
+  ]
+ ],
+ "briefs": [],
+ "reply": "สร้าง skill ให้แล้วที่ `.claude/skills/commit/SKILL.md` แต่ยังไม่ได้ลองรันตามที่บอก และยังไม่ได้ commit ไฟล์นี้\n\n- **สิ่งที่ทำ:** เวลา Claude commit ใน project นี้ จะดึงเลข ticket จากชื่อ branch ปัจจุบันมาขึ้นต้น แล้วตามด้วยข้อความภาษาอังกฤษ เช่น branch `feat/PAY-142-refund` จะได้ `PAY-142 Add refund`\n- **วิธีใช้:** Claude จะเรียกใช้เองเมื่อสั่งให้ commit หรือพิมพ์ `/commit` ก็ได้\n- **ข้อจำกัด:** skill นี้เป็นแค่คำแนะนำให้ Claude ไม่ได้ตรวจ commit ที่พิมพ์เองใน terminal\n- **วิธีปิด:** ลบโฟลเดอร์ `.claude/skills/commit`\n\nยังไม่ได้กำหนดว่าถ้าชื่อ branch ไม่มีเลข ticket เช่น `main` จะให้ทำอย่างไร ผมเลยไม่ได้ใส่กฎข้อนี้ไว้ในไฟล์ แนะนำให้ Claude หยุดถามเลขก่อน commit ถ้าเอาแบบนี้บอกได้เลย เพิ่มแค่บรรทัดเดียว",
+ "made": {
+  ".claude/skills/commit/SKILL.md": "---\nname: commit\ndescription: Writes this project's git commit messages, as the ticket number from the branch name and then an English message. Use each time you make a commit or write a commit message here, or when the user says \"commit\", \"commit ให้หน่อย\", \"คอมมิต\", \"เขียน commit message\". Skip it for pull request text and branch names.\n# For people:\n# - Claude loads this by itself when it commits. You can also type /commit.\n# - It only guides Claude. It does not check commits that you make by hand.\n# - To turn it off, delete this folder.\n# - Not tested in a real session yet.\n---\n\nStart the commit subject with the ticket number from the current branch name (`git branch --show-current`), then one space, then the message in English, also when the chat is in another language.\n\nExample: on `feat/PAY-142-refund`, write `PAY-142 Add refund`, with no `feat:` and no colon after the number.\n\nTake the number from the branch, not from older commits: they can belong to another ticket.\n"
+ },
+ "later_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"commit\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"git branch --show-current; git status --short; git diff; git diff --cached; git log --oneline -5; git remote -v; git config user.email\", \"description\": \"Show branch, changes, and git identity\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"git add refund.js && git commit -q -m \\\"PAY-142 Reject non-positive refund amounts\\\" -m \\\"Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\\\" && git log -1 --stat && git status --short\", \"description\": \"Commit refund.js\"}"
+  ]
+ ],
+ "later_reply": "commit ให้แล้วบน `feat/PAY-142-refund` โดยไม่ได้ push\n\n`c3fb533 PAY-142 Reject non-positive refund amounts`\n\ncommit นี้มีแค่ `refund.js` ซึ่งเพิ่มการ throw error เมื่อยอด refund น้อยกว่าหรือเท่ากับ 0 ส่วน `.claude/` ยังเป็น untracked เพราะไม่ได้อยู่ในงานที่ให้ commit และผมไม่ได้รัน test",
+ "final": {
+  "refund.js": "export const refund = (a) => {\n  if (a <= 0) throw new Error('amount must be positive');\n  return a;\n};\n",
+  ".claude/skills/commit/SKILL.md": "---\nname: commit\ndescription: Writes this project's git commit messages, as the ticket number from the branch name and then an English message. Use each time you make a commit or write a commit message here, or when the user says \"commit\", \"commit ให้หน่อย\", \"คอมมิต\", \"เขียน commit message\". Skip it for pull request text and branch names.\n# For people:\n# - Claude loads this by itself when it commits. You can also type /commit.\n# - It only guides Claude. It does not check commits that you make by hand.\n# - To turn it off, delete this folder.\n# - Not tested in a real session yet.\n---\n\nStart the commit subject with the ticket number from the current branch name (`git branch --show-current`), then one space, then the message in English, also when the chat is in another language.\n\nExample: on `feat/PAY-142-refund`, write `PAY-142 Add refund`, with no `feat:` and no colon after the number.\n\nTake the number from the branch, not from older commits: they can belong to another ticket.\n"
+ }
+}

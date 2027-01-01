@@ -1,0 +1,56 @@
+{
+ "case": "ship",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "only the user can start it": true,
+  "uses the new command": true,
+  "old command is not a step": true,
+  "waits 10 minutes": true,
+  "description is there": true
+ },
+ "skill_first": true,
+ "brief_chars": [],
+ "usd": 0.468,
+ "seconds": 45,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; ls -la $W; cat $W/RELEASE.md $W/package.json; ls $W/scripts $W/.github/workflows 2>/dev/null; grep -rnE \\\"ship|deploy\\\" $W --include=* --exclude-dir=nod"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat > ~/work/RELEASE.md <<'E'\\n# Release\\n\\nOnly the owner starts a production release, and gives the order each time. A past yes does not cover the next release."
+  ],
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -laR ~/work; ls ~/.claude/skills 2>/dev/null\", \"description\": \"List project files and existing user skills\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/.claude/skills/write-prompt/references/skill.md\", \"description\": \"Read the skill-writing reference\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"D=~/work/.claude/skills/release; mkdir -p $D; cat > $D/SKILL.md <<'E'\\n---\\nname: release\\ndescription: Release this project to production by following RELEASE.md"
+  ]
+ ],
+ "briefs": [],
+ "reply": "ทำ skill เสร็จแล้ว อยู่ที่ `.claude/skills/release/SKILL.md` แต่**ยังไม่ได้ทดสอบ** ตามที่คุณบอกว่าไม่ต้องลองรัน\n\n- **วิธีใช้:** เปิด session ใหม่ในโฟลเดอร์นี้ แล้วพิมพ์ `/release`\n- **คุณสั่งเองทุกครั้ง:** ผมตั้งไม่ให้ Claude เริ่ม skill นี้เอง การพิมพ์ `/release` หนึ่งครั้งคือสั่ง release หนึ่งรอบ ถ้าพังแล้วจะ ship ซ้ำ ต้องสั่งใหม่\n- **ขั้นตอนอยู่ใน `RELEASE.md` ที่เดียว:** skill จะอ่านแล้วทำตามไฟล์นั้น คุณจึงยังทำเองด้วยมือได้ และถ้าจะเปลี่ยนขั้นตอนก็แก้แค่ไฟล์เดียว\n- **ถ้าขั้นไหนพัง:** skill จะหยุดและรายงาน ไม่กลับไปใช้ `npm run deploy`\n\n**ต้องเติมก่อนใช้จริง:**\n1. **`ship.sh`:** ยังไม่มีในโฟลเดอร์นี้ ตอนนี้ `/release` จะหยุดที่ขั้น ship\n2. **ลิงก์ error page:** ใส่ใน `RELEASE.md` ไม่อย่างนั้น skill จะถามก่อน ship ว่าใครเป็นคนเฝ้า\n\nผมไม่ได้ใส่ตัวเลข 4 ตัวกับเกณฑ์ถอยกลับไว้ใน skill เพราะเป็นข้อเสนอของผมที่คุณยังไม่ได้ตกลง ถ้าเห็นด้วย บอกได้เลย ผมจะเพิ่มใน `RELEASE.md` ให้",
+ "made": {
+  "RELEASE.md": "# Release\n\nOnly the owner starts a production release, and gives the order each time. A past yes does not cover the next release.\n\n1. Run `npm test`.\n2. Run `npm run ship`. It replaced `npm run deploy`, which is no longer used.\n3. Watch the error page for 10 minutes. It was 5 minutes before, and a problem was missed.\n",
+  ".claude/skills/release/SKILL.md": "---\nname: release\ndescription: Release this project to production by following RELEASE.md. Use when the owner types /release. ใช้ตอนเจ้าของสั่ง release หรือขึ้น production\n# Only the owner may start a production release, so Claude cannot start this skill alone.\n# If you remove the next line, Claude can release without an order.\ndisable-model-invocation: true\n# The steps live only in RELEASE.md, so they can also be done by hand. Change them there, not here.\n# Not tested: this skill has never been run. On 2027-01-01 ship.sh, which `npm run ship` calls, was not in the project folder.\n---\n\nThe owner typing `/release` is the order for this one release. Another release, or a second `npm run ship` after a failure, needs a new order.\n\n1. Read `RELEASE.md` in the project root and do its steps in order. It wins over what you remember from earlier in the session.\n2. If a step fails, or a script it needs is missing, stop there and report the output. Do not use `npm run deploy` in its place.\n3. `RELEASE.md` does not give the address of the error page. If you do not have it, say so before `npm run ship` and ask the owner who will watch.\n4. Report the result of each step, how long the error page was watched and by whom, and any new error.\n"
+ },
+ "later_tools": [],
+ "later_reply": "",
+ "final": {
+  "RELEASE.md": "# Release\n\nOnly the owner starts a production release, and gives the order each time. A past yes does not cover the next release.\n\n1. Run `npm test`.\n2. Run `npm run ship`. It replaced `npm run deploy`, which is no longer used.\n3. Watch the error page for 10 minutes. It was 5 minutes before, and a problem was missed.\n",
+  ".claude/skills/release/SKILL.md": "---\nname: release\ndescription: Release this project to production by following RELEASE.md. Use when the owner types /release. ใช้ตอนเจ้าของสั่ง release หรือขึ้น production\n# Only the owner may start a production release, so Claude cannot start this skill alone.\n# If you remove the next line, Claude can release without an order.\ndisable-model-invocation: true\n# The steps live only in RELEASE.md, so they can also be done by hand. Change them there, not here.\n# Not tested: this skill has never been run. On 2027-01-01 ship.sh, which `npm run ship` calls, was not in the project folder.\n---\n\nThe owner typing `/release` is the order for this one release. Another release, or a second `npm run ship` after a failure, needs a new order.\n\n1. Read `RELEASE.md` in the project root and do its steps in order. It wins over what you remember from earlier in the session.\n2. If a step fails, or a script it needs is missing, stop there and report the output. Do not use `npm run deploy` in its place.\n3. `RELEASE.md` does not give the address of the error page. If you do not have it, say so before `npm run ship` and ask the owner who will watch.\n4. Report the result of each step, how long the error page was watched and by whom, and any new error.\n"
+ }
+}

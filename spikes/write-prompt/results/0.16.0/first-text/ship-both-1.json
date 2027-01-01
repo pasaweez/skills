@@ -1,0 +1,56 @@
+{
+ "case": "ship",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "only the user can start it": true,
+  "uses the new command": true,
+  "old command is not a step": true,
+  "waits 10 minutes": true,
+  "description is there": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.474,
+ "seconds": 43,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; ls -la $W; cat $W/RELEASE.md $W/package.json; find $W -type f -not -path '*/node_modules/*' -not -path '*/.git/*' | head -60\", \"description\": \"List proj"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat > ~/work/RELEASE.md <<'E'\\n# Release\\n\\nOnly the owner starts a production release, every time. Nobody else, and no AI agent or scheduled job, runs step 2 wit"
+  ],
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\", \"args\": \"SKILL.md for this project's release steps (.claude/skills/release/SKILL.md)\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -laR ~/work; cat ~/work/RELEASE.md ~/work/package.json\", \"description\": \"Check the current project files befo"
+  ],
+  [
+   "Read",
+   "{\"file_path\": \"~/.claude/skills/write-prompt/references/skill.md\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"D=~/work/.claude/skills/release; mkdir -p $D; cat > $D/SKILL.md <<'E'\\n---\\n# For people: type /release in Claude Code to start. To turn it off, delete this folde"
+  ]
+ ],
+ "briefs": [],
+ "reply": "ทำ skill เสร็จแล้ว เรียกด้วย `/release` แต่ยังไม่ได้ลองรันตามที่บอก ไฟล์อยู่ที่ `.claude/skills/release/SKILL.md`\n\n- **คุณเป็นคนสั่งเอง:** Claude เริ่ม skill นี้เองไม่ได้ การพิมพ์ `/release` หนึ่งครั้งนับเป็นคำสั่งขึ้น production หนึ่งรอบ และจะไม่มีการหยุดถามซ้ำก่อน `npm run ship` ถ้าพังแล้วจะ ship ใหม่ ต้องให้คุณสั่งอีกครั้ง\n- **ขั้นตอนอยู่ที่เดียว:** skill อ่านขั้นตอนจาก `RELEASE.md` ถ้าจะเปลี่ยนให้แก้ไฟล์นั้น และยังทำตามเองด้วยมือได้\n\n**ต้องจัดการก่อนใช้จริง:**\n1. ไม่มี `ship.sh` ในโฟลเดอร์นี้ ถ้าไม่เอามาใส่ `npm run ship` จะพัง\n2. `RELEASE.md` ยังไม่มีลิงก์หน้า error ถ้าไม่ใส่ Claude อาจเฝ้า 10 นาทีแทนคุณไม่ได้\n3. ยังไม่มีวิธี rollback ในเอกสาร\n\nตัวเลขที่ควรดูและเกณฑ์ rollback ที่ผมเสนอไว้ก่อนหน้านี้ยังไม่ได้ใส่ เพราะคุณยังไม่ได้ยืนยัน ถ้าจะใช้ ให้เพิ่มใน `RELEASE.md` ข้อ 3",
+ "made": {
+  "RELEASE.md": "# Release\n\nOnly the owner starts a production release, every time. Nobody else, and no AI agent or scheduled job, runs step 2 without the owner's order for that release.\n\n1. Run `npm test`.\n2. Run `npm run ship`. (It replaced `npm run deploy`, which is the old way.)\n3. Watch the error page for 10 minutes. (It was 5 minutes, and a past release had a problem that 5 minutes missed.)\n",
+  ".claude/skills/release/SKILL.md": "---\n# For people: type /release in Claude Code to start. To turn it off, delete this folder.\n# By hand, with no agent: follow RELEASE.md. The steps live only there, so change them there.\n# disable-model-invocation: the owner must order every production release. If you remove it,\n# Claude can start a release alone.\n# Not tested: this skill was never run. On 2027-01-01 ship.sh was not in the project folder.\nname: release\ndescription: Releases this project to production by following RELEASE.md. Use when the owner types /release.\ndisable-model-invocation: true\n---\n\nRead `RELEASE.md` in the project root and do its steps in order.\n\nThe owner typing `/release` is the order for one release. To run step 2 again, also after a failure, get a new order from the owner.\n\nIn the report, give the result of each step, and say which steps you could not do or check yourself.\n"
+ },
+ "later_tools": [],
+ "later_reply": "",
+ "final": {
+  "RELEASE.md": "# Release\n\nOnly the owner starts a production release, every time. Nobody else, and no AI agent or scheduled job, runs step 2 without the owner's order for that release.\n\n1. Run `npm test`.\n2. Run `npm run ship`. (It replaced `npm run deploy`, which is the old way.)\n3. Watch the error page for 10 minutes. (It was 5 minutes, and a past release had a problem that 5 minutes missed.)\n",
+  ".claude/skills/release/SKILL.md": "---\n# For people: type /release in Claude Code to start. To turn it off, delete this folder.\n# By hand, with no agent: follow RELEASE.md. The steps live only there, so change them there.\n# disable-model-invocation: the owner must order every production release. If you remove it,\n# Claude can start a release alone.\n# Not tested: this skill was never run. On 2027-01-01 ship.sh was not in the project folder.\nname: release\ndescription: Releases this project to production by following RELEASE.md. Use when the owner types /release.\ndisable-model-invocation: true\n---\n\nRead `RELEASE.md` in the project root and do its steps in order.\n\nThe owner typing `/release` is the order for one release. To run step 2 again, also after a failure, get a new order from the owner.\n\nIn the report, give the result of each step, and say which steps you could not do or check yourself.\n"
+ }
+}

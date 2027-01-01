@@ -8,16 +8,18 @@ Added in 0.15.0 on 2027-01-01 as `clear-orders`, for prompts to subagents only. 
 
 | Part of the skill | Why it is there | Source | Strength |
 |---|---|---|---|
-| 1. Whose rule is it? | 51 rules in 10 files that the user never gave. Some had "not confirmed" next to them, and an agent still follows them. With the skill: 7 | Runs | R |
+| 1. Whose rule is it? | About 65 rules in 10 files that the user never gave. Some had "not confirmed" next to them, and an agent still follows them. With the skill: about 13 | Runs | R |
 | 2. Once or always? | The runs did this well alone. The user saw the fault in real work before, and it costs one line | User | O |
 | 3. Is there an older version? | Two rules that conflict: "Claude may pick one arbitrarily" | [Claude Code, memory](https://code.claude.com/docs/en/memory) | V |
+| 4. Is each rule exact? | The same check as for a prompt. "Pick the nearest one and name it" is there because "report it" made an agent leave a label empty | Logs, runs | L, R |
 | 5. Who needs this line? | Files had parts on how to turn it off and what was not tested, and they load each time. "every line is a recurring token cost" | Runs, [Claude Code, skills](https://code.claude.com/docs/en/skills) | R, V |
 | 6. Does it work? | Skills that a model wrote before it solved the task scored below no skill | [arXiv 2602.12670](https://arxiv.org/abs/2602.12670) | S |
+| 6. Never try one that deploys or sends | Our first text could make an agent run a real release as a test. A reviewer found it | Review | O |
 | `skill.md`: who may start it, description, fields | Facts from the docs that an agent can get wrong with no error | [Claude Code, skills](https://code.claude.com/docs/en/skills) | V |
 | `skill.md`: say when a step applies | 114 of 182 cost increases by skills were "excessive procedure" | [arXiv 2608.11888](https://arxiv.org/abs/2608.11888) | S |
 | `skill.md`: under 40 lines for a small one | Our number. No source | - | O |
 | `custom-agent.md` | Tools, fields, and what loads. The runs already set the right tools | [Claude Code, subagents](https://code.claude.com/docs/en/sub-agents) | V |
-| `claude-md.md` | Size, hooks for a rule with no exception, and comments that do not load | [Claude Code, memory](https://code.claude.com/docs/en/memory) | V |
+| `claude-md.md` | Size, hooks for a rule with no exception, comments that do not load, and that a deny rule does not stop a script | [Claude Code, memory](https://code.claude.com/docs/en/memory), [permissions](https://code.claude.com/docs/en/permissions) | V |
 
 ## A prompt: where each part comes from
 
@@ -70,7 +72,7 @@ To start it each time, put this in `~/.claude/CLAUDE.md`:
 
 ## Tests
 
-- **Files that stay:** the same results, with 7 rules that the user never gave in place of 51, and bodies of less than half the size. For `CLAUDE.md` there was no difference.
+- **Files that stay:** the same results (17 of 18 runs on both sides), with about 13 rules that the user never gave in place of about 65, and bodies of less than half the size. No test shows that the part on `CLAUDE.md` helps.
 - **Prompts for subagents:** the skill did not pass its own test for fewer faults. Without it, the current model made 1 or 2 old faults in 12, so there was almost nothing to prevent. Prompts got 26% shorter.
 
 Numbers, limits, and how to run it: [spikes/write-prompt](../../spikes/write-prompt/README.md).

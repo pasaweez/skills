@@ -22,9 +22,9 @@ An agent that never saw this chat will follow it, in work that you cannot see no
 1. **Whose rule is it?** Write only rules that the user said or that a file shows. A case that the user did not settle: leave it out of the file, and ask about it in your reply. Do not write your own answer with "not confirmed" next to it: the agent will follow it.
 2. **Once or always?** An order for this task only is not a rule.
 3. **Is there an older version?** Change the old line, also in the other file that says it. One fact has one place, and the rest link to it.
-4. **Is each rule exact?** For a label, a count, or a filter: say who wins a tie.
-5. **Who needs this line?** Notes for people (how to run it, how to turn it off, why it was made, what is not tested) go in a `#` comment in the frontmatter, or in your reply. The agent loads the body, not the frontmatter.
-6. **Does it work?** Run it in a new session with a real request, before you say it is done. If you cannot, say that it is not tested.
+4. **Is each rule exact?** For a label, a count, or a filter: write who wins a tie, when the user said it. When not, let the agent pick the nearest one and name the item in its reply, and ask the user in yours.
+5. **Who needs this line?** Notes for people (how to run it, how to turn it off, why it was made, what is not tested) do not go in the body, which loads each time. Put them in a `#` comment in the frontmatter, in `<!-- -->` on its own line in `CLAUDE.md`, or in your reply.
+6. **Does it work?** Try it in a new session with a real request, before you say it is done. Never try one that deploys, sends, pays, or deletes: use a dry run or test data. If you cannot, say that it is not tested.
 
 ## A prompt: before you send it
 

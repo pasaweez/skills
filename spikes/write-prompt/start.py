@@ -27,7 +27,7 @@ def one(key, text, arm):
         if e.get("type") == "result" and got == "nothing": got = "ended"
         if got != "nothing": break
     t.cancel(); p.kill(); p.wait(); shutil.rmtree(h, ignore_errors=True)
-    ok = got in (("claude-md", "write-prompt") if key.startswith("md") else ("write-prompt",)) if key in YES else got not in ("write-prompt", "claude-md")
+    ok = got in (("claude-md", "write-prompt") if key.startswith("md") else ("write-prompt",)) if key in YES else got not in ("write-prompt", "claude-md", "nothing")   # nothing = a crash or a timeout
     print(f"{'ok ' if ok else 'BAD'} {key:9} {got}", flush=True); return dict(key=key, request=text, got=got, ok=ok)
 
 if __name__ == "__main__":

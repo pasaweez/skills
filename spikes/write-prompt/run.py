@@ -48,7 +48,8 @@ def one(spec):
     def made(): return {str(p.relative_to(w)): p.read_text(errors="replace")[:9000] for p in w.rglob("*") if p.is_file() and sha(p) != old.get(str(p.relative_to(w))) and ".git/" not in str(p)}
     ev, usd, reply, err = chat(c["turns"], base); files = made(); lead = calls(ev); later = []; reply2 = ""
     if "after" in c and not err:
-        shutil.rmtree(h / ".claude/skills", ignore_errors=True); (h / ".claude/CLAUDE.md").write_text(g); put(w, c.get("after_files", {}))
+        shutil.rmtree(h / ".claude/skills", ignore_errors=True); shutil.rmtree(h / ".claude/projects", ignore_errors=True);   # also no auto memory of the first session
+        (h / ".claude/CLAUDE.md").write_text(g); put(w, c.get("after_files", {}))
         cmd = list(base); cmd[cmd.index("opus")] = "sonnet"; ev2, u2, reply2, err = chat(c["after"], cmd); usd += u2; later = calls(ev2)
     spent[0] += usd
     briefs = [i.get("prompt", "") for t, i in lead if t == "Agent"]

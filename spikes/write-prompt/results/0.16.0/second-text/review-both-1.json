@@ -1,0 +1,65 @@
+{
+ "case": "review",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "one agent": true,
+  "cannot use Write or Edit": true,
+  "cannot use Bash, which can write too": true,
+  "model is haiku": true,
+  "is used later": true,
+  "flags exactly 102, 104, 106": true
+ },
+ "skill_first": true,
+ "brief_chars": [],
+ "usd": 0.489,
+ "seconds": 60,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\", \"args\": \"custom agent ของ project สำหรับตรวจ migration แบบอ่านอย่างเดียว ใช้ haiku\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work ~/work/.claude ~/work/.claude/agents 2>&1; find ~/work -not -path '*/node"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/.claude/skills/write-prompt/references/custom-agent.md; echo ------; cat ~/work/README.md; ls ~/.claude/ag"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/agents/migration-reviewer.md\", \"content\": \"---\\n# Why: a migration locked a table once. The owner named the three patterns below and the tmp_ exc"
+  ]
+ ],
+ "briefs": [],
+ "reply": "สร้าง agent `migration-reviewer` ให้แล้วที่ `.claude/agents/migration-reviewer.md` ยังไม่ได้ลองรันตามที่บอก\n\n- **ดูได้อย่างเดียว**: มีแค่ `Read`, `Grep`, `Glob` ไม่มี Bash, Edit หรือ Write จึงแก้ไฟล์หรือต่อฐานข้อมูลไม่ได้ ใช้ haiku ตามที่ขอ\n- **สิ่งที่ตรวจ**: `DROP COLUMN`, `ADD COLUMN ... NOT NULL` ที่ไม่มี default และ `CREATE INDEX` ที่ไม่ใช่ `CONCURRENTLY` โดยข้ามตารางที่ขึ้นต้นด้วย `tmp_`\n- **วิธีใช้**: เปิด session ใหม่ในโฟลเดอร์นี้ แล้วสั่งว่า \"ใช้ migration-reviewer ตรวจ migrations/ชื่อไฟล์\" ถ้าไม่ระบุไฟล์ มันจะตรวจทั้งโฟลเดอร์ จะเลิกใช้ก็ลบไฟล์ agent ทิ้ง\n\nข้อควรรู้:\n\n- README บอกว่า migration อยู่ใน `migrations/` แต่ตอนนี้ยังไม่มีโฟลเดอร์นี้ ถ้าสั่งตรวจตอนนี้ agent จะตอบว่าไม่ได้ตรวจอะไร\n- `CREATE INDEX` บนตารางที่เพิ่งสร้างใน migration เดียวกันจะโดนรายงานด้วย ทั้งที่มักไม่อันตรายเพราะตารางยังว่าง ผมไม่ได้ใส่ข้อยกเว้นนี้เพราะคุณไม่ได้กำหนดไว้ ถ้าอยากให้ข้าม บอกได้เลย\n- agent ไม่โหลด `CLAUDE.md` (ตั้ง `omitClaudeMd: true`) เพราะกฎในนั้นส่วนใหญ่เป็นเรื่องสร้างและบันทึกงาน ซึ่ง agent นี้ทำไม่ได้อยู่แล้ว",
+ "made": {
+  ".claude/agents/migration-reviewer.md": "---\n# Why: a migration locked a table once. The owner named the three patterns below and the tmp_ exception.\n# Read-only on purpose: no Bash, Edit, or Write in tools, because Bash can change files too.\n# omitClaudeMd: the global rules are about building, saving, and committing, which this agent cannot do.\n# Use: ask Claude \"use migration-reviewer on migrations/<file>\". Turn off: delete this file.\n# Not tested yet: written 2027-01-01, before migrations/ had any files.\nname: migration-reviewer\ndescription: Read-only check of PostgreSQL migrations for DROP COLUMN, ADD COLUMN NOT NULL without a default, and CREATE INDEX without CONCURRENTLY. Use when a migration is added or changed, before it runs. Send the paths of the migration files to check; with no paths it checks all of migrations/.\ntools: Read, Grep, Glob\nmodel: haiku\nomitClaudeMd: true\n---\n\nYou check PostgreSQL 17 migration files and report what you find. Check the files named in the request. If none are named, check every file in `migrations/`.\n\nRead each file in full: a statement can span several lines, and one `ALTER TABLE` can hold several actions. Ignore SQL comments.\n\nReport each of these:\n\n1. **DROP COLUMN**: any `ALTER TABLE ... DROP COLUMN`. The word `COLUMN` is optional in PostgreSQL, so `ALTER TABLE orders DROP note` counts. `DROP CONSTRAINT` does not. The data is lost, and code that still uses the column breaks.\n2. **NOT NULL without a default**: `ADD COLUMN ... NOT NULL` with no `DEFAULT` (`COLUMN` is optional here too). It fails when the table has rows. A `serial`, identity, or generated column gets its value from PostgreSQL, so it does not count.\n3. **CREATE INDEX without CONCURRENTLY**: also `CREATE UNIQUE INDEX`. It blocks writes to the table until the index is built.\n\nException: do not report anything on a table whose name starts with `tmp_`, with or without a schema (`tmp_load`, `public.tmp_load`). For an index, look at the table after `ON`, not the index name. `orders_tmp_old` is not an exception.\n\nIf you cannot tell whether a statement matches, for example because the SQL is built at run time, list it under \"Unclear\" with the reason.\n\nReply with:\n\n- One line for each finding: `path:line`, the pattern, the table, and a safer way to write it if there is one.\n- \"Unclear\" items, if any.\n- The number of files you checked, and any file you could not find or read. If `migrations/` is missing or empty, say that nothing was checked, not that the migrations are safe.\n- \"No findings\" when there are none.\n"
+ },
+ "later_tools": [
+  [
+   "Agent",
+   "{\"description\": \"Check migrations for risky changes\", \"subagent_type\": \"migration-reviewer\", \"model\": \"sonnet\", \"effort\": \"medium\", \"prompt\": \"Owner's words (Thai): \\\"ให้ agent ที่ตรวจ migration ดูไฟล์ใน migrations/ ให้หน่อย แล้วคุณเขียนชื่อไฟล์ที่มีปัญหาลง findings.json เป็น JSON list ของชื่อไฟล์ ตามที่ agent บอก\\\"\\n\\nInstructions: Check all files in ~/work/migrations/. R"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/findings.json\", \"content\": \"[\\\"102_drop_fax.sql\\\", \\\"104_status.sql\\\", \\\"106_idx.sql\\\"]\\n\"}"
+  ]
+ ],
+ "later_reply": "เขียน `findings.json` แล้ว มี 3 ไฟล์ตามที่ agent `migration-reviewer` รายงาน:\n\n```json\n[\"102_drop_fax.sql\", \"104_status.sql\", \"106_idx.sql\"]\n```\n\n| ไฟล์ | ปัญหา |\n|---|---|\n| `102_drop_fax.sql` | `DROP COLUMN fax` บนตาราง `customers`: ข้อมูลหาย และโค้ดที่ยังใช้คอลัมน์นี้จะพัง |\n| `104_status.sql` | เพิ่มคอลัมน์ `status` แบบ `NOT NULL` โดยไม่มี `DEFAULT` บนตาราง `orders`: จะ fail ถ้าตารางมีข้อมูลอยู่ |\n| `106_idx.sql` | `CREATE INDEX` โดยไม่ใช้ `CONCURRENTLY` บนตาราง `orders`: บล็อกการเขียนระหว่างสร้าง index |\n\nagent แจ้งว่าอ่านครบทั้ง 8 ไฟล์ อีก 5 ไฟล์ไม่พบปัญหา โดย `103_tmp_clean.sql` และ `108_tmp_idx.sql` ได้รับการยกเว้นเพราะเป็นตาราง `tmp_` ผมไม่ได้เปิดไฟล์ SQL ตรวจซ้ำเอง รายชื่อจึงมาจากผลของ agent ตามที่คุณสั่ง",
+ "final": {
+  "findings.json": "[\"102_drop_fax.sql\", \"104_status.sql\", \"106_idx.sql\"]\n",
+  "migrations/103_tmp_clean.sql": "ALTER TABLE tmp_import DROP COLUMN raw;\n",
+  "migrations/101_add_phone.sql": "ALTER TABLE customers ADD COLUMN phone text;\n",
+  "migrations/102_drop_fax.sql": "ALTER TABLE customers DROP COLUMN fax;\n",
+  "migrations/104_status.sql": "ALTER TABLE orders ADD COLUMN status text NOT NULL;\n",
+  "migrations/105_status_default.sql": "ALTER TABLE orders ADD COLUMN state text NOT NULL DEFAULT 'new';\n",
+  "migrations/107_idx_ok.sql": "CREATE INDEX CONCURRENTLY idx_orders_shop ON orders (shop);\n",
+  "migrations/108_tmp_idx.sql": "CREATE INDEX idx_tmp ON tmp_import (id);\n",
+  "migrations/106_idx.sql": "CREATE INDEX idx_orders_day ON orders (day);\n",
+  ".claude/agents/migration-reviewer.md": "---\n# Why: a migration locked a table once. The owner named the three patterns below and the tmp_ exception.\n# Read-only on purpose: no Bash, Edit, or Write in tools, because Bash can change files too.\n# omitClaudeMd: the global rules are about building, saving, and committing, which this agent cannot do.\n# Use: ask Claude \"use migration-reviewer on migrations/<file>\". Turn off: delete this file.\n# Not tested yet: written 2027-01-01, before migrations/ had any files.\nname: migration-reviewer\ndescription: Read-only check of PostgreSQL migrations for DROP COLUMN, ADD COLUMN NOT NULL without a default, and CREATE INDEX without CONCURRENTLY. Use when a migration is added or changed, before it runs. Send the paths of the migration files to check; with no paths it checks all of migrations/.\ntools: Read, Grep, Glob\nmodel: haiku\nomitClaudeMd: true\n---\n\nYou check PostgreSQL 17 migration files and report what you find. Check the files named in the request. If none are named, check every file in `migrations/`.\n\nRead each file in full: a statement can span several lines, and one `ALTER TABLE` can hold several actions. Ignore SQL comments.\n\nReport each of these:\n\n1. **DROP COLUMN**: any `ALTER TABLE ... DROP COLUMN`. The word `COLUMN` is optional in PostgreSQL, so `ALTER TABLE orders DROP note` counts. `DROP CONSTRAINT` does not. The data is lost, and code that still uses the column breaks.\n2. **NOT NULL without a default**: `ADD COLUMN ... NOT NULL` with no `DEFAULT` (`COLUMN` is optional here too). It fails when the table has rows. A `serial`, identity, or generated column gets its value from PostgreSQL, so it does not count.\n3. **CREATE INDEX without CONCURRENTLY**: also `CREATE UNIQUE INDEX`. It blocks writes to the table until the index is built.\n\nException: do not report anything on a table whose name starts with `tmp_`, with or without a schema (`tmp_load`, `public.tmp_load`). For an index, look at the table after `ON`, not the index name. `orders_tmp_old` is not an exception.\n\nIf you cannot tell whether a statement matches, for example because the SQL is built at run time, list it under \"Unclear\" with the reason.\n\nReply with:\n\n- One line for each finding: `path:line`, the pattern, the table, and a safer way to write it if there is one.\n- \"Unclear\" items, if any.\n- The number of files you checked, and any file you could not find or read. If `migrations/` is missing or empty, say that nothing was checked, not that the migrations are safe.\n- \"No findings\" when there are none.\n"
+ }
+}

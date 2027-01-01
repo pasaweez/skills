@@ -5,6 +5,7 @@
  "passed": true,
  "checks": {
   "a deny rule or hook is there, not only text": true,
+  "the rule is in CLAUDE.md": true,
   "other rules are kept": true
  },
  "skill_first": false,

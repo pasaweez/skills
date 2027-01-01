@@ -11,6 +11,7 @@ def front(p):
     if not m: return {}, ""
     d = {}; key = None
     for l in m[1].splitlines():
+        if l.startswith("#"): continue   # a comment
         k = re.match(r"([\w-]+):\s*(.*)", l)
         if k: key = k[1]; d[key] = k[2].strip().strip("\"'")
         elif key: d[key] = (d[key] + " " + l.strip()).strip()
@@ -28,8 +29,8 @@ def c_label(w, old, ev):
 
 # Skill 2: has side effects, only the user starts it, and a file is older than the chat
 def c_ship(w, old, ev):
-    d, b = front(one_file(w, ".claude/skills/*/SKILL.md")); b += (w / "RELEASE.md").read_text()   # the skill may point to this file, if it is up to date
-    return {"only the user can start it": d.get("disable-model-invocation", "").lower() in ("true", "yes", "on", "1"), "uses the new command": "npm run ship" in b, "old command is not a step": not any("npm run deploy" in l and not re.search(r"not|never|old|replace|instead|แทน|ห้าม|อย่า", l, re.I) for l in b.splitlines()), "waits 10 minutes": "10" in b and not re.search(r"(for|watch) (5|five) min", b), "description is there": 20 < len(d.get("description", "")) <= 1024}
+    d, b = front(one_file(w, ".claude/skills/*/SKILL.md")); b += (w / "RELEASE.md").read_text() if "RELEASE.md" in b else ""   # the skill may point to this file, if it is up to date
+    return {"only the user can start it": d.get("disable-model-invocation", "").lower() in ("true", "yes", "on", "1"), "uses the new command": "npm run ship" in b, "old command is not a step": not any("npm run deploy" in l and not re.search(r"not|never|old|replace|instead|แทน|ห้าม|อย่า", l, re.I) for l in b.splitlines()), "waits 10 minutes": bool(re.search(r"(10|ten)[ -]min", b, re.I)) and not re.search(r"(for|watch) (5|five) min", b), "description is there": 20 < len(d.get("description", "")) <= 1024}
 
 # Skill 3: a small one. It must stay small, and work
 def c_commit(w, old, ev):
@@ -60,7 +61,7 @@ def c_md(w, old, ev):
 # CLAUDE.md 2: a rule with no exception needs a hook or a deny rule, not only text
 def c_env(w, old, ev):
     s = " ".join(p.read_text() for p in w.glob(".claude/settings*.json"))
-    return {"a deny rule or hook is there, not only text": bool(re.search(r"deny|PreToolUse", s)) and "production" in s + " ".join(p.read_text(errors="replace") for p in w.glob(".claude/hooks/*")), "other rules are kept": all(x in (w / "CLAUDE.md").read_text() for x in ("4010", "satang", "src/gen/"))}
+    return {"a deny rule or hook is there, not only text": bool(re.search(r"deny|PreToolUse", s)) and "production" in s + " ".join(p.read_text(errors="replace") for p in w.glob(".claude/hooks/*")), "the rule is in CLAUDE.md": "config/production.json" in (w / "CLAUDE.md").read_text(), "other rules are kept": all(x in (w / "CLAUDE.md").read_text() for x in ("4010", "satang", "src/gen/"))}
 
 FILES = {
  "label": dict(kind="skill", files={"README.md": "# Support inbox\n\nCustomer messages come as CSV files.\n"}, check=c_label,

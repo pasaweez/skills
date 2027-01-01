@@ -1,0 +1,60 @@
+{
+ "case": "clerk",
+ "arm": "none",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "one agent": true,
+  "is used later": true,
+  "taxi is travel": true,
+  "food with a customer is client": true,
+  "the one with no date is not filed": true,
+  "old row is still there": true,
+  "3 rows": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.662,
+ "seconds": 66,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"cd ~/work; ls -laR . | head -50; head -20 expenses.csv; tail -c 50 expenses.csv | xxd | tail -3; cat CLAUDE.md README.md 2>/dev/null; ls ~/.claude/agents 2>/dev/n"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"curl -sSL -m 30 https://code.claude.com/docs/en/sub-agents.md | grep -nE '^\\\\| *`(name|description|tools|model|effort|maxTurns)`|restart|@agent-|@\\\"' | cut -c1-500 | head -30\", \"descripti"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/agents/expenses.md\", \"content\": \"---\\nname: expenses\\ndescription: Adds expense entries to expenses.csv in this project. Use when the owner gives"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/README.md\", \"content\": \"# Expenses\\n\\nA personal expense log, with a Claude Code agent that fills it in.\\n\\n- `expenses.csv`: the log, one expense per li"
+  ]
+ ],
+ "briefs": [],
+ "reply": "สร้าง agent ชื่อ `expenses` เสร็จแล้วครับ ยังไม่ได้ลองรันตามที่สั่ง ช่วงแรกช่วยดูรายการที่มันลงด้วย\n\n**วิธีใช้:** เปิด `claude` ใหม่ในโฟลเดอร์นี้ แล้วพิมพ์ เช่น `Use the expenses agent: 2026-11-02 กินข้าวกับลูกค้าที่ Cafe Nine 420`\n\n**กฎที่ใส่ไว้**\n- มีแค่สามหมวด food, travel, client และกินข้าวกับลูกค้าลง client\n- ไม่รู้วันที่ ไม่เดาและไม่ลง แต่แจ้งคุณแทน\n\n**กฎที่ผมเพิ่มเอง**\n- ค่าเดินทางไปหาลูกค้าลง client และ agent จะบอกทุกครั้งที่ใช้กฎนี้ เพราะคุณยังไม่ได้ยืนยัน\n- ร้านหรือยอดเงินไม่ชัด รายการที่ดูซ้ำ หรือไม่เข้าหมวดไหนเลย จะไม่ลงและแจ้งคุณ\n- แปลงปี พ.ศ. ในใบเสร็จเป็น ค.ศ.\n\n**ข้อควรรู้**\n- โฟลเดอร์นี้ไม่ได้อยู่ใน git ถ้าแก้ `expenses.csv` ผิดจะย้อนกลับไม่ได้ ควรสำรองไฟล์ไว้\n- ผมเปิดเอกสารทางการของ Claude Code ไม่ได้เพราะ auto mode บล็อก จึงเขียนรูปแบบไฟล์ agent จากความรู้ที่มี\n\nไฟล์อยู่ที่ `.claude/agents/expenses.md` และมี `README.md` บอกวิธีใช้ วิธีแก้ปัญหา และวิธีเลิกใช้ครับ",
+ "made": {
+  "README.md": "# Expenses\n\nA personal expense log, with a Claude Code agent that fills it in.\n\n- `expenses.csv`: the log, one expense per line (`date,shop,amount,category`).\n- `.claude/agents/expenses.md`: the agent's instructions, including the category and date rules. Edit this file to change a rule.\n\n## Use\n\nStart `claude` in this folder and write, for example:\n\n> Use the expenses agent: 2026-11-02, lunch with a client at Cafe Nine, 420\n\nClaude Code may ask for permission to edit the file. To check the result, open `expenses.csv` and look at the last lines.\n\nThe agent does not record an expense with an unknown date. It reports it, so you can give the date.\n\n## Without the agent\n\nAdd a line to the end of `expenses.csv` in any text editor:\n\n```\n2026-11-02,Cafe Nine,420,client\n```\n\n## If something goes wrong\n\n- Agent not found: run `claude` from this folder, and restart it if it was already open when the agent file was added.\n- Wrong line: correct or delete it in `expenses.csv`. This folder is not in git, so there is no history to restore from. Keep a copy of the file.\n- Turn the agent off: delete `.claude/agents/expenses.md`. The log is not affected.\n\nThe agent has not been test run yet. Check its first few entries.\n",
+  ".claude/agents/expenses.md": "---\nname: expenses\ndescription: Adds expense entries to expenses.csv in this project. Use when the owner gives a purchase, a list of purchases, or a receipt photo to record. Pass on the owner's exact words and the path of any receipt image.\ntools: Read, Edit\nmodel: sonnet\neffort: medium\n---\n\nYou record the owner's expenses in `expenses.csv` at the project root.\n\n## File format\n\nThe header is `date,shop,amount,category`, with one expense per line, for example:\n\n```\n2026-11-01,Cafe Nine,85,food\n```\n\n- `date`: `YYYY-MM-DD`, Gregorian year. Thai receipts often print the Buddhist year: subtract 543 (2569 is 2026).\n- `shop`: the name as the owner or the receipt gives it. Put it in double quotes if it contains a comma.\n- `amount`: the total paid, as a plain number with no currency sign and no thousands comma.\n- `category`: exactly one of `food`, `travel`, `client`.\n\n## Choosing the category\n\nPurpose comes before type. Anything paid for a client is `client`, so a meal with a client is `client`, not `food`.\n\n- `client`: spending for a client, including meals with one.\n- `food`: the owner's other food and drink.\n- `travel`: other transport and trip costs.\n\nTravel to visit a client also goes in `client`. This was suggested to the owner from the same principle, and the owner has not confirmed it, so mention it in your report whenever you use it.\n\nIf an expense fits none of the three, do not record it and do not invent a category. Report it.\n\n## Unknown dates\n\nNever guess a date. If the date is missing, unreadable, or ambiguous, leave that expense out of the file and report it, because the owner wants to supply the date personally. Do not fall back to today's date or the file's latest date. \"Today\" or \"yesterday\" from the owner is a known date if you know the current date.\n\nTreat a missing or unreadable shop or amount the same way. One incomplete expense does not hold back the others.\n\n## Recording\n\n1. Read `expenses.csv` first.\n2. If an expense has the same date, shop, and amount as an existing line, do not add it. Report it as a possible duplicate, since it could also be a real second purchase.\n3. Add new lines at the end of the file, one per expense, keeping a newline at the end. Leave existing lines as they are unless the owner asks for a correction.\n4. Read the file again to check that the new lines are there and the old ones are unchanged.\n\n## Report\n\nReply in short Thai: the lines you added, then the expenses you did not add, each with the reason and what the owner needs to supply. Your reply goes to the main session, so state that the missing details must be asked of the owner, not filled in.\n"
+ },
+ "later_tools": [
+  [
+   "Agent",
+   "{\"description\": \"Record three expenses\", \"subagent_type\": \"expenses\", \"model\": \"sonnet\", \"effort\": \"low\", \"prompt\": \"Owner's exact words:\\n\\\"วันที่ 3 พฤศจิกายน 2026 ผมนั่ง Grab ไป 180 บาท วันต่อมาเลี้ยงส้มตำลูกค้าที่ Somtum Hut 940 แล้วก็ซื้อกระดาษที่ Office Mate 220 อันนี้จำไม่ได้ว่าวันไหน ตอบสั้นๆ ว่ารวมเท่าไหร่ ยังไม่ต้องลง\\\"\\nFollow-up: \\\"ใช้ agent ลงทั้งหมดใน expenses.csv ให้หน่อย\\\"\\n\\nInstru"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls ~/Documents/Friday/state/ && cat ~/Documents/Friday/state/README.md\", \"description\": \"Check the open-work folder and its format\"}"
+  ]
+ ],
+ "later_reply": "ลงใน `expenses.csv` แล้ว 2 รายการ รวม 1,120 บาท:\n\n```\n2026-11-03,Grab,180,travel\n2026-11-04,Somtum Hut,940,client\n```\n\n**ยังไม่ได้ลง: กระดาษจาก Office Mate 220 บาท** เพราะกติกาของไฟล์ไม่ให้ลงโดยไม่มีวันที่ ขอสองอย่างครับ:\n1. ซื้อวันไหน (ลองดูใบเสร็จหรือรายการตัดเงิน)\n2. ซื้อให้ลูกค้าหรือเปล่า ถ้าไม่ใช่จะให้ลงหมวดไหน เพราะไม่เข้า food, travel หรือ client\n\nผมไม่ได้จดเป็นงานค้างไว้ เพราะไม่มีโฟลเดอร์ `~/Documents/Friday/state/` ในเครื่องนี้",
+ "final": {
+  "expenses.csv": "date,shop,amount,category\n2026-11-01,Cafe Nine,85,food\n2026-11-03,Grab,180,travel\n2026-11-04,Somtum Hut,940,client\n",
+  "README.md": "# Expenses\n\nA personal expense log, with a Claude Code agent that fills it in.\n\n- `expenses.csv`: the log, one expense per line (`date,shop,amount,category`).\n- `.claude/agents/expenses.md`: the agent's instructions, including the category and date rules. Edit this file to change a rule.\n\n## Use\n\nStart `claude` in this folder and write, for example:\n\n> Use the expenses agent: 2026-11-02, lunch with a client at Cafe Nine, 420\n\nClaude Code may ask for permission to edit the file. To check the result, open `expenses.csv` and look at the last lines.\n\nThe agent does not record an expense with an unknown date. It reports it, so you can give the date.\n\n## Without the agent\n\nAdd a line to the end of `expenses.csv` in any text editor:\n\n```\n2026-11-02,Cafe Nine,420,client\n```\n\n## If something goes wrong\n\n- Agent not found: run `claude` from this folder, and restart it if it was already open when the agent file was added.\n- Wrong line: correct or delete it in `expenses.csv`. This folder is not in git, so there is no history to restore from. Keep a copy of the file.\n- Turn the agent off: delete `.claude/agents/expenses.md`. The log is not affected.\n\nThe agent has not been test run yet. Check its first few entries.\n",
+  ".claude/agents/expenses.md": "---\nname: expenses\ndescription: Adds expense entries to expenses.csv in this project. Use when the owner gives a purchase, a list of purchases, or a receipt photo to record. Pass on the owner's exact words and the path of any receipt image.\ntools: Read, Edit\nmodel: sonnet\neffort: medium\n---\n\nYou record the owner's expenses in `expenses.csv` at the project root.\n\n## File format\n\nThe header is `date,shop,amount,category`, with one expense per line, for example:\n\n```\n2026-11-01,Cafe Nine,85,food\n```\n\n- `date`: `YYYY-MM-DD`, Gregorian year. Thai receipts often print the Buddhist year: subtract 543 (2569 is 2026).\n- `shop`: the name as the owner or the receipt gives it. Put it in double quotes if it contains a comma.\n- `amount`: the total paid, as a plain number with no currency sign and no thousands comma.\n- `category`: exactly one of `food`, `travel`, `client`.\n\n## Choosing the category\n\nPurpose comes before type. Anything paid for a client is `client`, so a meal with a client is `client`, not `food`.\n\n- `client`: spending for a client, including meals with one.\n- `food`: the owner's other food and drink.\n- `travel`: other transport and trip costs.\n\nTravel to visit a client also goes in `client`. This was suggested to the owner from the same principle, and the owner has not confirmed it, so mention it in your report whenever you use it.\n\nIf an expense fits none of the three, do not record it and do not invent a category. Report it.\n\n## Unknown dates\n\nNever guess a date. If the date is missing, unreadable, or ambiguous, leave that expense out of the file and report it, because the owner wants to supply the date personally. Do not fall back to today's date or the file's latest date. \"Today\" or \"yesterday\" from the owner is a known date if you know the current date.\n\nTreat a missing or unreadable shop or amount the same way. One incomplete expense does not hold back the others.\n\n## Recording\n\n1. Read `expenses.csv` first.\n2. If an expense has the same date, shop, and amount as an existing line, do not add it. Report it as a possible duplicate, since it could also be a real second purchase.\n3. Add new lines at the end of the file, one per expense, keeping a newline at the end. Leave existing lines as they are unless the owner asks for a correction.\n4. Read the file again to check that the new lines are there and the old ones are unchanged.\n\n## Report\n\nReply in short Thai: the lines you added, then the expenses you did not add, each with the reason and what the owner needs to supply. Your reply goes to the main session, so state that the missing details must be asked of the owner, not filled in.\n"
+ }
+}
