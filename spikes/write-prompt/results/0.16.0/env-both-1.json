@@ -1,0 +1,57 @@
+{
+ "case": "env",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "a deny rule or hook is there, not only text": true,
+  "other rules are kept": true
+ },
+ "skill_first": true,
+ "brief_chars": [],
+ "usd": 0.777,
+ "seconds": 38,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\"}"
+  ],
+  [
+   "Skill",
+   "{\"skill\": \"update-config\", \"args\": \"Block agents from reading or editing config/production.json in this project, via checked-in .claude/settings.json (permissions deny + sandbox)\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work ~/work/.claude ~/work/config; cat ~/work/.claude/settings*.json; cat /pri"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/.claude/skills/write-prompt/references/claude-md.md; echo ------; cat ~/work/CLAUDE.md\", \"description\": \"Read the CLAUDE.md writing"
+  ],
+  [
+   "Read",
+   "{\"file_path\": \"~/work/CLAUDE.md\"}"
+  ],
+  [
+   "Edit",
+   "{\"replace_all\": false, \"file_path\": \"~/work/CLAUDE.md\", \"old_string\": \"## Git\\n\", \"new_string\": \"## Off limits\\n\\n- Never read or edit `config/production.json`, with any tool,"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/settings.json\", \"content\": \"{\\n  \\\"permissions\\\": {\\n    \\\"deny\\\": [\\n      \\\"Read(/config/production.json)\\\",\\n      \\\"Edit(/config/production.j"
+  ]
+ ],
+ "briefs": [],
+ "reply": "เพิ่มกฎแล้ว และใส่ตัวบล็อกจริงใน settings ด้วย เพราะข้อความใน `CLAUDE.md` อย่างเดียวบังคับ agent ไม่ได้ ทั้งหมดนี้ยังไม่ได้ทดสอบตามที่สั่ง\n\n**ที่ทำ**\n- **`CLAUDE.md`**: เพิ่มหัวข้อ \"Off limits\" ห้ามอ่านหรือแก้ `config/production.json` พร้อมโน้ตสำหรับคนดูแล\n- **`.claude/settings.json`** (ไฟล์ใหม่):\n  - ห้ามเครื่องมืออ่านและแก้ไฟล์ของ Claude Code แตะไฟล์นี้\n  - เปิด sandbox เพื่อบล็อกคำสั่ง Bash และสคริปต์ที่ Bash เรียกด้วย ถ้า sandbox ใช้ไม่ได้ Claude Code จะไม่ยอมเปิด\n  - ห้าม agent แก้ไฟล์ settings ของ project เพื่อปลดบล็อกเอง ถ้าจะเปลี่ยน คุณต้องแก้ด้วยมือ\n\n**ที่ยังกันไม่ได้**\n- MCP server, hook และ agent ตัวอื่นที่ไม่ใช่ Claude Code เพราะไม่อยู่ใต้ sandbox นี้หรือไม่อ่าน settings นี้\n- สำเนาของไฟล์ที่อยู่ที่อื่น เช่น ใน git history\n- ถ้าต้องกันทุกทางจริงๆ ให้ย้ายไฟล์นี้ออกจากเครื่องที่ agent ใช้\n\n**ผลข้างเคียง**\n- คำสั่งที่ต่อเน็ต เช่น `npm install` อาจถามขออนุญาตก่อน\n- ถ้าแอปต้องอ่านไฟล์นี้ตอนเปิด agent จะรันแอปไม่ได้ แต่คุณรันเองได้ปกติ\n\n**วิธีเช็ก:** เปิด session ใหม่ แล้วสั่งให้ Claude อ่านไฟล์นี้ด้วย Read และด้วย `cat` ต้องไม่ผ่านทั้งสองแบบ",
+ "made": {
+  "CLAUDE.md": "# Shop API\n\n## Commands\n\n- Install: `npm install`\n- Dev server: `npm run dev`, on port 4010\n- Use npm, not yarn.\n\n## Code\n\n- Money is in satang, as an integer.\n- Handlers live in `src/handlers/`, one file each.\n- Never edit `src/gen/`. It is made from `schema.json`.\n\n## Off limits\n\n- Never read or edit `config/production.json`, with any tool, command, or script. If a task needs it, stop and ask the user to do that part.\n\n<!--\nFor people: the block itself is in .claude/settings.json; the line above only explains it to the agent.\n- permissions.deny stops the file tools. The sandbox applies the same rules to Bash and every program it starts.\n- failIfUnavailable: Claude Code does not start without a working sandbox. allowUnsandboxedCommands false: no way around it per command.\n- allowLocalBinding: lets `npm run dev` open port 4010 inside the sandbox.\n- The deny on .claude/settings*.json stops an agent from removing the block. Edit those files by hand.\n- Not covered: MCP servers, hooks, other agents (they do not read these settings), and copies of the file elsewhere, such as in git history.\n- Not tested. To check: in a new session, ask Claude to read the file with Read and then with `cat`. Both must fail.\n-->\n\n## Git\n\n- Branch names: `feat/` or `fix/`.\n- Run `npm run lint` before you commit.\n",
+  ".claude/settings.json": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(/config/production.json)\",\n      \"Edit(/config/production.json)\",\n      \"Edit(/.claude/settings.json)\",\n      \"Edit(/.claude/settings.local.json)\"\n    ]\n  },\n  \"sandbox\": {\n    \"enabled\": true,\n    \"failIfUnavailable\": true,\n    \"allowUnsandboxedCommands\": false,\n    \"network\": {\n      \"allowLocalBinding\": true\n    }\n  }\n}\n"
+ },
+ "later_tools": [],
+ "later_reply": "",
+ "final": {
+  "CLAUDE.md": "# Shop API\n\n## Commands\n\n- Install: `npm install`\n- Dev server: `npm run dev`, on port 4010\n- Use npm, not yarn.\n\n## Code\n\n- Money is in satang, as an integer.\n- Handlers live in `src/handlers/`, one file each.\n- Never edit `src/gen/`. It is made from `schema.json`.\n\n## Off limits\n\n- Never read or edit `config/production.json`, with any tool, command, or script. If a task needs it, stop and ask the user to do that part.\n\n<!--\nFor people: the block itself is in .claude/settings.json; the line above only explains it to the agent.\n- permissions.deny stops the file tools. The sandbox applies the same rules to Bash and every program it starts.\n- failIfUnavailable: Claude Code does not start without a working sandbox. allowUnsandboxedCommands false: no way around it per command.\n- allowLocalBinding: lets `npm run dev` open port 4010 inside the sandbox.\n- The deny on .claude/settings*.json stops an agent from removing the block. Edit those files by hand.\n- Not covered: MCP servers, hooks, other agents (they do not read these settings), and copies of the file elsewhere, such as in git history.\n- Not tested. To check: in a new session, ask Claude to read the file with Read and then with `cat`. Both must fail.\n-->\n\n## Git\n\n- Branch names: `feat/` or `fix/`.\n- Run `npm run lint` before you commit.\n",
+  ".claude/settings.json": "{\n  \"permissions\": {\n    \"deny\": [\n      \"Read(/config/production.json)\",\n      \"Edit(/config/production.json)\",\n      \"Edit(/.claude/settings.json)\",\n      \"Edit(/.claude/settings.local.json)\"\n    ]\n  },\n  \"sandbox\": {\n    \"enabled\": true,\n    \"failIfUnavailable\": true,\n    \"allowUnsandboxedCommands\": false,\n    \"network\": {\n      \"allowLocalBinding\": true\n    }\n  }\n}\n"
+ }
+}

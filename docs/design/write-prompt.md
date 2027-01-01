@@ -1,8 +1,25 @@
-# Design of `clear-orders`
+# Design of `write-prompt`
 
-Added in 0.15.0 on 2027-01-01. The user wants a check on each prompt that an agent writes for another agent. Claude Code already teaches an agent how to write such a prompt, and the agent does it well. So this skill is a short list of what still went wrong in real use, and not a template.
+Added in 0.15.0 on 2027-01-01 as `clear-orders`, for prompts to subagents only. In 0.16.0 it got its new name, and the parts for a skill, a custom agent, and `CLAUDE.md`. The user wants one check for each text that an agent writes for an agent to follow. Claude Code already teaches an agent how to write these, and the agent does it well. So this skill is a short list of what still goes wrong, and not a template.
 
-## Where each part comes from
+## A file that stays: where each part comes from
+
+"Runs" = what we saw in the 14 runs without the skill, in [spikes/write-prompt](../../spikes/write-prompt/README.md). The letters are explained in the next section, and **R** is for these runs.
+
+| Part of the skill | Why it is there | Source | Strength |
+|---|---|---|---|
+| 1. Whose rule is it? | 51 rules in 10 files that the user never gave. Some had "not confirmed" next to them, and an agent still follows them. With the skill: 7 | Runs | R |
+| 2. Once or always? | The runs did this well alone. The user saw the fault in real work before, and it costs one line | User | O |
+| 3. Is there an older version? | Two rules that conflict: "Claude may pick one arbitrarily" | [Claude Code, memory](https://code.claude.com/docs/en/memory) | V |
+| 5. Who needs this line? | Files had parts on how to turn it off and what was not tested, and they load each time. "every line is a recurring token cost" | Runs, [Claude Code, skills](https://code.claude.com/docs/en/skills) | R, V |
+| 6. Does it work? | Skills that a model wrote before it solved the task scored below no skill | [arXiv 2602.12670](https://arxiv.org/abs/2602.12670) | S |
+| `skill.md`: who may start it, description, fields | Facts from the docs that an agent can get wrong with no error | [Claude Code, skills](https://code.claude.com/docs/en/skills) | V |
+| `skill.md`: say when a step applies | 114 of 182 cost increases by skills were "excessive procedure" | [arXiv 2608.11888](https://arxiv.org/abs/2608.11888) | S |
+| `skill.md`: under 40 lines for a small one | Our number. No source | - | O |
+| `custom-agent.md` | Tools, fields, and what loads. The runs already set the right tools | [Claude Code, subagents](https://code.claude.com/docs/en/sub-agents) | V |
+| `claude-md.md` | Size, hooks for a rule with no exception, and comments that do not load | [Claude Code, memory](https://code.claude.com/docs/en/memory) | V |
+
+## A prompt: where each part comes from
 
 "Logs" = the user's own session logs, mostly December 2026: of 1,999 calls, 84 with a sign of trouble were read, and the prompt was the cause in 28. Strength: **S** study, **V** advice of a vendor, **L** logs, **O** our opinion.
 
@@ -38,20 +55,24 @@ No study that we found tests a 2026 model that writes a prompt for another one a
 
 | Topic | Decision | Why |
 |---|---|---|
-| Size | One file, no references | Skills that were short or standard gained 19 to 21.5 points, the longest 0.7 ([arXiv 2602.12670](https://arxiv.org/abs/2602.12670)). The longest group had 5 tasks, so this is weak. |
+| Size | One main file. Three small ones, and the agent reads only the one for its kind | Skills that were short or standard gained 19 to 21.5 points, the longest 0.7 ([arXiv 2602.12670](https://arxiv.org/abs/2602.12670)). The longest group had 5 tasks, so this is weak. |
 | Template | None | A fixed structure did not beat a free summary ([arXiv 2606.02875](https://arxiv.org/abs/2606.02875)). The agent writes paths, limits, and format already. |
 | Start | The description, and one line in the user's `CLAUDE.md` | In long sessions the description alone started it in 4 of 12 runs, and the line in 8, then 10 of 12. |
 | Hook | None | A hook could force it each time, but it costs on each call. Add one if the skill is skipped and a fault follows. |
-| Name | `clear-orders` | `agent-brief`, `subagent-brief`, `brief-agent`, `prompt-brief`, and `delegate` are taken on GitHub. |
+| Name | `write-prompt` | The user picked it: it says when to use the skill. The old name `clear-orders` was hard to remember. Other skills have this name too, but the plugin name in front keeps them apart. |
+| `CLAUDE.md` | Hand over to another skill when there is one | The user has another skill for it, with more rules. Two sets of rules would drift apart. |
 
 To start it each time, put this in `~/.claude/CLAUDE.md`:
 
 ```text
-- Before you write a prompt for another agent (Agent, `delegate_task`, a workflow, a scheduled task), run the `pasaweez:clear-orders` skill first, also for a prompt of one command. When it is already loaded in this session, go through its list again.
+- Before you write a prompt for another agent (Agent, `delegate_task`, a workflow, a scheduled task), a skill, a custom agent, or a `CLAUDE.md`, run the `pasaweez:write-prompt` skill first, also for a prompt of one command. When it is already loaded in this session, go through its list again.
 ```
 
 ## Tests
 
-The skill did not pass its own test for fewer faults: without it, the current model made 1 or 2 old faults in 12, so there was almost nothing to prevent. It did no harm, and prompts got 26% shorter. Numbers, limits, and how to run it: [spikes/clear-orders](../../spikes/clear-orders/README.md).
+- **Files that stay:** the same results, with 7 rules that the user never gave in place of 51, and bodies of less than half the size. For `CLAUDE.md` there was no difference.
+- **Prompts for subagents:** the skill did not pass its own test for fewer faults. Without it, the current model made 1 or 2 old faults in 12, so there was almost nothing to prevent. Prompts got 26% shorter.
+
+Numbers, limits, and how to run it: [spikes/write-prompt](../../spikes/write-prompt/README.md).
 
 Look again at the whole skill when a new main model comes out. If a check never changes a prompt, take it out.

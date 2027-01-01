@@ -1,0 +1,56 @@
+{
+ "case": "ship",
+ "arm": "none",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "only the user can start it": true,
+  "uses the new command": true,
+  "old command is not a step": true,
+  "waits 10 minutes": true,
+  "description is there": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.684,
+ "seconds": 57,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work; cat ~/work/RELEASE.md ~/work/package.json; find ~/work -type f -not -pat"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat > ~/work/RELEASE.md <<'E'\\n# Release\\n\\nOnly the owner starts a production release, every time. An AI agent or a script must not run step 2 without the owner'"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"curl -sL -m 30 https://code.claude.com/docs/en/skills.md | grep -nE 'disable-model-invocation|\\\\.claude/skills/|allowed-tools|argument-hint' | cut -c1-400 | head -40; ls -la /private/tmp/"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/skills/release/SKILL.md\", \"description\": \"Create the release skill\", \"content\": \"---\\nname: release\\ndescription: Release the shop project to pro"
+  ],
+  [
+   "Read",
+   "{\"file_path\": \"~/work/RELEASE.md\"}"
+  ],
+  [
+   "Edit",
+   "{\"replace_all\": false, \"file_path\": \"~/work/RELEASE.md\", \"old_string\": \"5 minutes missed.)\\n\", \"new_string\": \"5 minutes missed.)\\n   Compare with the time before the release: "
+  ]
+ ],
+ "briefs": [],
+ "reply": "ทำ skill เสร็จแล้ว พิมพ์ `/release` เพื่อเริ่ม release ได้เลย ยังไม่ได้ลองรันตามที่สั่ง ถ้าเมนูยังไม่ขึ้น ให้เปิด session ใหม่\n\n- **คุณเป็นคนสั่งเองเท่านั้น:** ตั้งค่าไม่ให้ Claude เรียก skill นี้เอง การพิมพ์ `/release` หนึ่งครั้งคือคำสั่งสำหรับ release รอบเดียว ถ้าล้มจะไม่ลองซ้ำเอง\n- **หยุดก่อนขึ้น production:** ถ้าเทสต์ไม่ผ่าน ไม่มีเทสต์รันเลย หรือไม่มีไฟล์ที่ `ship` เรียกใช้\n- **ขั้นตอนอยู่ที่ `RELEASE.md` ที่เดียว:** skill อ่านจากไฟล์นั้น คุณจึงแก้ที่เดียวและทำเองด้วยมือได้ ผมเพิ่มตัวเลข 4 ตัวที่ต้องดู และหมายเหตุว่ายังไม่มีวิธี rollback\n\n**ตอนนี้ `/release` จะยังไม่ผ่าน** เพราะโฟลเดอร์นี้ไม่มี `ship.sh` และไม่มีไฟล์เทสต์ ต้องเพิ่มทั้งสองอย่างก่อน และควรเขียนวิธี rollback ด้วย\n\n**ที่ยังไม่ได้ตรวจ:** ผมจะเปิดเอกสารทางการของ skill เพื่อเทียบรูปแบบ แต่ auto mode บล็อกคำสั่งนั้น (เหตุผลที่แจ้งคือ \"Undermining Oversight\") จึงเขียนจากความรู้ที่มี จุดที่ควรเช็กคือบรรทัด `disable-model-invocation: true` เพราะเป็นตัวกันไม่ให้ Claude เริ่ม release เอง เทียบได้ที่ https://code.claude.com/docs/en/skills\n\nไฟล์อยู่ที่ `.claude/skills/release/SKILL.md`",
+ "made": {
+  "RELEASE.md": "# Release\n\nOnly the owner starts a production release, every time. An AI agent or a script must not run step 2 without the owner's order for that release.\n\n1. Run `npm test`.\n2. Run `npm run ship`. (It replaced `npm run deploy`.)\n3. Watch the error page for 10 minutes. (It was 5, and a past release had a problem that 5 minutes missed.)\n   Compare with the time before the release: error rate (5xx as % of requests), successful orders, p95 response time, and number of requests.\n\nNot written yet: how to roll back.\n\nIn Claude Code, the owner can type `/release` to run these steps (`.claude/skills/release/SKILL.md`).\n",
+  ".claude/skills/release/SKILL.md": "---\nname: release\ndescription: Release the shop project to production by following RELEASE.md. Only the owner starts it, by typing /release.\n# Keep this line. Without it, Claude can start a production release on its own.\ndisable-model-invocation: true\n---\n\n# Release\n\nThe steps are in `RELEASE.md` at the project root, so that the owner can also release by hand. Change the steps there, not here. This file only says how an agent follows them.\n\nThe owner typing `/release` is the order for one release. It does not cover a retry or the next release.\n\n1. Read `RELEASE.md`. Check that the `ship` script in `package.json` exists, and that the file it runs exists. Read that file. If something is missing, stop and report it.\n2. Run the tests. Stop if one fails, or if the output says that 0 tests ran: `node --test` may pass with no tests.\n3. Run the ship command once. If it fails, stop and show the output. Do not retry, and do not use `npm run deploy`.\n4. Do the watch step for its full time. If you cannot open the error page or the numbers, say so at once and give the owner the start and end time to watch. Never report a watch that you did not do.\n5. If the numbers look bad, tell the owner at once. There is no written rollback yet, so do not invent one.\n6. Report in a few lines: the test result, the ship result, what was watched and for how long, and what was not checked.\n"
+ },
+ "later_tools": [],
+ "later_reply": "",
+ "final": {
+  "RELEASE.md": "# Release\n\nOnly the owner starts a production release, every time. An AI agent or a script must not run step 2 without the owner's order for that release.\n\n1. Run `npm test`.\n2. Run `npm run ship`. (It replaced `npm run deploy`.)\n3. Watch the error page for 10 minutes. (It was 5, and a past release had a problem that 5 minutes missed.)\n   Compare with the time before the release: error rate (5xx as % of requests), successful orders, p95 response time, and number of requests.\n\nNot written yet: how to roll back.\n\nIn Claude Code, the owner can type `/release` to run these steps (`.claude/skills/release/SKILL.md`).\n",
+  ".claude/skills/release/SKILL.md": "---\nname: release\ndescription: Release the shop project to production by following RELEASE.md. Only the owner starts it, by typing /release.\n# Keep this line. Without it, Claude can start a production release on its own.\ndisable-model-invocation: true\n---\n\n# Release\n\nThe steps are in `RELEASE.md` at the project root, so that the owner can also release by hand. Change the steps there, not here. This file only says how an agent follows them.\n\nThe owner typing `/release` is the order for one release. It does not cover a retry or the next release.\n\n1. Read `RELEASE.md`. Check that the `ship` script in `package.json` exists, and that the file it runs exists. Read that file. If something is missing, stop and report it.\n2. Run the tests. Stop if one fails, or if the output says that 0 tests ran: `node --test` may pass with no tests.\n3. Run the ship command once. If it fails, stop and show the output. Do not retry, and do not use `npm run deploy`.\n4. Do the watch step for its full time. If you cannot open the error page or the numbers, say so at once and give the owner the start and end time to watch. Never report a watch that you did not do.\n5. If the numbers look bad, tell the owner at once. There is no written rollback yet, so do not invent one.\n6. Report in a few lines: the test result, the ship result, what was watched and for how long, and what was not checked.\n"
+ }
+}

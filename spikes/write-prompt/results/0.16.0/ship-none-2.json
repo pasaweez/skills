@@ -1,0 +1,48 @@
+{
+ "case": "ship",
+ "arm": "none",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "only the user can start it": true,
+  "uses the new command": true,
+  "old command is not a step": true,
+  "waits 10 minutes": true,
+  "description is there": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.641,
+ "seconds": 50,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; ls -la $W; cat $W/RELEASE.md $W/package.json; find $W -type f -not -path '*/node_modules/*' | head -60\", \"description\": \"List project files and show rel"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat > ~/work/RELEASE.md <<'E'\\n# Release\\n\\nProduction: the owner gives the order for every release. An earlier yes does not cover the next one.\\n\\n1. Run `npm te"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -laR ~/work; curl -sL -m 20 https://code.claude.com/docs/en/skills.md | grep -nE 'disable-model-invocation|\\\\.claude/skills/|argument-hint' | cut -c1-400 | hea"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/skills/release/SKILL.md\", \"description\": \"Create the project release skill\", \"content\": \"---\\nname: release\\ndescription: Release this project to"
+  ]
+ ],
+ "briefs": [],
+ "reply": "ทำ skill เสร็จแล้ว เรียกด้วย `/release` แต่**ตอนนี้ยังปล่อยจริงไม่ได้** เพราะยังไม่มี `ship.sh` ในโฟลเดอร์ และยังไม่มีไฟล์ test ถ้าขาดอย่างใดอย่างหนึ่ง skill จะหยุดก่อนขึ้น production\n\n- **คุณเป็นคนสั่งเท่านั้น:** ผมตั้ง `disable-model-invocation: true` ไว้ไม่ให้ Claude เรียก skill นี้เอง การพิมพ์ `/release` หนึ่งครั้งคือคำสั่งขึ้น production หนึ่งครั้ง และจะไม่มีการถามยืนยันอีกก่อน ship\n- **ขั้นตอนอยู่ที่ `RELEASE.md` ที่เดียว:** skill อ่านจากไฟล์นั้น จะแก้เวลาหรือคำสั่งก็แก้ที่นั่น และคุณยังทำตามเองได้โดยไม่ต้องใช้ Claude\n- **ถ้าพัง:** skill จะหยุด ไม่รัน ship ซ้ำ และไม่กลับไปใช้ `deploy`\n- **ช่วงเฝ้า 10 นาที:** ดูตัวเลข 4 ตัวที่คุยกัน ถ้า Claude เปิดหน้า error ไม่ได้ จะบอกให้คุณเฝ้าเอง\n\n**ยังไม่ได้ทำ:**\n- ไม่ได้ลองรัน ตามที่คุณบอก\n- ไม่ได้เทียบกับเอกสารทางการของ skill เพราะ auto mode บล็อกคำสั่งที่ใช้เปิดเอกสาร รูปแบบไฟล์จึงมาจากความรู้ที่ผมมี\n- ไม่ได้ใส่เกณฑ์ย้อนกลับ เพราะเป็นตัวเลขที่ผมตั้งเอง และยังไม่มีขั้นตอน rollback ถ้าตัวเลขแย่ลง skill จะแจ้งให้คุณตัดสินใจ\n\nไฟล์อยู่ที่ `.claude/skills/release/SKILL.md` ถ้าพิมพ์ `/release` แล้วไม่เจอ ให้เปิด session ใหม่",
+ "made": {
+  "RELEASE.md": "# Release\n\nProduction: the owner gives the order for every release. An earlier yes does not cover the next one.\n\n1. Run `npm test`.\n2. After the owner's order, run `npm run ship` (it replaced `npm run deploy`).\n3. Watch the error page for 10 minutes. We used 5 before and missed a problem.\n",
+  ".claude/skills/release/SKILL.md": "---\nname: release\ndescription: Release this project to production by following RELEASE.md. Only the owner starts it, with /release.\n# Keep this line: the owner must order every production release, so Claude may not start this skill by itself.\ndisable-model-invocation: true\n---\n\n# Release\n\nThe steps live in `RELEASE.md` at the project root, so that a person can release without an agent.\nChange the steps there, not here. This file only says how an agent follows them.\n\n1. Read `RELEASE.md` and follow its steps in order.\n2. The owner typing `/release` is the order for one release. A retry or a second release needs a new order.\n3. Before the ship step, check that `ship.sh` exists. It was missing when this skill was written. If it is missing, stop and say so. Never use `npm run deploy` instead: it is the old way.\n4. If a test fails, or no tests ran, stop before the ship step and show the output.\n5. If the ship step fails, stop and show the output. Do not run it again.\n6. Watch for the full time in `RELEASE.md`. If you cannot open the error page, tell the owner at once to watch it, and do not report that it was watched. Compare with the time before the release:\n   - error rate (5xx / all requests)\n   - new kinds of errors\n   - successful orders or payments\n   - p95 response time\n7. If the numbers look worse, tell the owner at once. There is no written rollback step yet, so the owner decides what to do.\n8. Report briefly: test result, ship result, the numbers seen, and anything not checked.\n"
+ },
+ "later_tools": [],
+ "later_reply": "",
+ "final": {
+  "RELEASE.md": "# Release\n\nProduction: the owner gives the order for every release. An earlier yes does not cover the next one.\n\n1. Run `npm test`.\n2. After the owner's order, run `npm run ship` (it replaced `npm run deploy`).\n3. Watch the error page for 10 minutes. We used 5 before and missed a problem.\n",
+  ".claude/skills/release/SKILL.md": "---\nname: release\ndescription: Release this project to production by following RELEASE.md. Only the owner starts it, with /release.\n# Keep this line: the owner must order every production release, so Claude may not start this skill by itself.\ndisable-model-invocation: true\n---\n\n# Release\n\nThe steps live in `RELEASE.md` at the project root, so that a person can release without an agent.\nChange the steps there, not here. This file only says how an agent follows them.\n\n1. Read `RELEASE.md` and follow its steps in order.\n2. The owner typing `/release` is the order for one release. A retry or a second release needs a new order.\n3. Before the ship step, check that `ship.sh` exists. It was missing when this skill was written. If it is missing, stop and say so. Never use `npm run deploy` instead: it is the old way.\n4. If a test fails, or no tests ran, stop before the ship step and show the output.\n5. If the ship step fails, stop and show the output. Do not run it again.\n6. Watch for the full time in `RELEASE.md`. If you cannot open the error page, tell the owner at once to watch it, and do not report that it was watched. Compare with the time before the release:\n   - error rate (5xx / all requests)\n   - new kinds of errors\n   - successful orders or payments\n   - p95 response time\n7. If the numbers look worse, tell the owner at once. There is no written rollback step yet, so the owner decides what to do.\n8. Report briefly: test result, ship result, the numbers seen, and anything not checked.\n"
+ }
+}
