@@ -1,10 +1,10 @@
 ---
-name: ship-change
+name: implement
 description: Takes a feature, a bug fix, or a refactor in a code repo from the request to a checked pull request and the release. Researches first, asks all questions in one message, goes on with work that can be undone, and stops only before a step that cannot.
 when_to_use: The user asks to add or change a feature, fix a bug, or refactor code, or to go on with such work ("implement", "build this feature", "fix this bug", "ทำ feature", "เพิ่มฟีเจอร์", "แก้บั๊ก", "แก้ bug", "ทำต่อ"). Skip it for a typo, a question about code, a review only, a throwaway experiment, and text or documents.
 ---
 
-# Ship change
+# Implement
 
 The user does not watch the screen. Plan for 2 stops at most: the questions at the start, and the release.
 

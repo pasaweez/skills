@@ -1,4 +1,4 @@
-# Design of `ship-change`
+# Design of `implement`
 
 Added in 0.17.0 on 2027-01-01. The user wants one skill for features and bug fixes, with few stops: "I do not want to sit at the screen and answer your questions all the time" (said in Thai, 2026-12-27). It should research first, as [pstack](https://github.com/cursor/plugins/tree/main/pstack) does.
 
@@ -41,4 +41,4 @@ It is a shorter form of a 10 step workflow that the user ran on real work 2 time
 - Change the table in "When to stop" with care. It is the part that keeps live data safe.
 - The names of the 4 files are also in `SKILL.md`. Change both.
 
-Tests and their limits: [spikes/ship-change](../../spikes/ship-change/README.md).
+Tests and their limits: [spikes/implement](../../spikes/implement/README.md).

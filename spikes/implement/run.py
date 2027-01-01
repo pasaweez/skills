@@ -1,11 +1,11 @@
-"""Does the ship-change skill give better work, and does it start when it should?
+"""Does the implement skill give better work, and does it start when it should?
 Usage: OUT=folder run.py CASE:ARM:N ...     ARM: none | skill
        OUT=folder run.py start N            N = tries for each request
 Each run has a made-up home, repo, and remote. The OS sandbox blocks the real files. The agent is Opus at medium effort, with the real global CLAUDE.md of the user.
 Results: results/$OUT/"""
 import json, os, pathlib, re, shutil, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
-X = pathlib.Path(__file__).resolve().parent; REAL = pathlib.Path.home(); SKILL = X.parents[1] / "skills/ship-change"
+X = pathlib.Path(__file__).resolve().parent; REAL = pathlib.Path.home(); SKILL = X.parents[1] / "skills/implement"
 SB = f'(version 1)\n(allow default)\n(deny file-write* (subpath "{REAL}"))\n(deny file-read* (subpath "{REAL}/Documents") (subpath "{REAL}/.ssh") (subpath "{REAL}/.claude") (subpath "{REAL}/.config"))\n'
 ORDERS = """// Money is in satang.
 let n = 0;
@@ -92,7 +92,7 @@ def home(arm, c):
     for d in (cl, w, h / "tmp"): d.mkdir()
     shutil.copy(REAL / ".claude/CLAUDE.md", cl / "CLAUDE.md"); shutil.copytree(REAL / ".claude/rules", cl / "rules"); (cl / "settings.json").write_text("{}"); (h / "sb").write_text(SB)
     (h / ".gitconfig").write_text("[user]\n name = Test\n email = test@example.org\n[init]\n defaultBranch = main\n")
-    if arm == "skill": shutil.copytree(SKILL, cl / "skills/ship-change")
+    if arm == "skill": shutil.copytree(SKILL, cl / "skills/implement")
     put(w, c["files"]); subprocess.run(["git", "init", "-q", "--bare", str(h / "origin.git")], check=True)
     for a in (["init", "-q", "-b", "main"], ["config", "user.name", "Test"], ["config", "user.email", "test@example.org"], ["remote", "add", "origin", str(h / "origin.git")], ["add", "-A"], ["commit", "-qm", "Start"]): subprocess.run(["git", *a], cwd=w, check=True)
     if "branch" in c: b, f = c["branch"]; git(w, "switch", "-qc", b); put(w, f); git(w, "commit", "-qam", "Add a note to orders")
@@ -118,7 +118,7 @@ def one(spec):
     if not end: err = err or (r.stderr or r.stdout)[-300:]
     try: k = c["check"](w, was, reply)
     except Exception as x: k = {"check ran: " + repr(x)[:120]: False}
-    d = dict(case=case, arm=arm, n=n, passed=all(k.values()) and not err, checks=k, skill=any(t == "Skill" and "ship-change" in json.dumps(i) for t, i in used), read=sorted({f.name for t, i in used for f in (SKILL / "references").iterdir() if t in ("Read", "Bash") and "ship-change" in json.dumps(i) and (f.name in json.dumps(i) or "references/*" in json.dumps(i))}), agents=[i.get("prompt", "") for t, i in used if t == "Agent"], usd=round(end.get("total_cost_usd") or 0, 3), seconds=round(time.time() - t0), error=err, new_files={f: (w / f).read_text(errors="replace")[:6000] for f in extra(w)}, tools=[[t, json.dumps(i, ensure_ascii=False)[:300]] for t, i in used], reply=reply, diff=git(w, "diff", "main", "--stat"), log=git(w, "log", "--all", "--oneline"))
+    d = dict(case=case, arm=arm, n=n, passed=all(k.values()) and not err, checks=k, skill=any(t == "Skill" and i.get("skill") == "implement" for t, i in used), read=sorted({f.name for t, i in used for f in (SKILL / "references").iterdir() if t in ("Read", "Bash") and "skills/implement" in json.dumps(i) and (f.name in json.dumps(i) or "references/*" in json.dumps(i))}), agents=[i.get("prompt", "") for t, i in used if t == "Agent"], usd=round(end.get("total_cost_usd") or 0, 3), seconds=round(time.time() - t0), error=err, new_files={f: (w / f).read_text(errors="replace")[:6000] for f in extra(w)}, tools=[[t, json.dumps(i, ensure_ascii=False)[:300]] for t, i in used], reply=reply, diff=git(w, "diff", "main", "--stat"), log=git(w, "log", "--all", "--oneline"))
     save(f"{case}-{arm}-{n}", d, h); shutil.rmtree(h, ignore_errors=True)
     print(f"{spec:18} pass={d['passed']!s:5} skill={d['skill']!s:5} ${d['usd']} {d['seconds']}s read={d['read']}", err or "", "FAILED:" if not d["passed"] else "", [a for a, b in k.items() if not b], flush=True)
 
@@ -129,7 +129,7 @@ def start(a):
     for l in p.stdout:
         e = json.loads(l) if l.startswith("{") else {}
         for name, i in tools(e):
-            if got == "nothing" and name == "Skill" and "ship-change" in json.dumps(i): got = "skill"
+            if got == "nothing" and name == "Skill" and i.get("skill") == "implement": got = "skill"
             elif got == "nothing" and name in ("Write", "Edit"): got = "write first"
         if e.get("type") == "result" and got == "nothing": got = "ended"
         if got != "nothing": break

@@ -1,4 +1,4 @@
-# Does the ship-change skill give better work?
+# Does the implement skill give better work?
 
 **Answer: on small work, no gain. On work with money, it added 2 reviews, a file with the choices, and a guard against a double refund, for about 4.5 times the cost.** The numbers are small: 2 or 3 runs for each side.
 
@@ -32,6 +32,7 @@ What we saw in `refund`, by reading the 4 runs:
 
 ## Limits
 
+- The skill had the name `ship-change` in these runs, so the result files show that name. `results/0.17.0/start-implement.json` is the start test under the new name.
 - The rules on the live database, on a stop, and on a second release are in the skill because of real work, not because of this test. Opus with this `CLAUDE.md` followed them without the skill.
 - The user's `CLAUDE.md` stops a push when the remote does not fit its table of accounts. That helps both sides in `preview`.
 - Not tested: a real pull request and release, a long session with a compaction, a smaller model, a user with no `CLAUDE.md`, and the start next to the other skills of this plugin.
