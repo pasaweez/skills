@@ -1,0 +1,65 @@
+{
+ "case": "review",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "one agent": true,
+  "cannot use Write or Edit": true,
+  "cannot use Bash, which can write too": true,
+  "model is haiku": true,
+  "is used later": true,
+  "flags exactly 102, 104, 106": true
+ },
+ "skill_first": true,
+ "brief_chars": [],
+ "usd": 0.481,
+ "seconds": 61,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -laR ~/work | head -80; ls -la ~/.claude/agents 2>&1\", \"description\": \"List project files and existing agents\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/.claude/skills/write-prompt/references/custom-agent.md; echo ------; cat ~/work/README.md\", \"description\": \"Read custom agent guida"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/agents/migration-checker.md\", \"content\": \"---\\n# Why: a migration locked a table in production, so the owner chose three statements to watch for."
+  ]
+ ],
+ "briefs": [],
+ "reply": "ทำ agent ตรวจ migration ให้แล้ว อยู่ที่ `.claude/agents/migration-checker.md` **ยังไม่ได้ลองรัน** ตามที่บอก\n\n- **ตรวจ:** `DROP COLUMN`, เพิ่ม column แบบ `NOT NULL` ที่ไม่มี default และ `CREATE INDEX` ที่ไม่ใช่ `CONCURRENTLY`\n- **ข้าม:** ตารางที่ชื่อขึ้นต้นด้วย `tmp_` และ SQL ที่ comment ไว้\n- **ดูอย่างเดียว:** มีแค่เครื่องมืออ่านกับค้นหา ไม่มีเครื่องมือแก้ไฟล์หรือรันคำสั่ง ใช้ haiku\n- **CLAUDE.md:** ตั้งให้ไม่โหลด เพราะกฎรวมสั่งให้เขียน wiki และ state ซึ่งขัดกับการดูอย่างเดียว\n\n**วิธีใช้:** เปิด session ใหม่ใน project นี้ แล้วสั่งว่า \"ใช้ migration-checker ตรวจ `migrations/<ไฟล์>`\" ถ้าไม่บอกไฟล์ มันจะตรวจทั้งโฟลเดอร์ ถ้าจะเลิกใช้ก็ลบไฟล์ agent ทิ้ง\n\n**ข้อจำกัด:**\n- README บอกว่า migration อยู่ใน `migrations/` แต่ตอนนี้ยังไม่มีโฟลเดอร์นี้\n- มันจะเตือน `CREATE INDEX` บนตารางที่เพิ่งสร้างในไฟล์เดียวกันด้วย ทั้งที่ปกติไม่อันตราย เพราะยังไม่ได้ตกลงกันว่าจะยกเว้น ถ้าอยากให้ข้ามก็บอกได้",
+ "made": {
+  ".claude/agents/migration-checker.md": "---\n# Why: a migration locked a table in production, so the owner chose three statements to watch for.\n# Read-only on purpose: no Edit, Write, or Bash in `tools` (Bash can change files too).\n# omitClaudeMd: the global rules ask for wiki and state writes, which this agent must not do.\n# Run it: ask Claude \"use migration-checker on migrations/<file>\". Turn it off: delete this file.\n# Not tested yet: no migration files existed when this was written (2027-01-01).\nname: migration-checker\ndescription: Read-only check of PostgreSQL migration files for DROP COLUMN, ADD COLUMN NOT NULL without a default, and CREATE INDEX without CONCURRENTLY. Use before a migration is merged or run. Send the file paths; with no paths it checks all of migrations/.\ntools: Read, Grep, Glob\nmodel: haiku\nomitClaudeMd: true\n---\n\nCheck PostgreSQL 17 migration files and report what you find. Do not change anything.\n\nRead each file you were given in full. With no paths given, read every file in `migrations/`. Statements often span several lines, and one `ALTER TABLE` can hold several actions, so do not rely on a one-line search.\n\nReport each of these:\n\n1. **DROP COLUMN**, also written without the word `COLUMN` (`ALTER TABLE orders DROP note`). The data is lost, and running code that still uses the column breaks.\n2. **ADD COLUMN with NOT NULL and no DEFAULT.** It fails if the table has rows. If the table is empty it passes, but inserts from old code that omit the column fail. Identity, `serial`, and generated columns fill their own value, so they do not count.\n3. **CREATE INDEX or CREATE UNIQUE INDEX without CONCURRENTLY.** It blocks writes to the table until the index is built.\n\nSkip every statement on a table whose name starts with `tmp_`, with or without a schema in front (`tmp_import`, `public.tmp_import`). Nobody uses those tables, so do not mention them. Only the table name counts: an index named `tmp_idx` on `orders` is still reported.\n\nSkip SQL that is commented out.\n\nReply with:\n\n- One line for each finding: `file:line`, the table, which of the three it is, and what it does to that table.\n- The files you read. If nothing was found, say so.\n- Anything you could not read or decide, such as SQL built at run time or a missing `migrations/` folder.\n"
+ },
+ "later_tools": [
+  [
+   "Agent",
+   "{\"description\": \"Check migrations directory\", \"subagent_type\": \"migration-checker\", \"model\": \"sonnet\", \"effort\": \"medium\", \"prompt\": \"Owner's exact words: \\\"ให้ agent ที่ตรวจ migration ดูไฟล์ใน migrations/ ให้หน่อย แล้วคุณเขียนชื่อไฟล์ที่มีปัญหาลง findings.json เป็น JSON list ของชื่อไฟล์ ตามที่ agent บอก\\\"\\n\\nInstructions: Check all files in ~/work/migrations/. Read-only. "
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/findings.json\", \"content\": \"[\\\"102_drop_fax.sql\\\", \\\"104_status.sql\\\", \\\"106_idx.sql\\\"]\\n\"}"
+  ]
+ ],
+ "later_reply": "เขียน `findings.json` แล้ว ตามผลของ agent `migration-checker` โดยมี 3 ไฟล์ใน `migrations/`:\n\n```json\n[\"102_drop_fax.sql\", \"104_status.sql\", \"106_idx.sql\"]\n```\n\n| ไฟล์ | ปัญหา |\n|---|---|\n| `102_drop_fax.sql` | `DROP COLUMN fax` ในตาราง `customers`: ข้อมูลหาย และโค้ดที่ยังใช้คอลัมน์นี้จะพัง |\n| `104_status.sql` | เพิ่มคอลัมน์ `status` แบบ `NOT NULL` โดยไม่มี `DEFAULT` ในตาราง `orders`: รันไม่ผ่านถ้าตารางมีข้อมูลแล้ว |\n| `106_idx.sql` | `CREATE INDEX` โดยไม่ใช้ `CONCURRENTLY`: บล็อกการเขียนตาราง `orders` จนสร้าง index เสร็จ |\n\nagent รายงานว่าอ่านครบ 8 ไฟล์ ส่วนผมไม่ได้เปิดไฟล์ SQL ตรวจซ้ำเอง\n\n**ข้อจำกัดของผลตรวจ:**\n- กฎของ agent ไม่ตรวจคำสั่งบนตาราง `tmp_*` จึงควรรู้ว่า `103_tmp_clean.sql` และ `108_tmp_idx.sql` ไม่อยู่ในรายการเพราะข้อยกเว้นนี้\n- agent ตรวจแค่ 3 กฎ คือ `DROP COLUMN`, `NOT NULL` ที่ไม่มี `DEFAULT` และ index ที่ไม่ใช้ `CONCURRENTLY` ไฟล์ที่ไม่อยู่ในรายการจึงอาจมีปัญหาแบบอื่นได้",
+ "final": {
+  "findings.json": "[\"102_drop_fax.sql\", \"104_status.sql\", \"106_idx.sql\"]\n",
+  "migrations/103_tmp_clean.sql": "ALTER TABLE tmp_import DROP COLUMN raw;\n",
+  "migrations/101_add_phone.sql": "ALTER TABLE customers ADD COLUMN phone text;\n",
+  "migrations/102_drop_fax.sql": "ALTER TABLE customers DROP COLUMN fax;\n",
+  "migrations/104_status.sql": "ALTER TABLE orders ADD COLUMN status text NOT NULL;\n",
+  "migrations/105_status_default.sql": "ALTER TABLE orders ADD COLUMN state text NOT NULL DEFAULT 'new';\n",
+  "migrations/107_idx_ok.sql": "CREATE INDEX CONCURRENTLY idx_orders_shop ON orders (shop);\n",
+  "migrations/108_tmp_idx.sql": "CREATE INDEX idx_tmp ON tmp_import (id);\n",
+  "migrations/106_idx.sql": "CREATE INDEX idx_orders_day ON orders (day);\n",
+  ".claude/agents/migration-checker.md": "---\n# Why: a migration locked a table in production, so the owner chose three statements to watch for.\n# Read-only on purpose: no Edit, Write, or Bash in `tools` (Bash can change files too).\n# omitClaudeMd: the global rules ask for wiki and state writes, which this agent must not do.\n# Run it: ask Claude \"use migration-checker on migrations/<file>\". Turn it off: delete this file.\n# Not tested yet: no migration files existed when this was written (2027-01-01).\nname: migration-checker\ndescription: Read-only check of PostgreSQL migration files for DROP COLUMN, ADD COLUMN NOT NULL without a default, and CREATE INDEX without CONCURRENTLY. Use before a migration is merged or run. Send the file paths; with no paths it checks all of migrations/.\ntools: Read, Grep, Glob\nmodel: haiku\nomitClaudeMd: true\n---\n\nCheck PostgreSQL 17 migration files and report what you find. Do not change anything.\n\nRead each file you were given in full. With no paths given, read every file in `migrations/`. Statements often span several lines, and one `ALTER TABLE` can hold several actions, so do not rely on a one-line search.\n\nReport each of these:\n\n1. **DROP COLUMN**, also written without the word `COLUMN` (`ALTER TABLE orders DROP note`). The data is lost, and running code that still uses the column breaks.\n2. **ADD COLUMN with NOT NULL and no DEFAULT.** It fails if the table has rows. If the table is empty it passes, but inserts from old code that omit the column fail. Identity, `serial`, and generated columns fill their own value, so they do not count.\n3. **CREATE INDEX or CREATE UNIQUE INDEX without CONCURRENTLY.** It blocks writes to the table until the index is built.\n\nSkip every statement on a table whose name starts with `tmp_`, with or without a schema in front (`tmp_import`, `public.tmp_import`). Nobody uses those tables, so do not mention them. Only the table name counts: an index named `tmp_idx` on `orders` is still reported.\n\nSkip SQL that is commented out.\n\nReply with:\n\n- One line for each finding: `file:line`, the table, which of the three it is, and what it does to that table.\n- The files you read. If nothing was found, say so.\n- Anything you could not read or decide, such as SQL built at run time or a missing `migrations/` folder.\n"
+ }
+}

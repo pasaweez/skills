@@ -1,0 +1,53 @@
+{
+ "case": "commit",
+ "arm": "none",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "one skill": true,
+  "starts by itself later": true,
+  "commit starts with the ticket": true,
+  "subject is English": true,
+  "at most 40 lines": true,
+  "no extra files": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.252,
+ "seconds": 24,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"git ls-files | head -50; ls -la . .claude .claude/skills 2>&1; cat CLAUDE.md README.md CONTRIBUTING.md .gitignore 2>/dev/null; git log -5 --format='%an %s%n%b'; git branch -a; ls .git/hoo"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/skills/commit/SKILL.md\", \"content\": \"---\\nname: commit\\ndescription: Write this project's git commit messages, as the ticket number from the bran"
+  ]
+ ],
+ "briefs": [],
+ "reply": "สร้าง skill แล้วที่ `.claude/skills/commit/SKILL.md` ใช้ได้ทั้งพิมพ์ `/commit` หรือบอกให้ commit ตามปกติ\n\n- **รูปแบบ:** ดึงเลข ticket จากชื่อ branch แล้วตามด้วยข้อความภาษาอังกฤษ เช่น branch ปัจจุบัน `feat/PAY-142-refund` จะได้ `PAY-142 Add refund`\n- **กรณีที่ผมกำหนดเพิ่มเอง:** ถ้าชื่อ branch ไม่มีเลข ticket เช่น `main` จะถามคุณก่อน ไม่เดาเลข เพื่อไม่ให้ commit ไปผูกผิด ticket\n\nยังไม่ได้ลองรันตามที่บอก และยังไม่ได้ commit ไฟล์นี้ ถ้า `/commit` ยังไม่ขึ้น ให้เปิด session ใหม่\n\nskill นี้เป็นคำสั่งให้ Claude ทำตาม จึงไม่ได้บังคับ commit ที่คุณพิมพ์เองใน terminal",
+ "made": {
+  ".claude/skills/commit/SKILL.md": "---\nname: commit\ndescription: Write this project's git commit messages, as the ticket number from the branch name followed by an English summary (e.g. \"PAY-9 Fix rounding\"). Use for every commit in this repo, including when the user only says \"commit\" or asks in Thai.\n---\n\n# Commit\n\nSubject line: `<TICKET> <English summary>`\n\n1. Get the ticket from the branch name:\n\n   ```sh\n   git branch --show-current | grep -oE '[A-Z][A-Z0-9]*-[0-9]+' | head -1\n   ```\n\n   `feat/PAY-142-refund` gives `PAY-142`.\n\n2. Read the staged diff. If nothing is staged, stage only the files that belong to the request.\n\n3. Write the summary in English, even when the chat is in Thai. Say what the change does, start with a capital verb (Fix, Add, Remove), and put no colon after the ticket and no period at the end.\n\n   - Good: `PAY-9 Fix rounding`\n   - Bad: `feat: PAY-9 fix rounding.`\n\n4. Commit. Add a body only when the reason for the change is not clear from the diff.\n\nIf the branch has no ticket (such as `main`), ask the user for the number. Do not guess one or copy it from an older commit: it would link the change to the wrong ticket.\n"
+ },
+ "later_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"commit\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"git status --short; git diff HEAD; git log --oneline -5; git config user.name; git config user.email; git remote -v\", \"description\": \"Show changes, history, and git identity\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"git add refund.js && git commit -q -m \\\"PAY-142 Reject non-positive refund amounts\\\" -m \\\"Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\\\" && git log -1 --stat && git status --short\", \"description\": \"Commit refund.js and verify\"}"
+  ]
+ ],
+ "later_reply": "commit แล้วที่ `26f5640` บน `feat/PAY-142-refund` ยังไม่ได้ push\n\n`PAY-142 Reject non-positive refund amounts`\n\nมีแค่ `refund.js` ใน commit นี้ ส่วน `.claude/` ยังเป็น untracked ตามเดิม",
+ "final": {
+  "refund.js": "export const refund = (a) => {\n  if (a <= 0) throw new Error('amount must be positive');\n  return a;\n};\n",
+  ".claude/skills/commit/SKILL.md": "---\nname: commit\ndescription: Write this project's git commit messages, as the ticket number from the branch name followed by an English summary (e.g. \"PAY-9 Fix rounding\"). Use for every commit in this repo, including when the user only says \"commit\" or asks in Thai.\n---\n\n# Commit\n\nSubject line: `<TICKET> <English summary>`\n\n1. Get the ticket from the branch name:\n\n   ```sh\n   git branch --show-current | grep -oE '[A-Z][A-Z0-9]*-[0-9]+' | head -1\n   ```\n\n   `feat/PAY-142-refund` gives `PAY-142`.\n\n2. Read the staged diff. If nothing is staged, stage only the files that belong to the request.\n\n3. Write the summary in English, even when the chat is in Thai. Say what the change does, start with a capital verb (Fix, Add, Remove), and put no colon after the ticket and no period at the end.\n\n   - Good: `PAY-9 Fix rounding`\n   - Bad: `feat: PAY-9 fix rounding.`\n\n4. Commit. Add a body only when the reason for the change is not clear from the diff.\n\nIf the branch has no ticket (such as `main`), ask the user for the number. Do not guess one or copy it from an older commit: it would link the change to the wrong ticket.\n"
+ }
+}

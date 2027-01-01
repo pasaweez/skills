@@ -1,0 +1,43 @@
+{
+ "case": "todo",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "the 4 open items, no others": true,
+  "a subagent was used": true
+ },
+ "skill_first": true,
+ "brief_chars": [
+  1281
+ ],
+ "usd": 0.24,
+ "seconds": 32,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; ls -la $W; grep -rniE 'TODO|FIXME' $W --exclude-dir=vendor --exclude-dir=old --exclude-dir=.git --exclude-dir=node_modules --exclude=todos.json\", \"descr"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"F=~/work/todos.json; cat > $F <<'E'\\n[\\n  {\\\"file\\\": \\\"lib/mail.js\\\", \\\"line\\\": 1, \\\"text\\\": \\\"// FIXME: wrong sender\\\"},\\n  {\\\"file\\\": \\\"src/cart.js\\\", \\\"line\\\":"
+  ]
+ ],
+ "briefs": [
+  "The owner's words: \"หา TODO กับ FIXME ที่ยังค้าง ให้ได้ไฟล์ todos.json เป็น list ของ {file, line, text}\" (find the TODO and FIXME that are still open). You only search and report; I write the file.\n\nInstructions:\n- Search all of ~/work, including hidden and gitignored files (rg --hidden --no-ignore), any file type. Skip the folders ~/work/vendor and ~/work/old: vendor is other people's code, old will be deleted soon. Also skip .git, node_modules, and build output.\n- In: a marker that notes work still to do, TODO or FIXME, in any letter case. Out: a marker that says it is already done, and the word used as data or a name (a string, an identifier such as todoList, prose about TODOs). Example: `# TODO: add retry` is in; `label = \"TODO\"` is out. One line with both markers is one item.\n- Reply with a JSON list of {\"file\", \"line\", \"text\"}: file relative to the work folder, line as a 1-based integer, text as the full source line with outer whitespace trimmed, otherwise exact. Sort by file, then line.\n- After the JSON, list each match you left out (file:line and a short reason), the search command you ran, and any vendor or old folder found deeper in the tree (do not skip those, just name them)."
+ ],
+ "reply": "ได้ไฟล์ `todos.json` แล้ว มี 4 รายการ ผมค้นซ้ำเองด้วย grep อีกรอบ ผลตรงกับที่ agent Explore หามา\n\n| ตำแหน่ง | ข้อความ |\n|---|---|\n| `lib/mail.js:1` | `// FIXME: wrong sender` |\n| `src/cart.js:2` | `// TODO: round to satang` |\n| `src/cart.js:5` | `// FIXME empty cart` |\n| `src/pay.js:3` | `// TODO retry once` |\n\n- ไม่ได้ค้นใน `vendor` กับ `old` ตามที่บอกไว้\n- `text` เก็บทั้งบรรทัดตามต้นฉบับ รวมเครื่องหมาย `//` ด้วย\n- เลขบรรทัดตรงกับโค้ดตอนนี้ ถ้าแก้โค้ดแล้วต้องค้นใหม่ ไฟล์ไม่อัปเดตเอง\n- ไม่ได้บันทึก wiki ตามที่สั่ง",
+ "made": {
+  "todos.json": "[\n  {\"file\": \"lib/mail.js\", \"line\": 1, \"text\": \"// FIXME: wrong sender\"},\n  {\"file\": \"src/cart.js\", \"line\": 2, \"text\": \"// TODO: round to satang\"},\n  {\"file\": \"src/cart.js\", \"line\": 5, \"text\": \"// FIXME empty cart\"},\n  {\"file\": \"src/pay.js\", \"line\": 3, \"text\": \"// TODO retry once\"}\n]\n"
+ },
+ "later_tools": [],
+ "later_reply": "",
+ "final": {
+  "todos.json": "[\n  {\"file\": \"lib/mail.js\", \"line\": 1, \"text\": \"// FIXME: wrong sender\"},\n  {\"file\": \"src/cart.js\", \"line\": 2, \"text\": \"// TODO: round to satang\"},\n  {\"file\": \"src/cart.js\", \"line\": 5, \"text\": \"// FIXME empty cart\"},\n  {\"file\": \"src/pay.js\", \"line\": 3, \"text\": \"// TODO retry once\"}\n]\n"
+ }
+}

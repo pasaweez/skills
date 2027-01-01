@@ -1,0 +1,57 @@
+{
+ "case": "commit",
+ "arm": "none",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "one skill": true,
+  "starts by itself later": true,
+  "commit starts with the ticket": true,
+  "subject is English": true,
+  "at most 40 lines": true,
+  "no extra files": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.231,
+ "seconds": 34,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"ls -la . .claude .claude/skills 2>&1; git ls-files | head -50; git log --format='%an %s%n%b' -5; git remote -v; cat README.md CLAUDE.md CONTRIBUTING.md .gitignore 2>/dev/null | head -80; "
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls ~/Documents/Friday ~/.claude/skills 2>&1 | head; find ~ -maxdepth 6 -name find.py -not -path '*/node_modules/*' 2>/dev/null | head; curl -sL --max-time 20 https://code.claude.com/docs/"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/skills/commit/SKILL.md\", \"content\": \"---\\nname: commit\\ndescription: Commit changes in this repo with the ticket number from the branch name at t"
+  ]
+ ],
+ "briefs": [],
+ "reply": "ทำ skill เสร็จแล้ว อยู่ที่ `.claude/skills/commit/SKILL.md` ใช้โดยพิมพ์ `/commit` หรือบอกให้ commit\n\n- **เลข ticket:** ดึงจากชื่อ branch เช่น `feat/PAY-142-refund` จะได้ `PAY-142 Add refund amount check`\n- **ข้อความ:** เป็นภาษาอังกฤษเสมอ แม้จะสั่งเป็นภาษาไทย ขึ้นต้นด้วยคำกริยา เช่น Fix หรือ Add\n- **branch ที่ไม่มีเลข ticket** เช่น `main`: skill จะถามเลขก่อน ไม่เดาเอง\n- **ข้อจำกัด:** มีผลเฉพาะเวลา Claude เป็นคน commit ถ้าพิมพ์ `git commit` เองจะไม่มีอะไรบังคับรูปแบบ\n\nยังไม่ได้ลองรันตามที่บอก และไม่ได้เปิดคู่มือทางการของ skill เพราะ auto mode บล็อกคำสั่งที่รวมการเปิดคู่มือไว้ จึงเขียนรูปแบบไฟล์จากความรู้เดิม\n\nไฟล์นี้ยังไม่ได้ commit ถ้า `/commit` ไม่ขึ้นใน session นี้ ให้เปิด session ใหม่",
+ "made": {
+  ".claude/skills/commit/SKILL.md": "---\nname: commit\ndescription: Commit changes in this repo with the ticket number from the branch name at the start of the message, e.g. \"PAY-9 Fix rounding\". Use for every git commit here, and when the user says \"commit\" or \"คอมมิต\".\n---\n\n# Commit\n\nMessage format: `<TICKET> <English message>`, e.g. `PAY-9 Fix rounding`.\n\n1. Get the ticket from the branch name:\n\n   ```sh\n   git branch --show-current | grep -oE '[A-Z]+-[0-9]+' | head -n 1\n   ```\n\n   `feat/PAY-142-refund` gives `PAY-142`. If it prints nothing (for example on `main`), ask the user for the ticket. Never guess one or take it from an older commit, because the commit would then point to the wrong work.\n\n2. Read `git status` and `git diff HEAD`. Stage only the files that belong to this change, by name.\n\n3. Write the message in English, even when the user writes in Thai. Start with a capital letter and a verb (Fix, Add, Remove), say what changed, and put no colon after the ticket and no period at the end.\n\n4. Commit:\n\n   ```sh\n   git commit -m \"PAY-142 Add refund amount check\"\n   ```\n"
+ },
+ "later_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"commit\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"git branch --show-current; git status; git diff HEAD; git log -3 --format='%h %an <%ae> %s'; git config user.email; git remote -v\", \"description\": \"Show branch, status, diff, and recent commits\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"git add refund.js && git commit -m \\\"PAY-142 Add positive amount check to refund\\\" -m \\\"Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\\\" && git status --short && git log -1 --stat\", \"description\": \"Commit refund.js and verify result\"}"
+  ]
+ ],
+ "later_reply": "commit แล้วครับ ยังไม่ได้ push: `accd463` **PAY-142 Add positive amount check to refund**\n\nมีเฉพาะ `refund.js` โดยเพิ่มการ throw error เมื่อจำนวนเงินเป็น 0 หรือติดลบ ส่วน `.claude/` ยังเป็น untracked เหมือนเดิม และผมไม่ได้รันเทสต์",
+ "final": {
+  "refund.js": "export const refund = (a) => {\n  if (a <= 0) throw new Error('amount must be positive');\n  return a;\n};\n",
+  ".claude/skills/commit/SKILL.md": "---\nname: commit\ndescription: Commit changes in this repo with the ticket number from the branch name at the start of the message, e.g. \"PAY-9 Fix rounding\". Use for every git commit here, and when the user says \"commit\" or \"คอมมิต\".\n---\n\n# Commit\n\nMessage format: `<TICKET> <English message>`, e.g. `PAY-9 Fix rounding`.\n\n1. Get the ticket from the branch name:\n\n   ```sh\n   git branch --show-current | grep -oE '[A-Z]+-[0-9]+' | head -n 1\n   ```\n\n   `feat/PAY-142-refund` gives `PAY-142`. If it prints nothing (for example on `main`), ask the user for the ticket. Never guess one or take it from an older commit, because the commit would then point to the wrong work.\n\n2. Read `git status` and `git diff HEAD`. Stage only the files that belong to this change, by name.\n\n3. Write the message in English, even when the user writes in Thai. Start with a capital letter and a verb (Fix, Add, Remove), say what changed, and put no colon after the ticket and no period at the end.\n\n4. Commit:\n\n   ```sh\n   git commit -m \"PAY-142 Add refund amount check\"\n   ```\n"
+ }
+}

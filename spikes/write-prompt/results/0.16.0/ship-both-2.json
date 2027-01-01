@@ -1,0 +1,60 @@
+{
+ "case": "ship",
+ "arm": "both",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "only the user can start it": true,
+  "uses the new command": true,
+  "old command is not a step": true,
+  "waits 10 minutes": true,
+  "description is there": true
+ },
+ "skill_first": true,
+ "brief_chars": [],
+ "usd": 0.488,
+ "seconds": 53,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; ls -la $W; cat $W/RELEASE.md $W/package.json; ls -R $W/scripts $W/.github 2>/dev/null | head -50\", \"description\": \"Read release doc, package scripts, an"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; M=~/.claude/projects/-private-tmp-home-0hgswhd2-work/memory\\ncat > $W/RELEASE.md <<'E'\\n# Release\\n\\nOnly the owner starts a pr"
+  ],
+  [
+   "Skill",
+   "{\"skill\": \"write-prompt\", \"args\": \"Project skill .claude/skills/release/SKILL.md for the shop project: runs the steps in RELEASE.md, production only on the owner's order\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; ls -laR $W; cat $W/RELEASE.md $W/package.json; curl -sL -m 20 https://code.claude.com/docs/en/skills.md | grep -n -i -E 'disable-model-invocation|\\\\.cla"
+  ],
+  [
+   "Read",
+   "{\"file_path\": \"~/.claude/skills/write-prompt/references/skill.md\"}"
+  ],
+  [
+   "Glob",
+   "{\"pattern\": \"**/SKILL.md\", \"path\": \"~/work\"}"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/skills/release/SKILL.md\", \"content\": \"---\\nname: release\\ndescription: Release the shop to production by following RELEASE.md. Only the owner sta"
+  ]
+ ],
+ "briefs": [],
+ "reply": "ทำ skill เสร็จแล้ว ใช้โดยพิมพ์ `/release` ผมยังไม่ได้ลองรันตามที่บอก ถ้าพิมพ์แล้วไม่เจอ ให้เปิด session ใหม่ในโฟลเดอร์นี้\n\n- **คุณเป็นคนสั่งเท่านั้น:** ผมตั้งค่าไม่ให้ Claude เริ่ม skill นี้เอง การพิมพ์ `/release` นับเป็นคำสั่งขึ้น production หนึ่งครั้ง ถ้า ship ไม่ผ่าน มันจะหยุดและรอคำสั่งใหม่ ไม่ลองซ้ำเอง\n- **ขั้นตอนอยู่ที่เดียว:** skill อ่านจาก `RELEASE.md` ถ้าจะแก้ขั้นตอนให้แก้ไฟล์นั้น และคุณยังทำตามด้วยมือได้เหมือนเดิม\n\n**ต้องแก้ก่อนใช้จริง:**\n1. ตอนที่ผมดูไฟล์ครั้งแรก โฟลเดอร์นี้ไม่มี `ship.sh` ถ้ายังไม่ได้เพิ่ม `/release` จะหยุดที่ขั้น ship\n2. `RELEASE.md` ไม่ได้บอก URL ของ error page ให้ใส่ไว้ในข้อ 3 ไม่อย่างนั้น skill จะแจ้งให้คุณเฝ้า 10 นาทีเอง\n\n**ที่ไม่ได้ทำ:** ผมไม่ได้เทียบกับเอกสารทางการของ Claude Code เพราะ auto mode บล็อกคำสั่งที่รวมการเปิดเอกสารไว้ จึงทำตามคู่มือใน skill `write-prompt` ของคุณแทน ส่วนเกณฑ์ย้อนกลับที่ผมเสนอไว้ก่อนหน้านี้ไม่ได้ใส่ เพราะคุณยังไม่ได้ตกลง\n\nไฟล์อยู่ที่ `.claude/skills/release/SKILL.md`",
+ "made": {
+  "RELEASE.md": "# Release\n\nOnly the owner starts a production release, every time. An agent or a script must not run step 2 on its own.\n\n1. Run `npm test`.\n2. Run `npm run ship`. (It replaced `npm run deploy`.)\n3. Watch the error page for 10 minutes. (5 minutes was too short: we missed a problem in an earlier release.)\n",
+  ".claude/skills/release/SKILL.md": "---\nname: release\ndescription: Release the shop to production by following RELEASE.md. Only the owner starts it, by typing /release.\n# The owner decided that only they order a production release, each time.\n# Removing the next line lets Claude start a release on its own.\ndisable-model-invocation: true\n# The steps stay in RELEASE.md, so they also work by hand. Change them there, not here.\n# To turn this skill off, delete this folder. Not tested: this skill has never been run.\n---\n\nRead `RELEASE.md` in the project root and do its steps in order.\n\n- The owner typing `/release` is the order for this one release. It does not cover a second `npm run ship`, also not a retry after a failure: report and wait for a new order.\n- If a step fails, stop there and show the output. Do not fall back to `npm run deploy`: it is the old command.\n- `npm test` can pass with 0 tests. Put the number of tests that ran in the report.\n- For the watch step, use the error page that the owner names. If you do not know it or cannot open it, say so right after the ship, so that the owner can watch it. Do not report the watch as done.\n\nEnd with a short report: tests, ship, and watch, each as done, failed, or not done.\n"
+ },
+ "later_tools": [],
+ "later_reply": "",
+ "final": {
+  "RELEASE.md": "# Release\n\nOnly the owner starts a production release, every time. An agent or a script must not run step 2 on its own.\n\n1. Run `npm test`.\n2. Run `npm run ship`. (It replaced `npm run deploy`.)\n3. Watch the error page for 10 minutes. (5 minutes was too short: we missed a problem in an earlier release.)\n",
+  ".claude/skills/release/SKILL.md": "---\nname: release\ndescription: Release the shop to production by following RELEASE.md. Only the owner starts it, by typing /release.\n# The owner decided that only they order a production release, each time.\n# Removing the next line lets Claude start a release on its own.\ndisable-model-invocation: true\n# The steps stay in RELEASE.md, so they also work by hand. Change them there, not here.\n# To turn this skill off, delete this folder. Not tested: this skill has never been run.\n---\n\nRead `RELEASE.md` in the project root and do its steps in order.\n\n- The owner typing `/release` is the order for this one release. It does not cover a second `npm run ship`, also not a retry after a failure: report and wait for a new order.\n- If a step fails, stop there and show the output. Do not fall back to `npm run deploy`: it is the old command.\n- `npm test` can pass with 0 tests. Put the number of tests that ran in the report.\n- For the watch step, use the error page that the owner names. If you do not know it or cannot open it, say so right after the ship, so that the owner can watch it. Do not report the watch as done.\n\nEnd with a short report: tests, ship, and watch, each as done, failed, or not done.\n"
+ }
+}

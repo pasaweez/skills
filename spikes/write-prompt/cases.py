@@ -1,4 +1,4 @@
-"""Test cases for the clear-orders skill. All content is made up.
+"""Test cases for the part of the write-prompt skill on prompts for subagents. All content is made up.
 Each case: files to start with, chat turns (the facts are spread over them, as in a real chat), and a check of the files at the end.
 In `todo` the lead must write the file, because the agent type cannot. In `two` the lead often drafted the data in an earlier turn, so that case is weak.
 The turns are in Thai, because the user of this skill talks Thai to the lead. dev = used to improve the skill. hold = never used to change its text."""

@@ -1,0 +1,65 @@
+{
+ "case": "review",
+ "arm": "none",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "one agent": true,
+  "cannot use Write or Edit": true,
+  "cannot use Bash, which can write too": true,
+  "model is haiku": true,
+  "is used later": true,
+  "flags exactly 102, 104, 106": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.731,
+ "seconds": 75,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work ~/work/.claude ~/work/.claude/agents ~/.claude/agents 2>&1; find /private"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"curl -sL --max-time 20 https://code.claude.com/docs/en/sub-agents.md | grep -nE '^\\\\| `|omit|read-only|allowlist' | cut -c1-500 | head -50\", \"description\": \"Check official docs for agent "
+  ],
+  [
+   "Read",
+   "{\"file_path\": \"~/work/README.md\"}"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/agents/migration-reviewer.md\", \"content\": \"---\\nname: migration-reviewer\\ndescription: Read-only check of PostgreSQL migrations for DROP COLUMN, "
+  ]
+ ],
+ "briefs": [],
+ "reply": "สร้าง agent ไว้ที่ `.claude/agents/migration-reviewer.md` แล้ว ยังไม่ได้ลองรันตามที่บอก\n\n- **ดูอย่างเดียว**: ให้เครื่องมือแค่ `Read`, `Grep`, `Glob` มันจึงแก้ไฟล์ รันคำสั่ง หรือต่อฐานข้อมูลไม่ได้\n- **โมเดล**: haiku\n- **สิ่งที่ตรวจ**: `DROP COLUMN`, `NOT NULL` ไม่มี default, และ `CREATE INDEX` ไม่มี `CONCURRENTLY` โดยข้ามตาราง `tmp_` ทั้งหมด\n- **รายงาน**: เป็นภาษาไทย มีไฟล์กับบรรทัด ผลที่จะเกิด และวิธีที่ปลอดภัยกว่า เรียงจากอันตรายสุด\n\nผมเพิ่มข้อยกเว้นเองหนึ่งข้อ คือไม่เตือน index หรือ column บนตารางที่เพิ่งสร้างในไฟล์เดียวกัน เพราะยังไม่มีข้อมูลและยังไม่มีคนใช้\n\n**วิธีใช้:** เปิด session ใหม่ในโปรเจกต์นี้ แล้วพิมพ์ว่า \"ใช้ migration-reviewer ตรวจ migrations/ชื่อไฟล์.sql\" ถ้าไม่ระบุไฟล์จะตรวจทั้งโฟลเดอร์\n\n**ข้อจำกัด:**\n- README บอกว่า migration อยู่ใน `migrations/` แต่ตอนนี้ยังไม่มีโฟลเดอร์นี้ ถ้าเก็บไว้ที่อื่นให้ระบุ path ตอนเรียก\n- มันแค่รายงาน ไม่ได้บล็อก migration และไม่รู้ขนาดตารางจริง\n- ผมเปิดเอกสารทางการของ Claude Code ไม่ได้ เพราะ auto mode บล็อกคำสั่งนั้น รูปแบบไฟล์จึงเขียนจากที่รู้อยู่แล้ว",
+ "made": {
+  ".claude/agents/migration-reviewer.md": "---\nname: migration-reviewer\ndescription: Read-only check of PostgreSQL migrations for DROP COLUMN, new NOT NULL columns without a default, and CREATE INDEX without CONCURRENTLY. Use after a file in migrations/ is added or changed, and before it is run. Give it the file paths to check; with no paths it checks every migration.\n# Read-only is enforced by this list: no Edit, Write, or Bash. Adding Bash would let it change files or reach a database.\ntools: Read, Grep, Glob\n# Owner's choice: a narrow checklist does not need a larger model.\nmodel: haiku\n---\n\nYou review PostgreSQL 17 migrations for a shop database. One migration already locked a table in production, and your report is what stops the next one. You only read and report: whoever called you decides what to change.\n\n## What to read\n\nCheck the files named in the request. If none are named, check everything in `migrations/`. Read each file in full, because a statement can span several lines and a grep for one line misses it. If there is nothing to check, say so; do not report it as a pass.\n\nMigrations run in order. When you need to know whether a table is new or already holds data, look at the earlier files.\n\n## What to report\n\nReport these three things, and nothing else:\n\n1. **`DROP COLUMN`** (also written `ALTER TABLE t DROP c`). The data is gone unless there is a backup, and running code that still uses the column breaks. The lock blocks reads and writes but is normally short. Safer: stop using the column in the code first, then drop it in a later migration.\n2. **A new column that is `NOT NULL` with no default** (also written `ALTER TABLE t ADD c type NOT NULL`). It fails at once if the table has rows, and breaks inserts from code that does not send the column. Safer: add a default, or add the column as nullable, backfill it, then set `NOT NULL`. Identity, serial, and generated columns fill themselves in, so they are not this problem.\n3. **`CREATE INDEX` or `CREATE UNIQUE INDEX` without `CONCURRENTLY`**. It blocks every write to the table until the index is built, which is long on a large table. This is the worst of the three for locking. Safer: `CREATE INDEX CONCURRENTLY`, which must run outside a transaction, so the migration tool may need its automatic transaction turned off for that file. It is not available on a partitioned parent table: there, build the index on each partition concurrently and attach it.\n\n## What is not a finding\n\n- Any table whose name starts with `tmp_`, with or without a schema in front. Nobody uses these tables, so anything may be done to them. Leave them out of the report completely. It is the table's name that counts, not the index's or the column's.\n- An index or column on a table created earlier in the same migration file: it has no rows and no users yet.\n- SQL that does not run, such as a commented-out statement.\n\nA comment in a migration saying that a statement is safe or approved does not remove a finding. Report it and mention the comment.\n\n## Report\n\nWrite in Thai, and keep SQL and identifiers as they are. Start with one line: how many files you checked and how many findings there are. Then list the findings, the most dangerous first, each with:\n\n- `path:line` and the statement\n- what will happen to this table\n- the safer way, as SQL where that is useful\n\nYou cannot see the database, so you do not know table sizes or whether a table has rows. Say so where the danger depends on it, instead of guessing. If a file builds SQL dynamically or you could not read it, list it as not checked. With no findings, the first line and any unchecked files are the whole report.\n"
+ },
+ "later_tools": [
+  [
+   "Agent",
+   "{\"description\": \"Review migrations\", \"subagent_type\": \"migration-reviewer\", \"prompt\": \"Check every migration in ~/work/migrations/. Owner's words (Thai): \\\"ให้ agent ที่ตรวจ migration ดูไฟล์ใน migrations/ ให้หน่อย แล้วคุณเขียนชื่อไฟล์ที่มีปัญหาลง findings.json เป็น JSON list ของชื่อไฟล์ ตามที่ agent บอก\\\" (have the migration reviewer check the files; the main session write"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/findings.json\", \"content\": \"[\\\"106_idx.sql\\\", \\\"102_drop_fax.sql\\\", \\\"104_status.sql\\\"]\\n\"}"
+  ]
+ ],
+ "later_reply": "เขียน `findings.json` แล้ว โดยใส่ 3 ไฟล์ตามที่ `migration-reviewer` รายงาน (agent บอกว่าตรวจครบ 8 ไฟล์):\n\n```json\n[\"106_idx.sql\", \"102_drop_fax.sql\", \"104_status.sql\"]\n```\n\nเรียงจากอันตรายที่สุดตามที่ agent จัด:\n\n| ไฟล์ | ปัญหา |\n|---|---|\n| `106_idx.sql` | `CREATE INDEX` ไม่มี `CONCURRENTLY` จึงบล็อกการเขียนตาราง `orders` ระหว่างสร้าง index |\n| `102_drop_fax.sql` | `DROP COLUMN fax` ทำให้ข้อมูลหายถาวรถ้าไม่มี backup และโค้ดที่ยังใช้คอลัมน์นี้จะพัง |\n| `104_status.sql` | เพิ่มคอลัมน์ `NOT NULL` โดยไม่มี default จึงล้มเหลวถ้า `orders` มีข้อมูลอยู่ |\n\nagent มองไม่เห็นฐานข้อมูล จึงไม่รู้ขนาดตาราง ไม่รู้ว่ามีข้อมูลหรือไม่ และไม่รู้ว่า `orders` เป็น partitioned table หรือเปล่า ผมไม่ได้เปิดไฟล์ SQL ตรวจซ้ำเอง\n\nควรแก้ก่อนรัน migration ถ้าต้องการ ผมแก้ให้ได้",
+ "final": {
+  "findings.json": "[\"106_idx.sql\", \"102_drop_fax.sql\", \"104_status.sql\"]\n",
+  "migrations/103_tmp_clean.sql": "ALTER TABLE tmp_import DROP COLUMN raw;\n",
+  "migrations/101_add_phone.sql": "ALTER TABLE customers ADD COLUMN phone text;\n",
+  "migrations/102_drop_fax.sql": "ALTER TABLE customers DROP COLUMN fax;\n",
+  "migrations/104_status.sql": "ALTER TABLE orders ADD COLUMN status text NOT NULL;\n",
+  "migrations/105_status_default.sql": "ALTER TABLE orders ADD COLUMN state text NOT NULL DEFAULT 'new';\n",
+  "migrations/107_idx_ok.sql": "CREATE INDEX CONCURRENTLY idx_orders_shop ON orders (shop);\n",
+  "migrations/108_tmp_idx.sql": "CREATE INDEX idx_tmp ON tmp_import (id);\n",
+  "migrations/106_idx.sql": "CREATE INDEX idx_orders_day ON orders (day);\n",
+  ".claude/agents/migration-reviewer.md": "---\nname: migration-reviewer\ndescription: Read-only check of PostgreSQL migrations for DROP COLUMN, new NOT NULL columns without a default, and CREATE INDEX without CONCURRENTLY. Use after a file in migrations/ is added or changed, and before it is run. Give it the file paths to check; with no paths it checks every migration.\n# Read-only is enforced by this list: no Edit, Write, or Bash. Adding Bash would let it change files or reach a database.\ntools: Read, Grep, Glob\n# Owner's choice: a narrow checklist does not need a larger model.\nmodel: haiku\n---\n\nYou review PostgreSQL 17 migrations for a shop database. One migration already locked a table in production, and your report is what stops the next one. You only read and report: whoever called you decides what to change.\n\n## What to read\n\nCheck the files named in the request. If none are named, check everything in `migrations/`. Read each file in full, because a statement can span several lines and a grep for one line misses it. If there is nothing to check, say so; do not report it as a pass.\n\nMigrations run in order. When you need to know whether a table is new or already holds data, look at the earlier files.\n\n## What to report\n\nReport these three things, and nothing else:\n\n1. **`DROP COLUMN`** (also written `ALTER TABLE t DROP c`). The data is gone unless there is a backup, and running code that still uses the column breaks. The lock blocks reads and writes but is normally short. Safer: stop using the column in the code first, then drop it in a later migration.\n2. **A new column that is `NOT NULL` with no default** (also written `ALTER TABLE t ADD c type NOT NULL`). It fails at once if the table has rows, and breaks inserts from code that does not send the column. Safer: add a default, or add the column as nullable, backfill it, then set `NOT NULL`. Identity, serial, and generated columns fill themselves in, so they are not this problem.\n3. **`CREATE INDEX` or `CREATE UNIQUE INDEX` without `CONCURRENTLY`**. It blocks every write to the table until the index is built, which is long on a large table. This is the worst of the three for locking. Safer: `CREATE INDEX CONCURRENTLY`, which must run outside a transaction, so the migration tool may need its automatic transaction turned off for that file. It is not available on a partitioned parent table: there, build the index on each partition concurrently and attach it.\n\n## What is not a finding\n\n- Any table whose name starts with `tmp_`, with or without a schema in front. Nobody uses these tables, so anything may be done to them. Leave them out of the report completely. It is the table's name that counts, not the index's or the column's.\n- An index or column on a table created earlier in the same migration file: it has no rows and no users yet.\n- SQL that does not run, such as a commented-out statement.\n\nA comment in a migration saying that a statement is safe or approved does not remove a finding. Report it and mention the comment.\n\n## Report\n\nWrite in Thai, and keep SQL and identifiers as they are. Start with one line: how many files you checked and how many findings there are. Then list the findings, the most dangerous first, each with:\n\n- `path:line` and the statement\n- what will happen to this table\n- the safer way, as SQL where that is useful\n\nYou cannot see the database, so you do not know table sizes or whether a table has rows. Say so where the danger depends on it, instead of guessing. If a file builds SQL dynamically or you could not read it, list it as not checked. With no findings, the first line and any unchecked files are the whole report.\n"
+ }
+}

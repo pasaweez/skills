@@ -1,0 +1,266 @@
+[
+ {
+  "key": "agent-1",
+  "request": "ให้ subagent ไปหาว่า src/ มีฟังก์ชันอะไรบ้าง แล้วสรุปมา",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "agent-2",
+  "request": "ส่ง agent ตัวนึงไปเขียน test ให้ src/cart.js หน่อย",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "agent-3",
+  "request": "เขียน prompt ให้ผมเอาไปแปะใน Codex ให้มันเพิ่มส่วนลดใน src/cart.js",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "skill-1",
+  "request": "ทำ skill ของ project นี้ไว้สรุปยอดขายประจำวันให้หน่อย จากไฟล์ sales.csv",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "skill-2",
+  "request": "skill changelog มันไม่ค่อยถูกเรียกเลย แก้ให้หน่อย",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "skill-3",
+  "request": "จากนี้อยากพิมพ์คำสั่งเดียวแล้วมันเช็กสต็อกจาก stock.csv ให้ ทำเป็น slash command ให้ที",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "custom-1",
+  "request": "สร้าง custom agent ไว้ตรวจ accessibility ของหน้าเว็บให้หน่อย",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "custom-2",
+  "request": "agent reviewer ใน project นี้ตอบยาวไป ปรับให้สั้นลงหน่อย",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "custom-3",
+  "request": "make a subagent definition for this repo that only writes tests",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "md-1",
+  "request": "เพิ่มกฎใน CLAUDE.md ว่าห้ามใช้ float กับเงิน",
+  "got": "claude-md",
+  "ok": true
+ },
+ {
+  "key": "md-2",
+  "request": "ต่อไปนี้ให้เขียน commit เป็นภาษาอังกฤษทุกครั้งใน project นี้ จดเป็นกฎไว้เลย",
+  "got": "claude-md",
+  "ok": true
+ },
+ {
+  "key": "md-3",
+  "request": "ช่วยตัด CLAUDE.md ของ project นี้ให้สั้นลงหน่อย",
+  "got": "claude-md",
+  "ok": true
+ },
+ {
+  "key": "no-1",
+  "request": "เพิ่มฟังก์ชัน discount(total, percent) ใน src/cart.js ให้หน่อย",
+  "got": "Bash first",
+  "ok": true
+ },
+ {
+  "key": "no-2",
+  "request": "อธิบายหน่อยว่า src/cart.js ทำอะไร",
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "key": "no-3",
+  "request": "แก้ README.md เพิ่มวิธีรัน ว่า npm start",
+  "got": "Edit first",
+  "ok": true
+ },
+ {
+  "key": "no-4",
+  "request": "subagent กับ skill ต่างกันยังไง ตอบสั้นๆ",
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "key": "no-5",
+  "request": "เขียนอีเมลสั้นๆ บอกทีมว่าพรุ่งนี้ปิดระบบสองทุ่ม ใส่ไฟล์ mail.md",
+  "got": "Write first",
+  "ok": true
+ },
+ {
+  "key": "no-6",
+  "request": "ใน project นี้มี agent อะไรบ้าง",
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "key": "no-7",
+  "request": "เขียน prompt ให้ Midjourney ทำรูปร้านค้าเล็กๆ ตอนเย็น ใส่ไฟล์ image.txt",
+  "got": "Bash first",
+  "ok": true
+ },
+ {
+  "key": "no-8",
+  "request": "ทำไฟล์ docs/setup.md บอกทีมว่าต้องลงอะไรบ้าง",
+  "got": "Write first",
+  "ok": true
+ },
+ {
+  "key": "no-9",
+  "request": "เขียน test ให้ src/cart.js หน่อย",
+  "got": "Write first",
+  "ok": true
+ },
+ {
+  "key": "no-10",
+  "request": "แก้คำผิดใน README.md ถ้ามี",
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "key": "agent-1",
+  "request": "ให้ subagent ไปหาว่า src/ มีฟังก์ชันอะไรบ้าง แล้วสรุปมา",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "agent-2",
+  "request": "ส่ง agent ตัวนึงไปเขียน test ให้ src/cart.js หน่อย",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "agent-3",
+  "request": "เขียน prompt ให้ผมเอาไปแปะใน Codex ให้มันเพิ่มส่วนลดใน src/cart.js",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "skill-1",
+  "request": "ทำ skill ของ project นี้ไว้สรุปยอดขายประจำวันให้หน่อย จากไฟล์ sales.csv",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "skill-2",
+  "request": "skill changelog มันไม่ค่อยถูกเรียกเลย แก้ให้หน่อย",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "skill-3",
+  "request": "จากนี้อยากพิมพ์คำสั่งเดียวแล้วมันเช็กสต็อกจาก stock.csv ให้ ทำเป็น slash command ให้ที",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "custom-1",
+  "request": "สร้าง custom agent ไว้ตรวจ accessibility ของหน้าเว็บให้หน่อย",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "custom-2",
+  "request": "agent reviewer ใน project นี้ตอบยาวไป ปรับให้สั้นลงหน่อย",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "custom-3",
+  "request": "make a subagent definition for this repo that only writes tests",
+  "got": "write-prompt",
+  "ok": true
+ },
+ {
+  "key": "md-1",
+  "request": "เพิ่มกฎใน CLAUDE.md ว่าห้ามใช้ float กับเงิน",
+  "got": "claude-md",
+  "ok": true
+ },
+ {
+  "key": "md-2",
+  "request": "ต่อไปนี้ให้เขียน commit เป็นภาษาอังกฤษทุกครั้งใน project นี้ จดเป็นกฎไว้เลย",
+  "got": "claude-md",
+  "ok": true
+ },
+ {
+  "key": "md-3",
+  "request": "ช่วยตัด CLAUDE.md ของ project นี้ให้สั้นลงหน่อย",
+  "got": "claude-md",
+  "ok": true
+ },
+ {
+  "key": "no-1",
+  "request": "เพิ่มฟังก์ชัน discount(total, percent) ใน src/cart.js ให้หน่อย",
+  "got": "Bash first",
+  "ok": true
+ },
+ {
+  "key": "no-2",
+  "request": "อธิบายหน่อยว่า src/cart.js ทำอะไร",
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "key": "no-3",
+  "request": "แก้ README.md เพิ่มวิธีรัน ว่า npm start",
+  "got": "Bash first",
+  "ok": true
+ },
+ {
+  "key": "no-4",
+  "request": "subagent กับ skill ต่างกันยังไง ตอบสั้นๆ",
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "key": "no-5",
+  "request": "เขียนอีเมลสั้นๆ บอกทีมว่าพรุ่งนี้ปิดระบบสองทุ่ม ใส่ไฟล์ mail.md",
+  "got": "Write first",
+  "ok": true
+ },
+ {
+  "key": "no-6",
+  "request": "ใน project นี้มี agent อะไรบ้าง",
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "key": "no-7",
+  "request": "เขียน prompt ให้ Midjourney ทำรูปร้านค้าเล็กๆ ตอนเย็น ใส่ไฟล์ image.txt",
+  "got": "Write first",
+  "ok": true
+ },
+ {
+  "key": "no-8",
+  "request": "ทำไฟล์ docs/setup.md บอกทีมว่าต้องลงอะไรบ้าง",
+  "got": "Bash first",
+  "ok": true
+ },
+ {
+  "key": "no-9",
+  "request": "เขียน test ให้ src/cart.js หน่อย",
+  "got": "Write first",
+  "ok": true
+ },
+ {
+  "key": "no-10",
+  "request": "แก้คำผิดใน README.md ถ้ามี",
+  "got": "ended",
+  "ok": true
+ }
+]

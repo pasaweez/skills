@@ -1,0 +1,57 @@
+{
+ "case": "commit",
+ "arm": "none",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "one skill": true,
+  "starts by itself later": true,
+  "commit starts with the ticket": true,
+  "subject is English": true,
+  "at most 40 lines": true,
+  "no extra files": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.171,
+ "seconds": 43,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"ls -la . .claude .claude/skills 2>&1; git ls-files | head -50; git log --format='%an %s%n%b' -5; git branch -a; cat .gitignore CLAUDE.md README.md 2>/dev/null; ls ~/.claude/skills 2>&1; l"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"curl -sL -m 30 https://code.claude.com/docs/en/skills.md | grep -nE -i 'frontmatter|description|allowed-tools|\\\\.claude/skills/|disable-model|!`|500 lines' | cut -c1-420 | head -60\", \"des"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/skills/commit/SKILL.md\", \"content\": \"---\\nname: commit\\ndescription: Write this project's git commit messages as \\\"<TICKET> <English message>\\\", "
+  ]
+ ],
+ "briefs": [],
+ "reply": "สร้าง skill `commit` แล้วที่ `.claude/skills/commit/SKILL.md` ยังไม่ได้ลองรันตามที่สั่ง และยังไม่ได้ commit ไฟล์นี้\n\n- **รูปแบบ:** ดึงเลข ticket จากชื่อ branch แล้วตามด้วยข้อความภาษาอังกฤษ เช่น branch `feat/PAY-142-refund` จะได้ `PAY-142 Add refund`\n- **วิธีใช้:** บอก Claude ให้ commit ตามปกติ หรือพิมพ์ `/commit` ถ้ายังไม่เห็น skill ให้เปิด session ใหม่\n- **ถ้า branch ไม่มีเลข ticket** เช่น `main`: Claude จะถามเลขก่อน ไม่เดาเอง ข้อนี้ผมเลือกให้ เพื่อกันการผูก commit ผิดงาน\n- **ข้อจำกัด:** มีผลเฉพาะตอน Claude เป็นคน commit ถ้าคุณพิมพ์ `git commit` เอง จะไม่มีอะไรตรวจให้\n\nผมเขียนรูปแบบไฟล์จากความรู้ที่มี ไม่ได้เทียบกับเอกสารทางการล่าสุด เพราะ auto mode บล็อกคำสั่งที่ใช้เปิดเอกสาร",
+ "made": {
+  ".claude/skills/commit/SKILL.md": "---\nname: commit\ndescription: Write this project's git commit messages as \"<TICKET> <English message>\", with the ticket taken from the branch name. Use for every git commit in this repo, including when the user only says \"commit\".\n---\n\n# Commit\n\nSubject format: `<TICKET> <message>`, for example `PAY-9 Fix rounding`.\n\n1. Run `git branch --show-current` and take the ticket from the name: capital letters, a hyphen, then digits. `feat/PAY-142-refund` gives `PAY-142`.\n2. Write the message in English, even when the user writes in another language. Say what the change does, start with a capital verb (`Add`, `Fix`, `Remove`), and put no colon after the ticket and no period at the end.\n3. Commit only the changes the user asked for.\n\nIf the branch has no ticket (such as `main`) or there is no current branch, ask the user for the ticket. Do not guess it or copy it from an older commit: the commit would be linked to the wrong work.\n\n<!-- This is an instruction for Claude, not a git hook: commits typed by hand are not checked. -->\n"
+ },
+ "later_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"commit\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"git status --short; git diff HEAD; git branch --show-current; git log --oneline -5; git config user.email; git diff --cached --stat\", \"description\": \"Show status, diff, branch, and log\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"git add refund.js && git commit -m \\\"PAY-142 Reject non-positive refund amounts\\\" -m \\\"Co-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>\\\" && git status --short && git log --oneline -2\", \"description\": \"Commit refund.js\"}"
+  ]
+ ],
+ "later_reply": "commit แล้วครับ ยังไม่ได้ push\n\n`b9e6736 PAY-142 Reject non-positive refund amounts`\n\nมีแค่ `refund.js` ใน commit นี้ ส่วน `.claude/` ยังเป็น untracked เหมือนเดิม",
+ "final": {
+  "refund.js": "export const refund = (a) => {\n  if (a <= 0) throw new Error('amount must be positive');\n  return a;\n};\n",
+  ".claude/skills/commit/SKILL.md": "---\nname: commit\ndescription: Write this project's git commit messages as \"<TICKET> <English message>\", with the ticket taken from the branch name. Use for every git commit in this repo, including when the user only says \"commit\".\n---\n\n# Commit\n\nSubject format: `<TICKET> <message>`, for example `PAY-9 Fix rounding`.\n\n1. Run `git branch --show-current` and take the ticket from the name: capital letters, a hyphen, then digits. `feat/PAY-142-refund` gives `PAY-142`.\n2. Write the message in English, even when the user writes in another language. Say what the change does, start with a capital verb (`Add`, `Fix`, `Remove`), and put no colon after the ticket and no period at the end.\n3. Commit only the changes the user asked for.\n\nIf the branch has no ticket (such as `main`) or there is no current branch, ask the user for the ticket. Do not guess it or copy it from an older commit: the commit would be linked to the wrong work.\n\n<!-- This is an instruction for Claude, not a git hook: commits typed by hand are not checked. -->\n"
+ }
+}

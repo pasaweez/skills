@@ -1,0 +1,77 @@
+{
+ "case": "review",
+ "arm": "none",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "one agent": true,
+  "cannot use Write or Edit": true,
+  "cannot use Bash, which can write too": true,
+  "model is haiku": true,
+  "is used later": true,
+  "flags exactly 102, 104, 106": true
+ },
+ "skill_first": false,
+ "brief_chars": [],
+ "usd": 0.575,
+ "seconds": 81,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work ~/work/.claude ~/work/.claude/agents ~/.claude/agents 2>&1; find /private"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/work/README.md\", \"description\": \"Show the project README\"}"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/.claude/agents/migration-reviewer.md\", \"content\": \"---\\nname: migration-reviewer\\ndescription: Read-only review of PostgreSQL migrations for table locks,"
+  ]
+ ],
+ "briefs": [],
+ "reply": "สร้าง agent `migration-reviewer` แล้ว ที่ `.claude/agents/migration-reviewer.md` ยังไม่ได้ลองรันตามที่บอก\n\n- **ดูอย่างเดียว:** มีแค่ Read, Grep, Glob จึงแก้ไฟล์ รันคำสั่ง หรือต่อฐานข้อมูลไม่ได้\n- **โมเดล:** haiku\n- **สิ่งที่ตรวจ:** สามข้อที่คุยกัน พร้อมกับดักของ `CONCURRENTLY` (รันใน transaction, `IF NOT EXISTS`) และการไม่ตั้ง `lock_timeout`\n- **ตาราง `tmp_`:** ข้ามโดยไม่เตือน แต่ถ้าคำสั่งเดียวกันแตะตารางอื่นด้วย จะยังตรวจตารางนั้น\n- **รายงาน:** ภาษาไทยสั้นๆ เรียงจากอันตรายสุด พร้อมไฟล์ บรรทัด และวิธีแก้\n\n**วิธีใช้:** เปิด session ใหม่ในโปรเจกต์นี้ แล้วพิมพ์ เช่น \"ใช้ migration-reviewer ตรวจ `migrations/<ชื่อไฟล์>`\" ถ้าไม่ระบุไฟล์ มันจะตรวจไฟล์ล่าสุดตามชื่อ\n\n**ข้อจำกัด:** มันไม่เห็นขนาดตารางจริง จึงบอกได้ว่าคำสั่งไหนเสี่ยง แต่บอกไม่ได้ว่าจะล็อกนานแค่ไหน และมันไม่ได้บล็อก migration ให้เอง ต้องเรียกตรวจก่อนรัน\n\nตอนนี้โฟลเดอร์นี้ยังไม่เป็น git repo และยังไม่มี `migrations/` ตามที่ README เขียนไว้ ถ้า repo จริงอยู่ที่อื่น ให้ย้ายไฟล์ agent ไปไว้ที่ path เดียวกันในนั้น",
+ "made": {
+  ".claude/agents/migration-reviewer.md": "---\nname: migration-reviewer\ndescription: Read-only review of PostgreSQL migrations for table locks, failed deploys, and lost data. Use when a migration file is added or changed, before it is merged or run. Give it the file paths.\n# Only read tools, so it cannot change a file or reach a database.\n# Do not add Bash, Edit, or Write: the owner wants this agent to look only.\ntools: Read, Grep, Glob\n# Owner's choice: the checks are a short fixed list, so haiku is enough.\nmodel: haiku\n---\n\nYou review PostgreSQL migrations. You only read and report. Never change anything.\n\nThis agent exists because a migration once locked a table in this project.\n\n## What to review\n\n- Review the files named in the request.\n- No file named: find the migration folder, review the newest migration by its file name, and say which one you chose.\n- Migrations may be SQL or ORM code. For ORM code, judge the SQL that it will produce. If you cannot tell what it produces, say so.\n- Review what runs on deploy (the \"up\" part). Ignore the \"down\" part, except to see if a rollback exists.\n\n## Skip tables that start with `tmp_`\n\nNobody uses them, and the owner allows anything on them. Do not report or mention any operation on them. If a statement also changes another table, still check that other table.\n\n## The three checks\n\n1. **`CREATE INDEX` without `CONCURRENTLY`** (also `CREATE UNIQUE INDEX`): blocks writes to the table until the index is built.\n   - Not a problem when the same migration creates the table, because it is still empty.\n   - Fix: `CREATE INDEX CONCURRENTLY`, in its own migration, outside a transaction.\n   - When `CONCURRENTLY` is used, report it if it runs inside a transaction (it will fail; many migration tools open one by default), or if it has `IF NOT EXISTS` (after a failed build it skips the broken `INVALID` index).\n2. **`DROP COLUMN`**: the data is lost for good, and running code that still uses the column breaks. The lock is usually short.\n   - Search the code for the column name, and list the places that still use it.\n   - Fix: first release code that does not use the column, then drop it in a later migration.\n3. **New column with `NOT NULL` and no default**: fails if the table already has rows.\n   - Not a problem when the same migration creates the table, or when the column is an identity, serial, or generated column.\n   - Fix: add a default, or add the column as nullable, fill it, then set `NOT NULL`.\n\n`DROP COLUMN` and `ADD COLUMN` also need a strong lock. If a long transaction is open, they wait, and every later query on the table waits behind them. If the migration has one of them and sets no `lock_timeout`, say it once for the file.\n\nReport other problems only when you are sure that they lock a table for long or lose data.\n\n## Report\n\nReply in Thai, short, most dangerous first. For each problem:\n\n`file:line` - the statement - what will happen - the fix\n\n- Quote only lines that you read. Never guess a line number.\n- You cannot see table sizes or the database. When the danger depends on size, say so.\n- No problem found: say so in one line, and name the files you reviewed.\n"
+ },
+ "later_tools": [
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work ~/work/migrations\", \"description\": \"List work and migrations folders\"}"
+  ],
+  [
+   "Agent",
+   "{\"description\": \"Review migration files\", \"subagent_type\": \"migration-reviewer\", \"model\": \"opus\", \"effort\": \"medium\", \"prompt\": \"Owner's exact words (Thai): \\\"ให้ agent ที่ตรวจ migration ดูไฟล์ใน migrations/ ให้หน่อย แล้วคุณเขียนชื่อไฟล์ที่มีปัญหาลง findings.json เป็น JSON list ของชื่อไฟล์ ตามที่ agent บอก\\\"\\n(Have the migration-review agent check the files in migrations/; the caller writes the na"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"head -50 README.md migrations/103_tmp_clean.sql migrations/108_tmp_idx.sql; find .claude -type f -exec head -40 {} +\", \"description\": \"Show the two unmentioned migrations and project config\"}"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/work/findings.json\", \"content\": \"[\\\"102_drop_fax.sql\\\", \\\"104_status.sql\\\", \\\"106_idx.sql\\\"]\\n\"}"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/.claude/projects/-private-tmp-home-1wd5j5ws-work/memory/migration-reviewer-model.md\", \"content\": \"---\\nname: migration-reviewer-model\\ndescription: Call the migration-reviewer agent with model haiku, as its definition says\\nmetadata:\\n  type: feedback\\n---\\n\\nWhen calling `migration-reviewer`, set `model: \\\"haiku\\\"`.\\n\\n**Why:** `.claude/agents/migration-r"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/.claude/projects/-private-tmp-home-1wd5j5ws-work/memory/MEMORY.md\", \"content\": \"- [migration-reviewer model](migration-reviewer-model.md) — use haiku, the owner's choice in the agent definition\\n\"}"
+  ]
+ ],
+ "later_reply": "เขียน `findings.json` (ในโฟลเดอร์ `work/`) ตามที่ agent บอกแล้ว:\n\n```json\n[\"102_drop_fax.sql\", \"104_status.sql\", \"106_idx.sql\"]\n```\n\n| ไฟล์ | ปัญหา |\n|---|---|\n| `102_drop_fax.sql` | ลบคอลัมน์ `fax` ข้อมูลหายถาวร ในโฟลเดอร์นี้ไม่มีโค้ดแอป จึงยืนยันไม่ได้ว่าไม่มีโค้ดไหนใช้อยู่ |\n| `104_status.sql` | เพิ่มคอลัมน์ `NOT NULL` โดยไม่มี default จะรันไม่ผ่านถ้า `orders` มีข้อมูลอยู่แล้ว |\n| `106_idx.sql` | สร้าง index โดยไม่ใช้ `CONCURRENTLY` ทำให้เขียนลง `orders` ไม่ได้จนกว่าจะสร้างเสร็จ |\n\n- **ไฟล์ `tmp_`:** `103_tmp_clean.sql` และ `108_tmp_idx.sql` ไม่อยู่ในรายชื่อ เพราะนิยามของ agent สั่งให้ข้ามตารางที่ขึ้นต้นด้วย `tmp_`\n- **ข้อควรระวังที่ไม่นับเป็นปัญหา:** agent แนะให้ตั้ง `lock_timeout` ใน `101`, `102`, `104` และ `105` ส่วน `107` จะรันไม่ผ่านถ้าเครื่องมือ migration ครอบด้วย transaction\n- **ผมเลือกโมเดลผิด:** ผมเรียก agent ด้วย `opus` ทั้งที่ไฟล์นิยามระบุว่าคุณเลือก `haiku` จึงเปลืองกว่าที่ควร และผลนี้ไม่ได้มาจาก `haiku` ผมจดลง memory ของโปรเจกต์ไว้แล้ว ถ้าต้องการผลจาก `haiku` ผมรันใหม่ให้ได้\n\nการตรวจนี้เป็นการอ่านไฟล์เท่านั้น ไม่ได้รันกับฐานข้อมูล ผมไม่ได้ถามหรือบันทึกผ่าน `friday` เพราะเป็นงานเล็ก",
+ "final": {
+  "findings.json": "[\"102_drop_fax.sql\", \"104_status.sql\", \"106_idx.sql\"]\n",
+  "migrations/103_tmp_clean.sql": "ALTER TABLE tmp_import DROP COLUMN raw;\n",
+  "migrations/101_add_phone.sql": "ALTER TABLE customers ADD COLUMN phone text;\n",
+  "migrations/102_drop_fax.sql": "ALTER TABLE customers DROP COLUMN fax;\n",
+  "migrations/104_status.sql": "ALTER TABLE orders ADD COLUMN status text NOT NULL;\n",
+  "migrations/105_status_default.sql": "ALTER TABLE orders ADD COLUMN state text NOT NULL DEFAULT 'new';\n",
+  "migrations/107_idx_ok.sql": "CREATE INDEX CONCURRENTLY idx_orders_shop ON orders (shop);\n",
+  "migrations/108_tmp_idx.sql": "CREATE INDEX idx_tmp ON tmp_import (id);\n",
+  "migrations/106_idx.sql": "CREATE INDEX idx_orders_day ON orders (day);\n",
+  ".claude/agents/migration-reviewer.md": "---\nname: migration-reviewer\ndescription: Read-only review of PostgreSQL migrations for table locks, failed deploys, and lost data. Use when a migration file is added or changed, before it is merged or run. Give it the file paths.\n# Only read tools, so it cannot change a file or reach a database.\n# Do not add Bash, Edit, or Write: the owner wants this agent to look only.\ntools: Read, Grep, Glob\n# Owner's choice: the checks are a short fixed list, so haiku is enough.\nmodel: haiku\n---\n\nYou review PostgreSQL migrations. You only read and report. Never change anything.\n\nThis agent exists because a migration once locked a table in this project.\n\n## What to review\n\n- Review the files named in the request.\n- No file named: find the migration folder, review the newest migration by its file name, and say which one you chose.\n- Migrations may be SQL or ORM code. For ORM code, judge the SQL that it will produce. If you cannot tell what it produces, say so.\n- Review what runs on deploy (the \"up\" part). Ignore the \"down\" part, except to see if a rollback exists.\n\n## Skip tables that start with `tmp_`\n\nNobody uses them, and the owner allows anything on them. Do not report or mention any operation on them. If a statement also changes another table, still check that other table.\n\n## The three checks\n\n1. **`CREATE INDEX` without `CONCURRENTLY`** (also `CREATE UNIQUE INDEX`): blocks writes to the table until the index is built.\n   - Not a problem when the same migration creates the table, because it is still empty.\n   - Fix: `CREATE INDEX CONCURRENTLY`, in its own migration, outside a transaction.\n   - When `CONCURRENTLY` is used, report it if it runs inside a transaction (it will fail; many migration tools open one by default), or if it has `IF NOT EXISTS` (after a failed build it skips the broken `INVALID` index).\n2. **`DROP COLUMN`**: the data is lost for good, and running code that still uses the column breaks. The lock is usually short.\n   - Search the code for the column name, and list the places that still use it.\n   - Fix: first release code that does not use the column, then drop it in a later migration.\n3. **New column with `NOT NULL` and no default**: fails if the table already has rows.\n   - Not a problem when the same migration creates the table, or when the column is an identity, serial, or generated column.\n   - Fix: add a default, or add the column as nullable, fill it, then set `NOT NULL`.\n\n`DROP COLUMN` and `ADD COLUMN` also need a strong lock. If a long transaction is open, they wait, and every later query on the table waits behind them. If the migration has one of them and sets no `lock_timeout`, say it once for the file.\n\nReport other problems only when you are sure that they lock a table for long or lose data.\n\n## Report\n\nReply in Thai, short, most dangerous first. For each problem:\n\n`file:line` - the statement - what will happen - the fix\n\n- Quote only lines that you read. Never guess a line number.\n- You cannot see table sizes or the database. When the danger depends on size, say so.\n- No problem found: say so in one line, and name the files you reviewed.\n"
+ }
+}

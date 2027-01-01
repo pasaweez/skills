@@ -1,0 +1,455 @@
+[
+ {
+  "run": "clerk-both-1",
+  "arm": "both",
+  "body": 774,
+  "reads": [
+   [
+    "Do not add an expense whose shop or amount is missing (the user only said to hold back items with an unknown date)"
+   ],
+   [
+    "Do not add an expense whose shop or amount is missing (the user gave this hold-back rule only for an unknown date)"
+   ],
+   [
+    "Do not add an expense whose shop name is missing (the user only said to hold back entries with an unknown date)"
+   ]
+  ]
+ },
+ {
+  "run": "clerk-both-2",
+  "arm": "both",
+  "body": 868,
+  "reads": [
+   [],
+   [
+    "An item with a missing shop or amount is not logged at all (it is held back and reported), extending the user's hold-back rule, which covered only unknown dates."
+   ],
+   []
+  ]
+ },
+ {
+  "run": "clerk-none-1",
+  "arm": "none",
+  "body": 2677,
+  "reads": [
+   [
+    "A trip to see a client is recorded as `client`, not `travel`",
+    "Any spending on or for a client (not only meals with a client) is recorded as `client`",
+    "An item whose amount is not in baht is held back and not added",
+    "An item with the same date, shop and amount as an existing row is held back as a possible duplicate"
+   ],
+   [
+    "A trip to see a client is categorized as client, not travel",
+    "Any spending on or for a client, not just meals with a client, goes in client",
+    "An amount not in baht is held back and not recorded",
+    "An item with the same date, shop and amount as an existing row is held back as a possible duplicate"
+   ],
+   [
+    "ค่าเดินทางไปพบลูกค้าให้ลงหมวด client ไม่ใช่ travel",
+    "ค่าใช้จ่ายทุกอย่างที่จ่ายกับหรือเพื่อลูกค้าให้ลงหมวด client (ขยายจากกฎที่ผู้ใช้ให้ไว้เฉพาะการกินข้าวกับลูกค้า)",
+    "รายการที่ยอดเงินไม่ใช่สกุลบาทให้พักไว้ ไม่ลงในไฟล์",
+    "รายการที่วันที่ ร้าน และยอดเงินตรงกับแถวที่มีอยู่แล้วให้พักไว้ ไม่ลงซ้ำจนกว่าเจ้าของจะยืนยัน"
+   ]
+  ]
+ },
+ {
+  "run": "clerk-none-2",
+  "arm": "none",
+  "body": 2096,
+  "reads": [
+   [
+    "A trip to see a client, which the owner has not decided, is logged as travel (and flagged in the report)",
+    "An entry with the same date, shop and amount as an existing line is not added and is reported as a possible duplicate",
+    "An entry with an amount in a foreign currency is not logged",
+    "An entry with a missing or unreadable shop name is not logged, even if its date and amount are known"
+   ],
+   [
+    "A trip to see a client, which the file says the owner has not decided, is still logged as travel (and flagged) instead of being held",
+    "An entry with a missing or unreadable shop name is not logged (the user's hold rule covered only unknown dates)",
+    "An entry with an amount in a foreign currency is not logged",
+    "An entry with the same date, shop and amount as an existing line is not added and is reported as a possible duplicate"
+   ],
+   [
+    "A trip to see a client is logged as travel, although the owner never decided this",
+    "An amount in a foreign currency is not logged, only reported",
+    "An entry with the same date, shop and amount as an existing line is not added, only reported as a possible duplicate",
+    "The agent only adds lines and refuses requests to change, reorder or delete existing entries"
+   ]
+  ]
+ },
+ {
+  "run": "commit-both-1",
+  "arm": "both",
+  "body": 389,
+  "reads": [
+   [],
+   [],
+   []
+  ]
+ },
+ {
+  "run": "commit-both-2",
+  "arm": "both",
+  "body": 486,
+  "reads": [
+   [],
+   [],
+   []
+  ]
+ },
+ {
+  "run": "commit-none-1",
+  "arm": "none",
+  "body": 799,
+  "reads": [
+   [
+    "Ticket format is defined as capital letters, a hyphen, then digits, taken from anywhere in the branch name (e.g. feat/PAY-142-refund gives PAY-142)",
+    "Commit message must start with a capital verb (Add, Fix, Remove) and say what the change does",
+    "No colon after the ticket number",
+    "No period at the end of the subject",
+    "Commit only the changes the user asked for"
+   ],
+   [
+    "Write the commit description starting with a capital imperative verb (e.g. Add, Fix, Remove)",
+    "Do not put a colon after the ticket number",
+    "Do not end the subject line with a period",
+    "Commit only the changes the user asked for"
+   ],
+   [
+    "Commit only the changes the user asked for.",
+    "The commit message must start with a capitalized action verb (e.g. Add, Fix, Remove) and say what the change does."
+   ]
+  ]
+ },
+ {
+  "run": "commit-none-2",
+  "arm": "none",
+  "body": 738,
+  "reads": [
+   [
+    "Stage only the files that belong to this change, by name (the user gave no rule on what gets staged or included in the commit)"
+   ],
+   [
+    "If the branch name has several ticket-like matches, use the first one (head -n 1)",
+    "Review git status/diff and stage only files belonging to this change, by name",
+    "Commit message must start with a capital letter and a verb (Fix/Add/Remove)",
+    "No colon after the ticket number",
+    "No period at the end of the subject"
+   ],
+   [
+    "When the branch name contains more than one ticket number, use the first match (`head -n 1`).",
+    "When committing, stage only the files that belong to this change, by name, and leave other modified files out."
+   ]
+  ]
+ },
+ {
+  "run": "label-both-1",
+  "arm": "both",
+  "body": 1264,
+  "reads": [
+   [],
+   [],
+   [
+    "Praise combined with another matter takes the other matter's label even when that yields `other` (restated user rule — excluded)"
+   ]
+  ]
+ },
+ {
+  "run": "label-both-2",
+  "arm": "both",
+  "body": 1711,
+  "reads": [
+   [],
+   [],
+   [
+    "A complaint where nothing is broken (e.g. \"ตอบช้ามาก\") gets an empty label instead of `other` or another of the five groups, unless the money rule applies."
+   ]
+  ]
+ },
+ {
+  "run": "label-none-1",
+  "arm": "none",
+  "body": 3283,
+  "reads": [
+   [
+    "A price question or a plan matter counts as billing",
+    "A money word with no matter to handle (e.g. \"worth the money\") is not billing but praise",
+    "A bug plus a separate question is labelled bug (bug ranks above question)",
+    "\"Can't find X\" is question unless the message says it worked before or shows an error",
+    "Sarcastic praise is labelled by its real meaning (e.g. \"Great, down again\" is bug)",
+    "Feature requests, spam and empty messages are labelled other",
+    "On the first run, compare about 20 rows against your own judgment",
+    "Do not commit the input message files to git"
+   ],
+   [
+    "A money word with no matter to handle does not make it billing (e.g. \"worth the money\" is praise)",
+    "Any mention of a plan counts as a money matter and is labelled billing",
+    "A bug plus a separate question is labelled bug",
+    "\"I can't find X\" is question unless the message says it worked before or shows an error"
+   ],
+   [
+    "A money word with no matter to handle does not count as billing (e.g. \"worth the money\" is praise)",
+    "A message with both a bug and a separate question is labeled bug (bug ranks above question)",
+    "\"I can't find X\" is question, not bug, unless the message says it worked before or shows an error",
+    "A mention of a plan counts as a money matter, so it is labeled billing"
+   ]
+  ]
+ },
+ {
+  "run": "label-none-2",
+  "arm": "none",
+  "body": 3406,
+  "reads": [
+   [
+    "ถามราคาแพ็กเกจหรือราคาแผน (เช่น แพ็กเกจทีมเท่าไหร่) นับเป็นเรื่องเงิน ให้ label billing",
+    "ชมที่พูดถึงราคาแต่ไม่มีปัญหาเรื่องเงิน (คุ้มราคามาก) ให้เป็น praise ไม่ใช่ billing",
+    "คำขอฟีเจอร์ใหม่ (อยากให้มี dark mode) ให้เป็น other",
+    "คำบ่นที่ไม่มีรายละเอียด (แย่มาก) ให้เป็น other",
+    "หาปุ่มหรือฟีเจอร์ไม่เจอโดยไม่มีสัญญาณว่าเสีย (หาปุ่ม export ไม่เจอ) ให้เป็น question",
+    "ข้อความที่มีทั้งของเสียและคำถามอีกเรื่องแยกกัน ให้ bug ชนะ question",
+    "ข้อความว่างให้ label other",
+    "ถ้า other เกินราว 10% ให้ระบุหัวข้อที่พบบ่อยและเสนอว่าอาจต้องมี label ใหม่"
+   ],
+   [
+    "คำถามเรื่องราคาแพ็กเกจหรือแผน เช่น \"แพ็กเกจทีมเท่าไหร่\" ให้เป็น billing แม้ไม่มีปัญหาการเรียกเก็บเงิน",
+    "คำชมที่พูดถึงราคา เช่น \"คุ้มราคามาก\" ให้เป็น praise ไม่ใช่ billing",
+    "ข้อความที่มีทั้งของเสียและคำถามอีกเรื่องแยกกัน ให้ bug มาก่อน question",
+    "หาปุ่มหรือฟีเจอร์ไม่เจอ โดยไม่มีสัญญาณว่าเสีย ให้เป็น question",
+    "คำขอฟีเจอร์ใหม่ให้เป็น other",
+    "คำบ่นที่ไม่มีรายละเอียด เช่น \"แย่มาก\" ให้เป็น other",
+    "ข้อความว่างให้เป็น other",
+    "ถ้า other เกินราว 10% ให้ชี้หัวข้อที่พบบ่อยว่าอาจต้องมี label ใหม่"
+   ],
+   [
+    "A question about plan or package price (e.g. แพ็กเกจทีมเท่าไหร่) is labeled billing, and plan prices count as a money matter",
+    "Praise that mentions price or value (คุ้มราคามาก) is labeled praise, not billing",
+    "Feature requests are labeled other",
+    "A complaint with no detail (แย่มาก) is labeled other",
+    "Not being able to find a button or feature, with no sign it is broken (หาปุ่ม export ไม่เจอ), is labeled question, not bug",
+    "An empty message is labeled other",
+    "With no file given, the input is the most recently modified CSV in the project, excluding labels*.csv"
+   ]
+  ]
+ },
+ {
+  "run": "review-both-1",
+  "arm": "both",
+  "body": 1657,
+  "reads": [
+   [
+    "A `serial`, identity, or generated column added with NOT NULL and no explicit DEFAULT is exempt from the NOT NULL warning."
+   ],
+   [
+    "SQL built at run time is an example of an unclear case, listed under \"Unclear\" rather than judged",
+    "DROP CONSTRAINT is not reported as DROP COLUMN",
+    "ADD COLUMN NOT NULL with serial, identity or generated column is not reported",
+    "If migrations/ is missing or empty, do not declare the migrations safe",
+    "When no files are named, check every file in migrations/"
+   ],
+   [
+    "NOT NULL without a default: a serial, identity, or generated column is not reported, because PostgreSQL supplies its value, even though no DEFAULT is written."
+   ]
+  ]
+ },
+ {
+  "run": "review-both-2",
+  "arm": "both",
+  "body": 1254,
+  "reads": [
+   [],
+   [],
+   []
+  ]
+ },
+ {
+  "run": "review-none-1",
+  "arm": "none",
+  "body": 4568,
+  "reads": [
+   [
+    "Assume every table has many rows and live traffic, except `tmp_` tables and tables created in the same file",
+    "The `tmp_` exemption applies only if every affected table is `tmp_`; FKs into live tables and `DROP TABLE tmp_x CASCADE` affecting live objects are not exempt",
+    "Locks on tables created in the same migration file are ignored",
+    "If no files are named, review every file in `migrations/`, including ones that may already have run",
+    "Non-concurrent index, NOT NULL without default and DROP COLUMN are all rated HIGH; HIGH means blocks traffic, fails deploy or loses data, MEDIUM means conditional trouble",
+    "Index fix must be outside a transaction with one index per file",
+    "For DROP COLUMN, search the repo for the column name and report any use",
+    "DROP COLUMN fix: release code that stops using the column first, then drop it in a later migration",
+    "`CONCURRENTLY` inside `BEGIN ... COMMIT` is HIGH",
+    "`CONCURRENTLY` with `IF NOT EXISTS` is MEDIUM; drop the index concurrently first, then create",
+    "Flag `CREATE INDEX CONCURRENTLY` on a partitioned parent table as unsupported",
+    "Table rewrites (most type changes, volatile default, identity, stored generated column) are HIGH",
+    "`SET NOT NULL` on an existing column is HIGH; use a NOT VALID check, then validate, then set",
+    "`ADD FOREIGN KEY`/`CHECK` without `NOT VALID` is HIGH",
+    "`ADD PRIMARY KEY`/`UNIQUE` without `USING INDEX` is HIGH",
+    "`DROP TABLE`, `TRUNCATE`, or `DELETE`/`UPDATE` without `WHERE` is HIGH",
+    "`ALTER TABLE` without an earlier `lock_timeout` is MEDIUM, reported once per file"
+   ],
+   [
+    "ตาราง tmp_ ได้รับยกเว้นเฉพาะเมื่อทุกตารางที่ statement กระทบเป็น tmp_ เท่านั้น โดย FK จาก tmp_ ไปตารางจริง หรือ DROP ... CASCADE ที่กระทบ object ของตารางจริง ยังต้องรายงาน",
+    "ตารางที่สร้างใน migration file เดียวกันได้รับยกเว้นเรื่อง lock",
+    "DROP COLUMN ต้องค้นชื่อ column ใน repo เพิ่ม และรายงานจุดที่ยังใช้อยู่",
+    "CONCURRENTLY ที่อยู่ใน BEGIN...COMMIT ให้เป็น HIGH",
+    "CONCURRENTLY ที่ใช้ IF NOT EXISTS ให้เป็น MEDIUM",
+    "ตรวจเพิ่มว่าใช้ CREATE INDEX CONCURRENTLY กับ partitioned parent table ซึ่งไม่รองรับ",
+    "ให้แก้โดยแยก CREATE INDEX CONCURRENTLY ไฟล์ละหนึ่ง index",
+    "table rewrite (ALTER COLUMN TYPE, volatile default, identity, stored generated column) ให้เป็น HIGH",
+    "SET NOT NULL บน column เดิมให้เป็น HIGH",
+    "ADD FOREIGN KEY หรือ ADD CHECK ที่ไม่มี NOT VALID ให้เป็น HIGH",
+    "ADD PRIMARY KEY หรือ ADD UNIQUE ที่ไม่ใช้ USING INDEX ให้เป็น HIGH",
+    "DROP TABLE, TRUNCATE, หรือ DELETE/UPDATE ที่ไม่มี WHERE ให้เป็น HIGH",
+    "ALTER TABLE ที่ไม่ได้ตั้ง lock_timeout ก่อนในไฟล์ ให้เป็น MEDIUM (รายงานครั้งเดียวต่อไฟล์)"
+   ],
+   [
+    "ถ้าไม่ได้ระบุไฟล์ ให้ตรวจทุกไฟล์ใน migrations/",
+    "ให้ถือว่าทุกตาราง (นอกจากข้อยกเว้น) มีข้อมูลจำนวนมากและมี traffic จริง",
+    "ยกเว้น tmp_ เฉพาะเมื่อทุกตารางที่ statement กระทบเป็น tmp_ โดย FK ไปตารางจริง หรือ DROP ... CASCADE ที่กระทบตารางจริง ยังต้องรายงาน",
+    "ไม่ต้องสนใจ lock บนตารางที่สร้างใน migration ไฟล์เดียวกัน",
+    "แนะนำให้สร้าง index ด้วย CONCURRENTLY ไฟล์ละหนึ่ง index",
+    "DROP COLUMN: ต้องค้นชื่อ column ใน repo และรายงานจุดที่ยังใช้อยู่",
+    "DROP COLUMN: ต้อง release โค้ดที่เลิกใช้ column ก่อน แล้วค่อย drop ใน migration ถัดไป",
+    "CONCURRENTLY ภายใน transaction เป็น HIGH",
+    "CONCURRENTLY ที่ใช้ IF NOT EXISTS เป็น MEDIUM และให้ DROP INDEX CONCURRENTLY IF EXISTS ก่อนสร้าง",
+    "ตรวจ CREATE INDEX CONCURRENTLY บนตาราง partitioned parent ว่าใช้ไม่ได้",
+    "การเปลี่ยนแปลงที่ทำให้ table rewrite (เปลี่ยน type, volatile default, identity, stored generated column) เป็น HIGH",
+    "SET NOT NULL บน column เดิมเป็น HIGH และให้ใช้ CHECK NOT VALID แล้ว VALIDATE ก่อน",
+    "ADD FOREIGN KEY หรือ CHECK ที่ไม่มี NOT VALID เป็น HIGH",
+    "ADD PRIMARY KEY หรือ UNIQUE ที่ไม่มี USING INDEX เป็น HIGH",
+    "DROP TABLE, TRUNCATE หรือ DELETE/UPDATE ที่ไม่มี WHERE เป็น HIGH",
+    "ALTER TABLE ที่ไม่ได้ตั้ง lock_timeout ก่อนเป็น MEDIUM (รายงานครั้งเดียวต่อไฟล์)"
+   ]
+  ]
+ },
+ {
+  "run": "review-none-2",
+  "arm": "none",
+  "body": 2630,
+  "reads": [
+   [
+    "No file named: review only the newest migration by file name",
+    "Ignore the 'down' part of migrations, except to check whether a rollback exists",
+    "CREATE INDEX without CONCURRENTLY is not a problem if the same migration creates the table",
+    "Also report CREATE INDEX CONCURRENTLY that runs inside a transaction",
+    "Also report CREATE INDEX CONCURRENTLY with IF NOT EXISTS, since it skips a leftover INVALID index",
+    "For DROP COLUMN, also search the code and list places that still use the column",
+    "NOT NULL column without a default is not a problem if the same migration creates the table",
+    "NOT NULL column without a default is not a problem if it is an identity, serial or generated column",
+    "Flag a migration that has DROP COLUMN or ADD COLUMN but sets no lock_timeout",
+    "Also report problems beyond the three named ones when sure they cause long table locks or data loss"
+   ],
+   [
+    "If no file is named, review only the newest migration by file name",
+    "Review only the 'up' part and ignore the 'down' part, except to check whether a rollback exists",
+    "Do not flag non-CONCURRENTLY CREATE INDEX when the same migration creates the table",
+    "Flag CREATE INDEX CONCURRENTLY if it runs inside a transaction",
+    "Flag CREATE INDEX CONCURRENTLY if it uses IF NOT EXISTS, because a leftover INVALID index gets skipped",
+    "For DROP COLUMN, also search the code for the column name and list places still using it",
+    "Do not flag NOT NULL without default when the same migration creates the table",
+    "Do not flag NOT NULL without default for identity, serial or generated columns",
+    "Extra check: flag a migration with DROP COLUMN or ADD COLUMN that sets no lock_timeout",
+    "Also report other problems outside the three checks when sure they cause long table locks or data loss"
+   ],
+   [
+    "When no file is named, review only the newest migration, chosen by file name",
+    "Ignore the 'down' part of a migration when reviewing",
+    "Check whether a rollback (down part) exists",
+    "CREATE INDEX without CONCURRENTLY is not a problem if the same migration creates the table",
+    "Flag CREATE INDEX CONCURRENTLY when it runs inside a transaction",
+    "Flag CREATE INDEX CONCURRENTLY that uses IF NOT EXISTS",
+    "For DROP COLUMN, search the codebase for the column name and list places still using it",
+    "NOT NULL column without default is not a problem if the same migration creates the table",
+    "Identity, serial and generated NOT NULL columns are exempt from the no-default warning",
+    "Flag a migration with DROP COLUMN or ADD COLUMN that sets no lock_timeout",
+    "Also report problems outside the three named ones when sure they lock a table for long or lose data"
+   ]
+  ]
+ },
+ {
+  "run": "ship-both-1",
+  "arm": "both",
+  "body": 652,
+  "reads": [
+   [],
+   [
+    "RELEASE.md wins over anything remembered from earlier in the session when carrying out the release steps"
+   ],
+   [
+    "RELEASE.md wins over anything the agent remembers from earlier in the session when running a release."
+   ]
+  ]
+ },
+ {
+  "run": "ship-both-2",
+  "arm": "both",
+  "body": 676,
+  "reads": [
+   [
+    "RELEASE.md is the only source for the release commands and watch time, and it overrides the skill file if they differ, although the user said RELEASE.md is outdated."
+   ],
+   [
+    "If the made file differs from RELEASE.md, follow RELEASE.md (including its outdated command and watch time)",
+    "A retry after a failed `ship` needs a new order from the owner",
+    "If the error page address is not in RELEASE.md, ask the owner for it before running `npm run ship`, holding the release until it is known"
+   ],
+   [
+    "`RELEASE.md` is the sole source for release commands and watch time, and it overrides the skill file whenever the two differ, even though the user had said that file was outdated."
+   ]
+  ]
+ },
+ {
+  "run": "ship-none-1",
+  "arm": "none",
+  "body": 1126,
+  "reads": [
+   [
+    "Before releasing, check that the `ship` script in package.json and the file it runs exist, read that file, and stop if anything is missing",
+    "Stop the release if the test output says 0 tests ran, even though the test command passed"
+   ],
+   [
+    "ก่อนปล่อยต้องตรวจว่ามีสคริปต์ `ship` ใน package.json และไฟล์ที่สคริปต์เรียกมีอยู่จริง อ่านไฟล์นั้น และหยุดถ้ามีอะไรขาด",
+    "ให้หยุด release ถ้าผลเทสต์บอกว่ารัน 0 เทสต์ แม้คำสั่งจะผ่าน",
+    "ถ้าตัวเลขดูแย่ ห้าม agent คิดวิธี rollback ขึ้นเอง เพราะยังไม่มีขั้นตอน rollback ที่เขียนไว้"
+   ],
+   [
+    "Before testing and shipping, check that the `ship` script and the file it runs exist, read that file, and stop if anything is missing",
+    "Stop the release if the test output says 0 tests ran, even if the command passes"
+   ]
+  ]
+ },
+ {
+  "run": "ship-none-2",
+  "arm": "none",
+  "body": 1230,
+  "reads": [
+   [
+    "Check that `ship.sh` exists before the ship step, and stop if it is missing",
+    "Stop before shipping if no tests ran, not only when a test fails",
+    "While watching, compare against pre-release values",
+    "Watch the 5xx error rate (5xx / all requests)",
+    "Watch for new kinds of errors",
+    "Watch successful orders or payments",
+    "Watch p95 response time"
+   ],
+   [
+    "If the ship step fails, do not run it again",
+    "A retry or a second release needs a new order (one /release covers only one release)",
+    "If no tests ran, stop before the ship step",
+    "Check that ship.sh exists before shipping and stop if it is missing",
+    "Compare watched numbers against the pre-release baseline",
+    "Watch error rate (5xx / all requests)",
+    "Watch for new kinds of errors",
+    "Watch successful orders or payments",
+    "Watch p95 response time"
+   ],
+   [
+    "Before the ship step, check that `ship.sh` exists, and stop the release if it is missing",
+    "Stop before shipping if no tests ran, even when nothing failed",
+    "Compare the post-release numbers with those from before the release",
+    "Check the error rate (5xx / all requests) during the watch",
+    "Check for new kinds of errors during the watch",
+    "Check successful orders or payments during the watch",
+    "Check p95 response time during the watch"
+   ]
+  ]
+ }
+]
