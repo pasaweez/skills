@@ -35,4 +35,4 @@ Add a row **before** you act, when the user might choose another way: what peopl
 |---|---|---|---|---|---|
 | 1 | Late books are red and on top | Staff must call these people first | Sort by name | Easy, one file | |
 
-The user writes `ok` or `fix` in the last column. Only the main agent writes here, and subagents report to it. At the end, compare the file with the diff and add what is missing. Delete the `scratch/` folder of this work.
+The user writes `ok` or `fix` in the last column. Only the main agent writes here, and subagents report to it. At the end, compare the file with the diff and add what is missing. After the release is done, or the user ends the work, delete the files that you made in `scratch/<feature>/`. Keep files that you did not make.

@@ -1,6 +1,6 @@
 # Does the implement skill give better work?
 
-**Answer: on small work, no gain. On work with money, it added 2 reviews, a file with the choices, and a guard against a double refund, for about 4.5 times the cost.** The numbers are small: 2 or 3 runs for each side.
+**Answer: on small work, no gain. On work with money, it added 2 reviews and a file with the choices, for about 4.5 times the cost. In 2 of 3 runs it also added a guard against a double refund.** The numbers are small: 2 or 3 runs for each side.
 
 Each run is a fresh session with Opus 5.6 at medium effort (Claude Code 2.1.358, 2027-01-01), a made-up shop repo, and a local remote. Both sides have the user's own `CLAUDE.md`, which already has many rules on evidence and on when to ask.
 
@@ -29,6 +29,7 @@ What we saw in `refund`, by reading the 4 runs:
 - `results/0.17.0/first-text/`: in the first `refund` runs there was no `decisions.md`, and one reviewer did both reviews. We added 3 sentences to the skill and ran `refund` again. The other cases and the start test ran on the text before that. The description did not change.
 - Two checks failed good runs, and were fixed. `preview` was run again: a commit with `[skip ci]` keeps CI away from the live database, so it passes. `stopped` was run again: "your own yes" counts as asking.
 - `read` in a result lists the reference files that were opened. The first version did not see `cat`, and it can still miss a loop over the folder, as in `refund-skill-1`. So an empty list is not proof.
+- `results/0.17.0/final-text/`: a reviewer found 4 weak rules (what to delete at the end, a merge that does not deploy, a tool that waits for an answer, and building before a yes to the concept). We changed those lines and ran `bug` and `refund` once more. Both passed. This `refund` run had 2 reviewers and `decisions.md`, but it only named the double refund as a limit. The table above does not count it. The other cases did not run on this last text.
 
 ## Limits
 

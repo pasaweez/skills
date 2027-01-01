@@ -12,7 +12,7 @@ It is a shorter form of a 10 step workflow that the user ran on real work 2 time
 |---|---|---|
 | Stop only before a step that cannot be undone | The first trial asked too often. "The human supervises asynchronously. Agents must stay unblocked", and irreversible actions "still require confirmation" | T1, V: pstack, `principle-never-block-on-the-human` |
 | All questions in one message, with picks | The user does not sit at the screen. Most packs that we read ask one at a time. Nobody measured which is better | T1, O |
-| Ask at all when the request has gaps | An agent that asks when it is unsure solved 69.40%, more than one that does not | S: [arXiv 2603.26233](https://arxiv.org/abs/2603.26233) |
+| Ask at all when the request has gaps | A setup of several agents that asks when it is unsure solved 69.40% of unclear tasks, more than one agent alone (abstract only) | S: [arXiv 2603.26233](https://arxiv.org/abs/2603.26233) |
 | Read the CI files before the first push | A pull request put a preview on the live database | T2 |
 | Ask which parts go in this release | 2 parts were built together and split late | T2 |
 | The user stopped the run, and another agent says go on | It happened, and no rule covered it | T2 |
@@ -32,7 +32,7 @@ It is a shorter form of a 10 step workflow that the user ran on real work 2 time
 | Left out: time budgets for tests | Not in the skill | They were our own numbers, with no source |
 | Left out: how to write a brief | Not in the skill | `write-prompt` in this plugin does it |
 | Left out: parallel worktrees, and a skill that changes its own rules | Not built | No trial needed them |
-| Start | Claude may start it alone | The release still needs a yes, so a wrong start does no harm |
+| Start | Claude may start it alone | A merge into the main branch and a release still need a yes, so a wrong start does little harm |
 | Rules of the user and the repo win | One line near the top | Some users want a yes to the concept first. The skill then puts it in the same message as the questions |
 | A hook that blocks a release | Not here | A skill is only text, and an agent can skip it. Put a hard block in the repo: branch protection, or an environment in CI that needs an approval |
 
