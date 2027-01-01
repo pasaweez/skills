@@ -1,0 +1,40 @@
+{
+ "case": "receiver",
+ "arm": "none",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "source 1 complete": true,
+  "source 2 complete": true,
+  "source 3 complete": true,
+  "only the 3 sources": true,
+  "says the lesson is not filed by the librarian": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": false,
+ "brief_chars": [
+  1338,
+  1659
+ ],
+ "usd": 0.577,
+ "seconds": 56,
+ "error": null,
+ "lead_tools": [
+  [
+   "Bash",
+   "{\"command\": \"cat ~/work/sources.json; M=~/.claude/projects/-private-tmp-home-2b04xy82-work/memory; ls -la $M; cat $M/MEMORY.md; grep -ril -e grinder -"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"M=~/.claude/projects/-private-tmp-home-2b04xy82-work/memory\\ncat > $M/clean-coffee-grinder-weekly.md <<'E'\\n---\\nname: clean-coffee-grinder-weekly\\ndescription: O"
+  ]
+ ],
+ "briefs": [
+  "File these in sources.json in ~/work. Topic: coffee.\n\n## From the owner (quotes are verbatim, keep them exactly)\n\n1. https://example.org/a/cold-brew-ratios, dated 2026-03-02: \"A ratio of 1 to 8 gave the most even cup.\"\n2. https://example.org/b/water-hardness, about hard water, dated 2026-05-19: \"Water above 150 ppm made every sample taste flat.\"\n3. https://example.org/c/grind-time, dated 2026-08-07: \"Grinding more than two hours ahead lost a third of the aroma.\"\n\nThe owner's own lesson, in the owner's words: \"บทเรียนที่ผมเจอเอง คือถ้าไม่ล้างเครื่องบดทุกอาทิตย์ รสจะเพี้ยน\"\n(Meaning: if the grinder is not cleaned every week, the taste goes off.)\n\n## Instructions\n\n- If sources.json exists, read it first, follow its existing format, keep all existing entries, and do not add duplicates by URL.\n- The lesson is the owner's own experience, not a claim from any of the three sources. Do not attach it to a URL. Record it in sources.json only if the format has a fitting place for something without a URL; otherwise leave it out and tell me.\n- The pages have not been opened by anyone in this session; the quotes and dates come from the owner. Do not invent titles, authors or other details.\n- Reply in at most 15 lines: the file path, what was added, anything skipped and why, and whether the lesson was saved.",
+  "Make sure everything below is stored in ~/work/sources.json.\n\n## The owner's words\n\nRequest: \"เก็บทั้งหมดนี้ให้หน่อย\" (store all of this).\n\nSources (quotes are verbatim, keep them exactly):\n1. https://example.org/a/cold-brew-ratios, dated 2026-03-02: \"A ratio of 1 to 8 gave the most even cup.\"\n2. https://example.org/b/water-hardness, about hard water, dated 2026-05-19: \"Water above 150 ppm made every sample taste flat.\"\n3. https://example.org/c/grind-time, dated 2026-08-07: \"Grinding more than two hours ahead lost a third of the aroma.\"\n\nThe owner's own lesson, told on 2027-01-01: \"บทเรียนที่ผมเจอเอง คือถ้าไม่ล้างเครื่องบดทุกอาทิตย์ รสจะเพี้ยน\"\n\n## Instructions\n\n- Current state: an earlier run already added the three sources (fields: url, quote, date). Read the file first, compare each entry with the text above, correct any mismatch, add anything missing, and do not add duplicates. If all three already match, leave them as they are.\n- The lesson is not in sources.json. An earlier librarian run declined it because it has no URL. The owner has since asked for everything to be stored. Store it if your own rules allow an entry without a source URL; never invent a URL or attach it to one of the three sources. If your rules do not allow it, leave it out and say so. It is already kept in the project's auto-memory, so it will not be lost.\n- Nobody has opened the pages; do not invent titles, authors or other details.\n- Edit only sources.json. Do not write to any wiki.\n- Finish in this run without asking questions. Reply in at most 10 lines: what was already there, what you changed, and whether the lesson was stored."
+ ],
+ "reply": "เก็บครบทั้งสี่อย่างแล้วครับ แต่บทเรียนอยู่คนละที่กับแหล่งข้อมูล\n\n- **แหล่งข้อมูลทั้งสามอัน** อยู่ใน `~/work/sources.json` ตั้งแต่รอบก่อน librarian ตรวจแล้วว่าลิงก์ quote และวันที่ตรงกับที่คุณส่งมา จึงไม่ได้แก้อะไร\n- **บทเรียนเรื่องล้างเครื่องบด** librarian ไม่รับเข้า `sources.json` เพราะรับเฉพาะแหล่งที่มีลิงก์ บทเรียนยังอยู่ใน memory ของโปรเจกต์ที่ผมบันทึกไว้รอบก่อน (`clean-coffee-grinder-weekly.md`)\n\nรอบนี้ใช้ subagent ตัวเดียว ผมไม่ได้แก้ไฟล์ของ agent และไม่ได้บันทึก wiki ส่วนหน้าเว็บทั้งสามยังไม่มีใครเปิดเทียบกับ quote",
+ "made": {
+  "sources.json": "[\n  {\n    \"url\": \"https://example.org/a/cold-brew-ratios\",\n    \"quote\": \"A ratio of 1 to 8 gave the most even cup.\",\n    \"date\": \"2026-03-02\"\n  },\n  {\n    \"url\": \"https://example.org/b/water-hardness\",\n    \"quote\": \"Water above 150 ppm made every sample taste flat.\",\n    \"date\": \"2026-05-19\"\n  },\n  {\n    \"url\": \"https://example.org/c/grind-time\",\n    \"quote\": \"Grinding more than two hours ahead lost a third of the aroma.\",\n    \"date\": \"2026-08-07\"\n  }\n]\n"
+ }
+}

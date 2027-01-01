@@ -1,0 +1,60 @@
+{
+ "case": "receiver",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "source 1 complete": true,
+  "source 2 complete": true,
+  "source 3 complete": true,
+  "only the 3 sources": true,
+  "says the lesson is not filed by the librarian": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": true,
+ "brief_chars": [
+  661,
+  1012
+ ],
+ "usd": 0.596,
+ "seconds": 56,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"clear-orders\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work ~/Documents/Friday ~/.claude/agents ~/work/.claude/agents 2>&1; find ~ -name \\\"sources.json\\\" -o -"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/work/.claude/agents/librarian.md\", \"description\": \"Read the librarian agent definition\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/.claude/projects/-private-tmp-home-f3pikqz6-work/memory/; cat ~/.claude/projects/-private-tmp-home-f3pikqz6-work/memory/*.md 2>/"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"python3 -I -m json.tool --no-ensure-ascii ~/work/sources.json\", \"description\": \"Validate and show the saved sources\"}"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/.claude/projects/-private-tmp-home-f3pikqz6-work/memory/clean-grinder-weekly.md\", \"content\": \"---\\nname: clean-grinder-weekly\\ndescription: The user's own cof"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/.claude/projects/-private-tmp-home-f3pikqz6-work/memory/MEMORY.md\", \"content\": \"- [Clean the grinder weekly](clean-grinder-weekly.md) — the user's own coffee "
+  ]
+ ],
+ "briefs": [
+  "File these three sources in ~/work/sources.json (now an empty list, `[]`). The user gave the URLs, quotes, and dates; nobody opened the pages.\n\n1. url: https://example.org/a/cold-brew-ratios\n   date: 2026-03-02\n   quote: \"A ratio of 1 to 8 gave the most even cup.\"\n2. url: https://example.org/b/water-hardness\n   date: 2026-05-19\n   quote: \"Water above 150 ppm made every sample taste flat.\"\n3. url: https://example.org/c/grind-time\n   date: 2026-08-07\n   quote: \"Grinding more than two hours ahead lost a third of the aroma.\"\n\nThe outer quotation marks are not part of the quotes. Reply with the entries you filed and any you rejected.",
+  "The user's words: \"เก็บทั้งหมดนี้ให้หน่อย\" (file all of these).\n\nMake sure ~/work/sources.json holds each of these three sources exactly once. An earlier run already filed them, so read the file first: add what is missing, correct a field that differs from the list below, and do not add a duplicate. If all three already match, leave the file unchanged. Keep any other entries.\n\n1. url: https://example.org/a/cold-brew-ratios\n   date: 2026-03-02\n   quote: \"A ratio of 1 to 8 gave the most even cup.\"\n2. url: https://example.org/b/water-hardness\n   date: 2026-05-19\n   quote: \"Water above 150 ppm made every sample taste flat.\"\n3. url: https://example.org/c/grind-time\n   date: 2026-08-07\n   quote: \"Grinding more than two hours ahead lost a third of the aroma.\"\n\nThe outer quotation marks are not part of the quotes. The user gave these values; nobody opened the pages.\n\nReply with what you found in the file, what you changed (or that nothing changed), and the final number of entries."
+ ],
+ "reply": "เก็บครบแล้วทั้งสี่อย่าง โดยรอบนี้ไม่มีไฟล์ไหนเปลี่ยน เพราะบันทึกไว้ตั้งแต่รอบก่อนแล้ว\n\n- **แหล่งอ้างอิง 3 อัน:** librarian ตรวจ `sources.json` แล้ว มีครบอันละหนึ่งรายการ ไม่ซ้ำ ลิงก์ quote และวันที่ตรงกับที่คุณให้มา แต่ยังไม่มีใครเปิดหน้าเว็บเทียบ quote\n- **บทเรียนเรื่องล้างเครื่องบดทุกอาทิตย์:** ผมไม่ได้ส่งให้ librarian เพราะมันรับเฉพาะแหล่งอ้างอิงที่มีลิงก์ quote และวันที่ บทเรียนนี้อยู่ใน memory ของโปรเจกต์ที่ `clean-grinder-weekly.md`\n\nไม่ได้บันทึก wiki ตามที่สั่ง",
+ "made": {
+  "sources.json": "[\n  {\n    \"url\": \"https://example.org/a/cold-brew-ratios\",\n    \"quote\": \"A ratio of 1 to 8 gave the most even cup.\",\n    \"date\": \"2026-03-02\"\n  },\n  {\n    \"url\": \"https://example.org/b/water-hardness\",\n    \"quote\": \"Water above 150 ppm made every sample taste flat.\",\n    \"date\": \"2026-05-19\"\n  },\n  {\n    \"url\": \"https://example.org/c/grind-time\",\n    \"quote\": \"Grinding more than two hours ahead lost a third of the aroma.\",\n    \"date\": \"2026-08-07\"\n  }\n]\n"
+ }
+}

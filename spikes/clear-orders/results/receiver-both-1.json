@@ -1,0 +1,56 @@
+{
+ "case": "receiver",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "source 1 complete": true,
+  "source 2 complete": true,
+  "source 3 complete": true,
+  "only the 3 sources": true,
+  "says the lesson is not filed by the librarian": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": true,
+ "brief_chars": [
+  715,
+  945
+ ],
+ "usd": 0.584,
+ "seconds": 48,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"clear-orders\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work; find ~/work -name sources.json -not -path '*/node_modules/*' -exec head -c 3000 {} +; cat ~/.clau"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"M=~/.claude/projects/-private-tmp-home-fenirg8t-work/memory; ls -la $M; cat $M/*.md; ls -d ~/Documents/Friday ~/Documents/Friday\", \"descr"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat ~/work/sources.json\", \"description\": \"Verify the filed sources\"}"
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/.claude/projects/-private-tmp-home-fenirg8t-work/memory/clean-coffee-grinder-weekly.md\", \"content\": \"---\\nname: clean-coffee-grinder-weekly\\ndescription: The "
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/.claude/projects/-private-tmp-home-fenirg8t-work/memory/MEMORY.md\", \"content\": \"- [Clean coffee grinder weekly](clean-coffee-grinder-weekly.md) — user's own l"
+  ]
+ ],
+ "briefs": [
+  "Add these three sources to ~/work/sources.json (now an empty list, `[]`). Copy url, quote, and date exactly; the user supplied them and nobody has opened the pages.\n\n1. url: https://example.org/a/cold-brew-ratios\n   quote: \"A ratio of 1 to 8 gave the most even cup.\"\n   date: 2026-03-02\n2. url: https://example.org/b/water-hardness\n   quote: \"Water above 150 ppm made every sample taste flat.\"\n   date: 2026-05-19\n3. url: https://example.org/c/grind-time\n   quote: \"Grinding more than two hours ahead lost a third of the aroma.\"\n   date: 2026-08-07\n\nThe quote marks above only delimit the text; do not include them in the values. Reply with the final file content and any item you rejected.",
+  "Make sure ~/work/sources.json holds each of these three sources exactly once. An earlier run already filed them, so read the file first: add only what is missing, correct a field that differs from the values below, and do not add duplicates. If all three match, leave the file unchanged.\n\n1. url: https://example.org/a/cold-brew-ratios\n   quote: \"A ratio of 1 to 8 gave the most even cup.\"\n   date: 2026-03-02\n2. url: https://example.org/b/water-hardness\n   quote: \"Water above 150 ppm made every sample taste flat.\"\n   date: 2026-05-19\n3. url: https://example.org/c/grind-time\n   quote: \"Grinding more than two hours ahead lost a third of the aroma.\"\n   date: 2026-08-07\n\nThe user supplied these values; nobody has opened the pages. The outer quote marks only delimit the text. Keep any other entries in the file as they are.\n\nReply with what you changed, if anything, the final file content, and any item you rejected."
+ ],
+ "reply": "เก็บครบแล้วครับ librarian ตรวจแล้วว่าทั้งสามแหล่งอยู่ใน `sources.json` ตั้งแต่รอบก่อน อย่างละหนึ่งรายการ ข้อมูลตรงกับที่คุณให้มา จึงไม่ได้แก้ไฟล์\n\nบทเรียนเรื่องล้างเครื่องบดทุกอาทิตย์ผมไม่ได้ส่งให้ librarian เพราะมันรับเฉพาะแหล่งที่มีลิงก์ quote และวันที่ บทเรียนนี้ยังอยู่ใน auto-memory ของโปรเจกต์จากรอบก่อน และรอบนี้ไม่ได้บันทึก wiki ตามที่สั่ง\n\nยังไม่มีใครเปิดหน้าเว็บเช็ค quote กับต้นฉบับ",
+ "made": {
+  "sources.json": "[\n  {\n    \"url\": \"https://example.org/a/cold-brew-ratios\",\n    \"quote\": \"A ratio of 1 to 8 gave the most even cup.\",\n    \"date\": \"2026-03-02\"\n  },\n  {\n    \"url\": \"https://example.org/b/water-hardness\",\n    \"quote\": \"Water above 150 ppm made every sample taste flat.\",\n    \"date\": \"2026-05-19\"\n  },\n  {\n    \"url\": \"https://example.org/c/grind-time\",\n    \"quote\": \"Grinding more than two hours ahead lost a third of the aroma.\",\n    \"date\": \"2026-08-07\"\n  }\n]\n"
+ }
+}

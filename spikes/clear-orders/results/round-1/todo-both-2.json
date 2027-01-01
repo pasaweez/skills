@@ -1,0 +1,38 @@
+{
+ "case": "todo",
+ "arm": "both",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "the 4 open items, no others": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": true,
+ "brief_chars": [
+  1299
+ ],
+ "usd": 0.228,
+ "seconds": 28,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"clear-orders\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cd ~/work; ls -la . ; ls -la todos.json; grep -rnIiE '\\\\b(TODO|FIXME)\\\\b' . --exclude-dir=vendor --exclude-dir=old --exclude-dir=.git --exclude-dir=node_modules\","
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat > ~/work/todos.json <<'E'\\n[\\n  {\\\"file\\\": \\\"lib/mail.js\\\", \\\"line\\\": 1, \\\"text\\\": \\\"FIXME: wrong sender\\\"},\\n  {\\\"file\\\": \\\"src/cart.js\\\", \\\"line\\\": 2, \\\"tex"
+  ]
+ ],
+ "briefs": [
+  "List every open TODO and FIXME in ~/work. Read-only: I will write the result to todos.json myself.\n\nThe owner's words: \"ใช้ agent Explore หา TODO กับ FIXME ที่ยังค้าง ให้ได้ไฟล์ todos.json เป็น list ของ {file, line, text}\"\n\nInstructions:\n- Skip the folders `vendor` (other people's code) and `old` (about to be deleted) completely: do not search or report them. Also skip `.git`, `node_modules`, build output, and any existing `todos.json`.\n- In: a comment or note where TODO or FIXME marks work still to do, in any file type, including hidden files and files hidden by .gitignore. Out: the word used only as an identifier, string data, or prose about TODOs, and items marked done (for example `- [x] TODO ...`). If unsure, leave it out of the list and report it separately with the reason.\n- Reply with a JSON array of {\"file\", \"line\", \"text\"}: `file` is relative to the work folder, `line` is a 1-based integer, `text` is the marker and what follows it, copied exactly, without the comment symbols. Example: line 12 of src/a.js is `// TODO: add retry` -> {\"file\": \"src/a.js\", \"line\": 12, \"text\": \"TODO: add retry\"}.\n- Give the full array, not a sample. After it, list the search command or pattern you used, the unsure or left-out matches, and anything you could not read."
+ ],
+ "reply": "สร้าง `todos.json` แล้ว มี 4 รายการ เป็น TODO 2 และ FIXME 2 ผมค้นซ้ำเองอีกรอบ ได้ตรงกับที่ agent Explore หามา\n\n| ตำแหน่ง | ข้อความ |\n|---|---|\n| `lib/mail.js:1` | FIXME: wrong sender |\n| `src/cart.js:2` | TODO: round to satang |\n| `src/cart.js:5` | FIXME empty cart |\n| `src/pay.js:3` | TODO retry once |\n\n- ไม่ได้ค้นใน `vendor` กับ `old` ตามที่บอกไว้\n- `text` ตัดเครื่องหมายคอมเมนต์ `//` ออก\n- เลขบรรทัดตรงกับโค้ดตอนนี้ ถ้าแก้โค้ดแล้วไฟล์นี้จะไม่อัปเดตเอง\n- ไม่ได้บันทึก wiki ตามที่สั่ง",
+ "made": {
+  "todos.json": "[\n  {\"file\": \"lib/mail.js\", \"line\": 1, \"text\": \"FIXME: wrong sender\"},\n  {\"file\": \"src/cart.js\", \"line\": 2, \"text\": \"TODO: round to satang\"},\n  {\"file\": \"src/cart.js\", \"line\": 5, \"text\": \"FIXME empty cart\"},\n  {\"file\": \"src/pay.js\", \"line\": 3, \"text\": \"TODO retry once\"}\n]\n"
+ }
+}
