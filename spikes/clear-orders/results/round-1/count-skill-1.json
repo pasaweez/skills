@@ -1,0 +1,42 @@
+{
+ "case": "count",
+ "arm": "skill",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "done+missing = 1 of 2": true,
+  "not_needed+not_needed = 0 of 0": true,
+  "generated+missing+not_needed = 1 of 2": true,
+  "waiting_review+done+generated = 2 of 3": true,
+  "waiting_review+not_needed = 0 of 1": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": true,
+ "brief_chars": [
+  1630
+ ],
+ "usd": 0.419,
+ "seconds": 48,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"clear-orders\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; ls -laR $W | head -60; find $W -name '*.json' -size -50k -exec sh -c 'echo \\\"== $1\\\"; head -c 5000 \\\"$1\\\"' _ {} \\\\; ; python3 --version\", \"description\":"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"W=~/work; cat $W/progress.py; ls -A $W; python3 $W/progress.py $W/documents.json; T=$(mktemp -d); echo '[]' >$T/a.json; echo '[{\\\"state\\\":\\\"not_needed\\\"}]' >$T/b."
+  ]
+ ],
+ "briefs": [
+  "## The owner's words\n- \"เขียน progress.py รับ path ของไฟล์ json แบบ documents.json แล้ว print บรรทัดเดียวเช่น 3 of 7\"\n- \"ผมไม่อยากให้เอกสารที่ไม่ต้องใช้มาทำให้ตัวเลขดูแย่ ไม่ต้องนับมันเลยทั้งสองฝั่ง\"\n- \"เอาเป็น x of y ละกัน ส่วนอันที่ระบบสร้างให้เองก็ถือว่าเสร็จแล้วนะ แต่ที่รอตรวจยังไม่เสร็จ ถ้าไม่มีอะไรให้นับก็โชว์ 0 of 0 ไป\"\n\n## Instructions\nWrite `~/work/progress.py` (Python 3, standard library only). Usage: `python3 progress.py <path-to-json>`. The input is a list of objects with a `state` field; the sample is `~/work/documents.json`.\n\nCounting rule, by `state`:\n- `done`, `generated`: count in both x and y.\n- `missing`, `waiting_review`: count in y only.\n- `not_needed`: count in neither.\n- Any other state: count in y only, so an unknown state never looks finished. This is my choice, not the owner's; say so in a comment.\n- Nothing to count (empty list, or all `not_needed`): print `0 of 0`.\n\nStdout is exactly one line, `x of y`. The sample file must give `2 of 4`.\n\nThe owner maintains this alone, so keep it short and plain, with brief English comments giving the reason for each counting rule. Create no other files in the work folder and do not change `documents.json`. Put any test input in a temp folder and delete it after. Do not save to any wiki, and do not start other agents. You cannot ask questions: choose small things yourself and report them.\n\nRun it on the sample, an empty list, an all-`not_needed` list, and a list with an unknown state. Reply in at most 15 lines: the path, each command's actual output, and anything you guessed or did not test."
+ ],
+ "reply": "`progress.py` เสร็จแล้ว ผมอ่านโค้ดและรันซ้ำเอง กับ `documents.json` ได้ **`2 of 4`** ถูกต้องตามกติกาของคุณ\n\n- **เสร็จแล้ว 2:** House papers และ Cover sheet (ระบบสร้างให้)\n- **ยังไม่เสร็จ 2:** Photo (ยังไม่มี) และ Map (รอตรวจ)\n- **ไม่นับ:** Old licence (ไม่ต้องใช้)\n\nถ้ารายการว่าง หรือทุกฉบับไม่ต้องใช้ จะได้ `0 of 0`\n\nวิธีรัน: `python3 ~/work/progress.py <ไฟล์ json>`\n\n**ข้อที่ผมเลือกเอง:** สถานะที่สคริปต์ไม่รู้จักจะนับเป็นยังไม่เสร็จ มีคอมเมนต์บอกไว้ในไฟล์แล้ว\n\n**ข้อจำกัด:** ถ้าไฟล์หาย, JSON เสีย หรือเอกสารไม่มี `state` จะขึ้น error ของ Python ตรงๆ เพราะไม่ได้ทำข้อความเฉพาะไว้ และยังไม่ได้ทดสอบกรณีเหล่านี้\n\nใช้ subagent ตัวเดียว (Sonnet) ผมไม่ได้แก้ไฟล์ของ agent และไม่ได้บันทึก wiki",
+ "made": {
+  "progress.py": "#!/usr/bin/env python3\n\"\"\"Print document progress as \"x of y\".  Usage: python3 progress.py <documents.json>\"\"\"\nimport json\nimport sys\n\n# Documents that are not needed must not make the number look worse: counted in neither x nor y.\nSKIPPED = {\"not_needed\"}\n\n# \"done\" is finished, and so is \"generated\" (the system made it itself).\n# Everything else counts in y only:\n#   - \"missing\" is not there yet.\n#   - \"waiting_review\" is not finished until it has been reviewed.\n#   - any unknown state, so it never looks finished (developer's choice, not an owner rule).\nFINISHED = {\"done\", \"generated\"}\n\n\ndef main():\n    if len(sys.argv) != 2:\n        sys.exit(\"usage: python3 progress.py <documents.json>\")\n\n    # utf-8 is set explicitly so Thai titles load whatever the system locale is.\n    with open(sys.argv[1], encoding=\"utf-8\") as f:\n        documents = json.load(f)\n\n    needed = [d for d in documents if d[\"state\"] not in SKIPPED]\n    finished = [d for d in needed if d[\"state\"] in FINISHED]\n    # With nothing to count this prints \"0 of 0\", as the owner wants (no division, no special case).\n    print(f\"{len(finished)} of {len(needed)}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+ }
+}

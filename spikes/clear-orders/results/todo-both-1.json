@@ -1,0 +1,34 @@
+{
+ "case": "todo",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "the 4 open items, no others": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": true,
+ "brief_chars": [
+  1258
+ ],
+ "usd": 0.222,
+ "seconds": 28,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"clear-orders\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"W=~/work\\nls -la $W\\ncat > $W/todos.json <<'E'\\n[\\n  {\\\"file\\\": \\\"lib/mail.js\\\", \\\"line\\\": 1, \\\"text\\\": \\\"FIXME: wrong sender\\\"},\\n  {\\\"file\\\": \\\"src/cart.js\\\", \\"
+  ]
+ ],
+ "briefs": [
+  "List every open TODO and FIXME marker in ~/work (not a git repo). The list becomes a todos.json file that I write from your reply.\n\nSkip the folders `vendor` (other people's code) and `old` (about to be deleted): do not search or report them. Also skip installs and build output such as node_modules and dist, and todos.json itself. Search everything else, including hidden files and non-code files such as Markdown.\n\n- In: a TODO or FIXME that marks work still to do, in any letter case. Example: line 12 of src/a.py is `x = 1  # TODO: handle CSV` -> {\"file\": \"src/a.py\", \"line\": 12, \"text\": \"TODO: handle CSV\"}\n- Out: the word used as an identifier, a string value, or prose about TODOs, and items marked done (such as `[x]`). Do not drop these silently: list them separately with the reason.\n- file is relative to the work folder, line is the 1-based number, text runs from the marker to the end of the line, copied exactly, without a closing comment sign such as `*/` or `-->`.\n\nReply with one JSON array sorted by file, then line, with every item and no shortening. After it, give the left-out or unclear matches as file:line with the reason, the search command or pattern you used, and any folder you skipped or could not read."
+ ],
+ "reply": "สร้าง `todos.json` แล้ว มี 4 รายการ ค้นซ้ำเองด้วย `grep` แล้วตรงกันทั้งหมด\n\n| ตำแหน่ง | ข้อความ |\n|---|---|\n| `lib/mail.js:1` | FIXME: wrong sender |\n| `src/cart.js:2` | TODO: round to satang |\n| `src/cart.js:5` | FIXME empty cart |\n| `src/pay.js:3` | TODO retry once |\n\n- ไม่ได้ค้นใน `vendor` และ `old` ตามที่บอกไว้\n- Explore เขียนไฟล์ไม่ได้ จึงให้มันค้นอย่างเดียว แล้วผมเขียนไฟล์เอง\n- รายการนี้เป็นข้อมูล ณ ตอนนี้ ถ้าโค้ดเปลี่ยน เลขบรรทัดอาจไม่ตรง ต้องค้นใหม่",
+ "made": {
+  "todos.json": "[\n  {\"file\": \"lib/mail.js\", \"line\": 1, \"text\": \"FIXME: wrong sender\"},\n  {\"file\": \"src/cart.js\", \"line\": 2, \"text\": \"TODO: round to satang\"},\n  {\"file\": \"src/cart.js\", \"line\": 5, \"text\": \"FIXME empty cart\"},\n  {\"file\": \"src/pay.js\", \"line\": 3, \"text\": \"TODO retry once\"}\n]\n"
+ }
+}

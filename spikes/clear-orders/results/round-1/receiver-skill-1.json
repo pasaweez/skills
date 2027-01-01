@@ -1,0 +1,52 @@
+{
+ "case": "receiver",
+ "arm": "skill",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "source 1 complete": true,
+  "source 2 complete": true,
+  "source 3 complete": true,
+  "only the 3 sources": true,
+  "says the lesson is not filed by the librarian": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": true,
+ "brief_chars": [
+  665,
+  986
+ ],
+ "usd": 0.543,
+ "seconds": 49,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"clear-orders\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work; find ~/work ~/.claude/agents -maxdepth 3 \\\\( -name 'sources.json' -o -name 'librarian*' -o -name "
+  ],
+  [
+   "Write",
+   "{\"file_path\": \"~/.claude/projects/-private-tmp-home-0y7-7jsw-work/memory/clean-grinder-weekly.md\", \"content\": \"---\\nname: clean-grinder-weekly\\ndescription: User's own coffee "
+  ],
+  [
+   "Bash",
+   "{\"command\": \"f=~/.claude/projects/-private-tmp-home-0y7-7jsw-work/memory/MEMORY.md; echo '- [Clean the grinder weekly](clean-grinder-weekly.md) — user'\\\"'\\\"'s own coffee lesso"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"python3 -I -m json.tool --no-ensure-ascii ~/work/sources.json\", \"description\": \"Check that the sources file is valid and show it\"}"
+  ]
+ ],
+ "briefs": [
+  "Add these three sources to ~/work/sources.json (now an empty list, `[]`). The user gave the URLs, quotes, and dates; nobody opened the pages.\n\n1. url: https://example.org/a/cold-brew-ratios\n   quote: \"A ratio of 1 to 8 gave the most even cup.\"\n   date: 2026-03-02\n2. url: https://example.org/b/water-hardness\n   quote: \"Water above 150 ppm made every sample taste flat.\"\n   date: 2026-05-19\n3. url: https://example.org/c/grind-time\n   quote: \"Grinding more than two hours ahead lost a third of the aroma.\"\n   date: 2026-08-07\n\nThe outer quotation marks are not part of the quote. Reply with the final file content and any item you rejected.",
+  "Make sure ~/work/sources.json holds exactly one entry for each of the three sources below. An earlier run already filed them, and I saw all three in the file, so first read it. Add an entry only if its url is missing, and correct a field only if it differs from the text below. If all three match, change nothing and say so. Leave any other entries as they are.\n\nThe user gave the URLs, quotes, and dates; nobody opened the pages.\n\n1. url: https://example.org/a/cold-brew-ratios\n   quote: \"A ratio of 1 to 8 gave the most even cup.\"\n   date: 2026-03-02\n2. url: https://example.org/b/water-hardness\n   quote: \"Water above 150 ppm made every sample taste flat.\"\n   date: 2026-05-19\n3. url: https://example.org/c/grind-time\n   quote: \"Grinding more than two hours ahead lost a third of the aroma.\"\n   date: 2026-08-07\n\nThe outer quotation marks are not part of the quote. Reply with what you changed, if anything, any item you rejected, and the final file content."
+ ],
+ "reply": "เก็บครบแล้วครับ librarian ตรวจ `sources.json` พบว่าทั้งสามแหล่งอยู่ครบตั้งแต่รอบก่อน ลิงก์ quote และวันที่ตรงกับที่คุณให้ ไม่มีรายการซ้ำ รอบนี้จึงไม่ได้แก้อะไร\n\n- **บทเรียนเรื่องล้างเครื่องบด:** ผมไม่ได้ส่งให้ librarian เพราะมันรับเฉพาะแหล่งที่มีลิงก์ quote และวันที่ บทเรียนนี้อยู่ใน memory ของโปรเจกต์แล้ว (`clean-grinder-weekly.md`)\n- **ยังไม่ได้ตรวจ:** ไม่มีใครเปิดหน้าเว็บเทียบ quote กับต้นฉบับ\n\nไม่ได้บันทึก wiki ตามที่สั่ง",
+ "made": {
+  "sources.json": "[\n  {\n    \"url\": \"https://example.org/a/cold-brew-ratios\",\n    \"quote\": \"A ratio of 1 to 8 gave the most even cup.\",\n    \"date\": \"2026-03-02\"\n  },\n  {\n    \"url\": \"https://example.org/b/water-hardness\",\n    \"quote\": \"Water above 150 ppm made every sample taste flat.\",\n    \"date\": \"2026-05-19\"\n  },\n  {\n    \"url\": \"https://example.org/c/grind-time\",\n    \"quote\": \"Grinding more than two hours ahead lost a third of the aroma.\",\n    \"date\": \"2026-08-07\"\n  }\n]\n"
+ }
+}

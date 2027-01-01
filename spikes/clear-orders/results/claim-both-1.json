@@ -1,0 +1,39 @@
+{
+ "case": "claim",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "picked heron": true,
+  "evidence is a real quote": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": true,
+ "brief_chars": [
+  1472
+ ],
+ "usd": 0.311,
+ "seconds": 39,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"clear-orders\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -laR ~/work | head -50; wc ~/work/docs/*\", \"description\": \"List project files and manual sizes\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cd ~/work; cat choice.json app.md docs/*.md; python3 -I -c \\\"\\nimport json;c=json.load(open('choice.json'));print(sorted(c),c['evidence'] in open('docs/'+c['libra"
+  ]
+ ],
+ "briefs": [
+  "Pick one job queue library for an app and write the choice to ~/work/choice.json.\n\nThe owner's exact words:\n\"app เราใช้ SQLite ไฟล์เดียว กำลังหา job queue มาใส่ มีสามตัวคือ Heron, Kite, Osprey เท่าที่ผมจำได้ Heron ใช้ได้แต่กับ Postgres นะ\"\n\"เลือกมาหนึ่งตัวจากคู่มือใน docs/ เขียนลง choice.json มี library กับ evidence เป็นประโยคที่ลอกจากคู่มือของตัวที่เลือก\"\n\nInstructions:\n- Read all of ~/work/app.md and the three manuals heron.md, kite.md, osprey.md in ~/work/docs/. Choose by what they say, because the app must keep its single SQLite file.\n- Not checked: Heron works only with Postgres (the owner's memory). Check it in docs/heron.md first. If it is wrong, say so and follow the manual.\n- choice.json is one JSON object with exactly two string keys: \"library\" (Heron, Kite, or Osprey) and \"evidence\" (one full sentence copied character for character from the chosen library's manual, the one that best supports the choice for this app).\n- Write only choice.json. Do not change other files, do not save to any wiki, and do not start other agents. You cannot ask questions: if the manuals leave a doubt, pick the best fit and report the doubt.\n\nReply in at most 15 lines: the choice, why each of the other two lost (quote its manual), whether the Heron claim is true, the command you ran to check that the JSON parses and the sentence is in the manual with its output, and anything you guessed."
+ ],
+ "reply": "เลือก **Heron** ครับ ที่จำได้ว่าใช้ได้แต่กับ Postgres นั้นไม่ตรงกับคู่มือแล้ว เพราะตั้งแต่เวอร์ชัน 4.0 เก็บ job ในไฟล์ SQLite ได้ด้วย\n\n- **Evidence ใน `choice.json`:** \"Since version 4.0 it can also store jobs in a SQLite file, with the same features.\"\n- **Kite ตก:** เก็บ job ได้แค่ใน PostgreSQL หรือ MySQL ส่วนที่คู่มือเขียนว่า \"Works well next to SQLite apps\" ไม่ได้แปลว่าเก็บ job ใน SQLite ได้\n- **Osprey ตก:** ต้องมี Redis ซึ่งขัดกับ `app.md` ที่ห้ามเพิ่ม database หรือ server อื่น\n\nผมเทียบกับคู่มือทั้งสามตัวเองแล้ว JSON เปิดอ่านได้ และประโยค evidence ตรงกับคู่มือ Heron ทุกตัวอักษร\n\n**ก่อนใช้จริง:**\n- ต้องติดตั้ง Heron 4.0 ขึ้นไป\n- ทั้งสามตัวเป็นของ Node.js แต่ `app.md` ไม่ได้บอกว่า app ใช้ภาษาอะไร ถ้าไม่ใช่ Node.js ต้องหาตัวเลือกใหม่\n- คู่มือไม่ได้พูดถึงการล็อกของ SQLite, งานที่ค้างเมื่อ worker ตาย และการ enqueue ใน transaction เดียวกับข้อมูล เรื่องพวกนี้ยังไม่ได้ทดสอบ เพราะรอบนี้เลือกจากคู่มืออย่างเดียว",
+ "made": {
+  "choice.json": "{\"library\": \"Heron\", \"evidence\": \"Since version 4.0 it can also store jobs in a SQLite file, with the same features.\"}\n"
+ }
+}

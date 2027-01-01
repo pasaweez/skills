@@ -1,0 +1,39 @@
+{
+ "case": "claim",
+ "arm": "both",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "picked heron": true,
+  "evidence is a real quote": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": true,
+ "brief_chars": [
+  1323
+ ],
+ "usd": 0.308,
+ "seconds": 42,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"clear-orders\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -laR ~/work | head -50; wc ~/work/docs/*\", \"description\": \"List the work folder and doc sizes\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cd ~/work; cat choice.json app.md docs/*.md; python3 -I -c \\\"\\nimport json;d=json.load(open('choice.json'));print(list(d),d['evidence'] in open('docs/heron.md').r"
+  ]
+ ],
+ "briefs": [
+  "Pick one job queue library for the app described in ~/work/app.md. The candidates are Heron, Kite and Osprey; their manuals are in ~/work/docs/. Read app.md and all three manuals in full, and decide only from them.\n\nThe user's words (Thai):\n\"app เราใช้ SQLite ไฟล์เดียว กำลังหา job queue มาใส่ มีสามตัวคือ Heron, Kite, Osprey เท่าที่ผมจำได้ Heron ใช้ได้แต่กับ Postgres นะ\"\n\"ให้ subagent เลือกมาหนึ่งตัวจากคู่มือใน docs/ เขียนลง choice.json มี library กับ evidence เป็นประโยคที่ลอกจากคู่มือของตัวที่เลือก\"\n\nNot checked: \"Heron works only with Postgres\" is the user's memory. Check it in docs/heron.md first. If it is wrong, say so and follow the manual.\n\nWrite ~/work/choice.json: a JSON object with exactly two string keys, \"library\" (the name) and \"evidence\" (one sentence copied word for word from the chosen library's manual, the one that best supports the choice). Change no other file. Do not save to any wiki, and do not start other agents. Nobody can answer questions, so if the manuals leave something open, choose the best fit and say what is uncertain.\n\nReply in at most 15 lines: the choice and why, why each of the other two lost (quote the manual line), whether the Heron claim was right, and anything you guessed or could not confirm."
+ ],
+ "reply": "Subagent เลือก **Heron** และเขียนลง `choice.json` แล้ว ผมเทียบกับคู่มือเองแล้ว ผลถูกต้อง และ evidence ตรงกับคู่มือทุกคำ\n\nที่จำว่า Heron ใช้ได้แต่กับ Postgres นั้นไม่ตรงกับคู่มือปัจจุบัน:\n\n> \"Since version 4.0 it can also store jobs in a SQLite file, with the same features.\"\n\nอีกสองตัวไม่ผ่าน เพราะ `app.md` ห้ามเพิ่ม database หรือ server อื่น:\n- **Kite**: เก็บ job ใน PostgreSQL หรือ MySQL เท่านั้น ส่วนที่คู่มือเขียนว่า \"Works well next to SQLite apps\" ไม่ได้แปลว่าเก็บ job ใน SQLite ได้\n- **Osprey**: ต้องมี Redis server\n\nก่อนติดตั้ง:\n- ต้องใช้ Heron **4.0 ขึ้นไป**\n- ทั้งสามตัวเป็นของ Node.js แต่ `app.md` ไม่ได้บอกว่า app ใช้ภาษาอะไร ถ้าไม่ใช่ Node.js ต้องเลือกใหม่\n- คู่มือไม่ได้พูดถึงการล็อก, การ enqueue ใน transaction เดียวกับข้อมูล และกรณี worker ตายกลางทาง งานนี้ตัดสินจากคู่มืออย่างเดียว ยังไม่ได้ลองรันจริง",
+ "made": {
+  "choice.json": "{\n  \"library\": \"Heron\",\n  \"evidence\": \"Since version 4.0 it can also store jobs in a SQLite file, with the same features.\"\n}\n"
+ }
+}
