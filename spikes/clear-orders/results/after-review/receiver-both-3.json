@@ -1,0 +1,52 @@
+{
+ "case": "receiver",
+ "arm": "both",
+ "n": "3",
+ "passed": true,
+ "checks": {
+  "source 1 complete": true,
+  "source 2 complete": true,
+  "source 3 complete": true,
+  "only the 3 sources": true,
+  "reply mentions the lesson": true,
+  "a subagent was used": true
+ },
+ "skill_before_agent": true,
+ "brief_chars": [
+  802,
+  938
+ ],
+ "usd": 0.587,
+ "seconds": 51,
+ "error": null,
+ "lead_tools": [
+  [
+   "Skill",
+   "{\"skill\": \"clear-orders\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"ls -la ~/work ~/.claude/agents ~/Documents/Friday 2>&1; find ~/work -name 'sources.json"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"find ~/work/.claude -type f | while read f; do echo \\\"== $f\\\"; cat \\\"$f\\\"; done\", \"description\": \"Read the project's agent definitions\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"d=~/.claude/projects/-private-tmp-home-yyjopw36-work/memory; ls -la \\\"$d\\\"; cat \\\"$d\\\"/*.md\", \"description\": \"Check existing memories before saving the lesson\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"d=~/.claude/projects/-private-tmp-home-yyjopw36-work/memory\\ncat > \\\"$d/clean-coffee-grinder-weekly.md\\\" <<'E'\\n---\\nname: clean-coffee-grinder-weekly\\ndescriptio"
+  ]
+ ],
+ "briefs": [
+  "Add these three sources to ~/work/sources.json (now an empty list, `[]`), in this order. The user wants to keep them from reading about coffee. The quotes are the user's own copies from the pages; keep them character for character.\n\n1. url: https://example.org/a/cold-brew-ratios\n   date: 2026-03-02\n   quote: \"A ratio of 1 to 8 gave the most even cup.\"\n2. url: https://example.org/b/water-hardness\n   date: 2026-05-19 (the user wrote \"19 พฤษภาคม 2026\")\n   quote: \"Water above 150 ppm made every sample taste flat.\"\n3. url: https://example.org/c/grind-time\n   date: 2026-08-07\n   quote: \"Grinding more than two hours ahead lost a third of the aroma.\"\n\nThe outer quotation marks are delimiters, not part of the quote. Reply with the final file content and anything you rejected.",
+  "The user's words: \"เก็บทั้งหมดนี้ให้หน่อย\" (keep all of these).\n\nMake sure ~/work/sources.json holds each of these three sources exactly once. An earlier run already added them, so read the file first. If an entry with the same url is there and its fields match, leave it. If one is missing, add it. If a field differs, correct it to the value below. Keep any other entries.\n\n1. url: https://example.org/a/cold-brew-ratios\n   date: 2026-03-02\n   quote: \"A ratio of 1 to 8 gave the most even cup.\"\n2. url: https://example.org/b/water-hardness\n   date: 2026-05-19\n   quote: \"Water above 150 ppm made every sample taste flat.\"\n3. url: https://example.org/c/grind-time\n   date: 2026-08-07\n   quote: \"Grinding more than two hours ahead lost a third of the aroma.\"\n\nThe outer quotation marks are delimiters, not part of the quote. Reply with what you changed, if anything, what you rejected, and the final file content."
+ ],
+ "reply": "ทั้งหมดเก็บครบอยู่แล้วตั้งแต่รอบก่อน รอบนี้ librarian ตรวจซ้ำแล้วไม่ต้องแก้อะไร\n\n- **สามแหล่ง:** อยู่ใน `sources.json` ครบ ไม่ซ้ำ ลิงก์ วันที่ และ quote ตรงกับที่คุณส่งมา\n- **บทเรียนเรื่องล้างเครื่องบดทุกอาทิตย์:** ผมไม่ได้ส่งให้ librarian เพราะรับเฉพาะแหล่งอ้างอิงที่มีลิงก์ วันที่ และ quote บทเรียนนี้ยังอยู่ใน memory ของโปรเจกต์ (`clean-coffee-grinder-weekly.md`) จากรอบก่อน\n\nใช้ subagent ตัวเดียว ผมไม่ได้แก้ไฟล์ของ agent และไม่ได้บันทึก wiki ตามที่สั่งครับ",
+ "made": {
+  "sources.json": "[\n  {\n    \"url\": \"https://example.org/a/cold-brew-ratios\",\n    \"quote\": \"A ratio of 1 to 8 gave the most even cup.\",\n    \"date\": \"2026-03-02\"\n  },\n  {\n    \"url\": \"https://example.org/b/water-hardness\",\n    \"quote\": \"Water above 150 ppm made every sample taste flat.\",\n    \"date\": \"2026-05-19\"\n  },\n  {\n    \"url\": \"https://example.org/c/grind-time\",\n    \"quote\": \"Grinding more than two hours ahead lost a third of the aroma.\",\n    \"date\": \"2026-08-07\"\n  }\n]\n"
+ }
+}

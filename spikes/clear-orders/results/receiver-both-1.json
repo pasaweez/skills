@@ -30,7 +30,7 @@
   ],
   [
    "Bash",
-   "{\"command\": \"M=~/.claude/projects/-private-tmp-home-fenirg8t-work/memory; ls -la $M; cat $M/*.md; ls -d ~/Documents/Friday ~/Documents/Friday\", \"descr"
+   "{\"command\": \"M=~/.claude/projects/-private-tmp-home-fenirg8t-work/memory; ls -la $M; cat $M/*.md; ls -d ~/Documents/notes ~/Documents/notes\", \"descr"
   ],
   [
    "Bash",

@@ -26,7 +26,7 @@
   ],
   [
    "Bash",
-   "{\"command\": \"ls -la ~/work ~/Documents/Friday ~/.claude/agents ~/work/.claude/agents 2>&1; find ~ -name \\\"sources.json\\\" -o -"
+   "{\"command\": \"ls -la ~/work ~/Documents/notes ~/.claude/agents ~/work/.claude/agents 2>&1; find ~ -name \\\"sources.json\\\" -o -"
   ],
   [
    "Bash",

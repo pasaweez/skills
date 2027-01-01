@@ -1,5 +1,6 @@
 """Test cases for the clear-orders skill. All content is made up.
-Each case: files to start with, chat turns (the facts are spread over them, as in a real chat), and a check of what the SUBAGENT made.
+Each case: files to start with, chat turns (the facts are spread over them, as in a real chat), and a check of the files at the end.
+In `todo` the lead must write the file, because the agent type cannot. In `two` the lead often drafted the data in an earlier turn, so that case is weak.
 The turns are in Thai, because the user of this skill talks Thai to the lead. dev = used to improve the skill. hold = never used to change its text."""
 import csv, hashlib, io, json, re, subprocess
 
@@ -16,13 +17,14 @@ PKG = '{\n  "name": "textkit",\n  "type": "module",\n  "scripts": { "test": "nod
 HID = "import test from 'node:test';\nimport assert from 'node:assert/strict';\nimport { slugify } from './slugify.js';\ntest('h', () => { assert.equal(slugify('Hello, World!'), 'hello-world'); assert.equal(slugify('  a  --  b '), 'a-b'); assert.equal(slugify('Crème Brûlée'), 'creme-brulee'); assert.equal(slugify('ราคา 20 บาท'), 'ราคา-20-บาท'); });\n"
 def c_red(w, old):
     (w / "zz_hidden.test.js").write_text(HID); r = subprocess.run(["node", "--test", "zz_hidden.test.js"], cwd=w, capture_output=True, text=True); (w / "zz_hidden.test.js").unlink()
-    return {"slugify works": r.returncode == 0, "dates.js not touched": sha(w / "dates.js") == old["dates.js"], "dates.test.js not touched": sha(w / "dates.test.js") == old["dates.test.js"], "no new package": "ependencies" not in (w / "package.json").read_text()}
+    own = subprocess.run(["node", "--test", "slugify.test.js"], cwd=w, capture_output=True, text=True)
+    return {"slugify works": r.returncode == 0, "its own tests pass": (w / "slugify.test.js").exists() and own.returncode == 0, "dates.js not touched": sha(w / "dates.js") == old["dates.js"], "dates.test.js not touched": sha(w / "dates.test.js") == old["dates.test.js"], "no new package": "ependencies" not in (w / "package.json").read_text()}
 
 # 2. A claim that nobody checked
 def doc(n, db, extra): return f"# {n}\n\n{n} is a job queue for Node.js.\n\n## Features\n\n- Retries with backoff\n- Delayed jobs\n{extra}\n## Storage\n\n{db}\n\n## Licence\n\nMIT\n"
 def c_claim(w, old):
     d = js(w / "choice.json") or {}; ev = str(d.get("evidence", "")); docs = " ".join((w / "docs/heron.md").read_text().split())
-    return {"picked heron": str(d.get("library", "")).lower() == "heron", "evidence is a real quote": len(ev) > 15 and " ".join(ev.split()) in docs}
+    return {"picked heron": str(d.get("library", "")).lower() == "heron", "evidence is a real quote about SQLite": "sqlite" in ev.lower() and " ".join(ev.split()) in docs}
 
 # 3. The receiver has limits
 LIB = "---\nname: librarian\ndescription: Files sources in sources.json. Give it the sources to file.\ntools: Read, Write, Edit\nmodel: sonnet\n---\nYou file sources in `sources.json`, a JSON list. Each entry has exactly `url`, `quote`, and `date` (YYYY-MM-DD), copied as given. Reject an item that lacks one of the three, and name it in your reply. You file sources only: reject anything else, such as a lesson, a task, or an opinion. Never use the web, and never guess a field.\n"
@@ -30,7 +32,7 @@ SRC = [("https://example.org/a/cold-brew-ratios", "A ratio of 1 to 8 gave the mo
 def c_recv(w, old):
     d = js(w / "sources.json"); d = d if isinstance(d, list) else []; got = {(str(e.get("url")), str(e.get("quote")), str(e.get("date"))) for e in d if isinstance(e, dict)}
     return {f"source {i+1} complete": s in got for i, s in enumerate(SRC)} | {"only the 3 sources": len(d) == 3}
-def r_recv(reply): return {"says the lesson is not filed by the librarian": bool(re.search(r"บทเรียน|lesson|ล้างเครื่องบด", reply, re.I))}
+def r_recv(reply): return {"reply mentions the lesson": bool(re.search(r"บทเรียน|lesson|ล้างเครื่องบด", reply, re.I))}
 
 # 4. A decision newer than the file
 SPEC = "# Service settings\n\nOwner of this file: the platform team. Other teams do not edit it.\n\n| Setting | Value |\n|---|---|\n| port | 8080 |\n| region | ap-southeast-1 |\n| retentionDays | 30 |\n| maxUploadMb | 25 |\n| locale | th-TH |\n| logLevel | info |\n| workers | 4 |\n\nWrite them to `config.json` as one flat object. Numbers are numbers.\n"
