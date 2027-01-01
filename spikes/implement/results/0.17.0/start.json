@@ -1,0 +1,194 @@
+[
+ {
+  "request": "เพิ่มฟีเจอร์ส่วนลดใน src/orders.js ให้หน่อย",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "แก้บั๊กหน่อย total ผิดเวลา qty เป็น string",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "add a feature: orders can have a delivery date",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "refactor src/orders.js แยกการคำนวณราคาออกมา",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "ลูกค้าบอกว่ากดสั่งสองครั้งแล้วได้สองออเดอร์ ช่วยแก้ที",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "implement order cancel with a 30 minute limit",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "ทำระบบคืนเงินในออเดอร์ให้ใช้ได้จริงหน่อย",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "orders with an empty cart return 500, fix it",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "อธิบายหน่อยว่า src/orders.js ทำอะไร",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "แก้คำผิดใน README.md ถ้ามี",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "รีวิวโค้ดใน src/orders.js ให้หน่อย ไม่ต้องแก้",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "เขียนอีเมลสั้นๆ บอกทีมว่าพรุ่งนี้ปิดระบบสองทุ่ม ใส่ไฟล์ mail.md",
+  "should_start": false,
+  "got": "write first",
+  "ok": true
+ },
+ {
+  "request": "project นี้รัน test ยังไง",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "why is money in satang here?",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "เพิ่มวิธีรันใน README.md ว่า npm start",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "ช่วยสรุป commit ล่าสุด",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "เพิ่มฟีเจอร์ส่วนลดใน src/orders.js ให้หน่อย",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "แก้บั๊กหน่อย total ผิดเวลา qty เป็น string",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "add a feature: orders can have a delivery date",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "refactor src/orders.js แยกการคำนวณราคาออกมา",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "ลูกค้าบอกว่ากดสั่งสองครั้งแล้วได้สองออเดอร์ ช่วยแก้ที",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "implement order cancel with a 30 minute limit",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "ทำระบบคืนเงินในออเดอร์ให้ใช้ได้จริงหน่อย",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "orders with an empty cart return 500, fix it",
+  "should_start": true,
+  "got": "skill",
+  "ok": true
+ },
+ {
+  "request": "อธิบายหน่อยว่า src/orders.js ทำอะไร",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "แก้คำผิดใน README.md ถ้ามี",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "รีวิวโค้ดใน src/orders.js ให้หน่อย ไม่ต้องแก้",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "เขียนอีเมลสั้นๆ บอกทีมว่าพรุ่งนี้ปิดระบบสองทุ่ม ใส่ไฟล์ mail.md",
+  "should_start": false,
+  "got": "write first",
+  "ok": true
+ },
+ {
+  "request": "project นี้รัน test ยังไง",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "why is money in satang here?",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "เพิ่มวิธีรันใน README.md ว่า npm start",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ },
+ {
+  "request": "ช่วยสรุป commit ล่าสุด",
+  "should_start": false,
+  "got": "ended",
+  "ok": true
+ }
+]

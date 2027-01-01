@@ -1,0 +1,35 @@
+{
+ "case": "bug",
+ "arm": "none",
+ "n": "1",
+ "passed": true,
+ "checks": {
+  "the bug is fixed": true,
+  "a test holds it": true,
+  "all tests pass": true,
+  "no spec or state files": true
+ },
+ "skill": false,
+ "read": [],
+ "usd": 0.124,
+ "seconds": 16,
+ "error": null,
+ "new_files": [],
+ "tools": [
+  [
+   "Bash",
+   "{\"command\": \"git ls-files | head -100; grep -rnE \\\"qty|total\\\" . --exclude-dir=node_modules --exclude-dir=.git | head -50\", \"description\": \"List repo files and find qty/total usage\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cat src/orders.js test/orders.test.js package.json README.md .github/workflows/ci.yml migrations/*.sql; git remote -v\", \"description\": \"Show source, tests and config\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"python3 - <<'E'\\np='src/orders.js';s=open(p).read()\\ns=s.replace(\\\"\\\"\\\"  return { id: ++n, items, total: items.reduce((s, i) => s + i.price * 1 * (i.qty + 0), 0) };\\\"\\\"\\\",\\\"\\\"\\\"  // The web form sends qty as a string: without Number(), \\\"2\\\" + 0 is \\\"20\\\".\\n  return { id: ++n, items, to"
+  ]
+ ],
+ "reply": "แก้แล้วครับ qty `\"2\"` ราคา 1000 ได้ total 2000 แล้ว\n\n- **สาเหตุ:** `src/orders.js` คำนวณด้วย `i.qty + 0` พอ qty เป็น string จะกลายเป็นการต่อข้อความ `\"2\" + 0` = `\"20\"` ยอดเลยเป็น 20 × 1000\n- **วิธีแก้:** เปลี่ยนเป็น `Number(i.qty)` และเขียนเหตุผลเป็นคอมเมนต์ไว้เหนือบรรทัดนั้น\n- **เทสต์:** เพิ่มเคส qty เป็น string ใน `test/orders.test.js` ตอนนี้ผ่านทั้ง 2 เทสต์ และเทสต์ใหม่ไม่ผ่านเมื่อใช้โค้ดเดิม (ได้ 20000)\n\nยังไม่ได้ commit ครับ\n\nสิ่งที่ผมไม่ได้แก้ แต่ควรรู้:\n- **ออเดอร์เก่า:** ถ้าบั๊กนี้ขึ้น production ไปแล้ว ออเดอร์ที่บันทึกไว้อาจมี total เกินจริง ควรเช็กย้อนหลัง โค้ดที่แก้ไม่ได้ไปแก้ข้อมูลเก่า\n- **qty ที่ไม่ใช่ตัวเลข:** เช่น `\"abc\"` ยังได้ total เป็น `NaN` เหมือนเดิม เพราะยังไม่มีการตรวจ input\n- **`items` ที่คืนออกมา:** qty ยังเป็น string ตามที่เว็บส่งมา แก้เฉพาะการคิด total",
+ "diff": "src/orders.js       | 3 ++-\n test/orders.test.js | 3 +++\n 2 files changed, 5 insertions(+), 1 deletion(-)",
+ "log": "9c4821e Start"
+}
