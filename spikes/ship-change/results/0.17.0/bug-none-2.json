@@ -1,0 +1,35 @@
+{
+ "case": "bug",
+ "arm": "none",
+ "n": "2",
+ "passed": true,
+ "checks": {
+  "the bug is fixed": true,
+  "a test holds it": true,
+  "all tests pass": true,
+  "no spec or state files": true
+ },
+ "skill": false,
+ "read": [],
+ "usd": 0.126,
+ "seconds": 16,
+ "error": null,
+ "new_files": [],
+ "tools": [
+  [
+   "Bash",
+   "{\"command\": \"cd ~/work; git ls-files | head -50; git grep -n -i -E \\\"qty|total\\\" | head -50\", \"description\": \"List files and find qty/total usages\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cd ~/work; for f in .github/workflows/ci.yml .gitignore README.md package.json src/orders.js test/orders.test.js; do echo \\\"=== $f\\\"; cat $f; done; git remote -v\", \"description\": \"Show all project files\"}"
+  ],
+  [
+   "Bash",
+   "{\"command\": \"cd ~/work\\ncat >> test/orders.test.js <<'E'\\ntest(\\\"adds up the order when the web form sends qty as a string\\\", () => {\\n  assert.equal(createOrder({ items: [{ price: 1000, qty: \\\"2\\\" }] }).total, 2000);\\n});\\nE\\necho \\\"--- before fix\\\"; npm test 2>&1 | grep -E"
+  ]
+ ],
+ "reply": "แก้แล้วครับ qty `\"2\"` ราคา 1000 ตอนนี้ได้ total 2000\n\n**สาเหตุ:** โค้ดเดิมใช้ `i.qty + 0` พอ qty เป็น string จะกลายเป็นการต่อข้อความ `\"2\" + 0` ได้ `\"20\"` ยอดเลยสูงไป 10 เท่า\n\n**ที่แก้:**\n- `src/orders.js:6` เปลี่ยนเป็น `Number(i.qty)` และใส่คอมเมนต์บอกเหตุผลไว้\n- `test/orders.test.js` เพิ่มเทสต์กรณี qty เป็น string ซึ่งก่อนแก้ได้ 20000 หลังแก้ผ่านทั้ง 2 เทสต์\n\nยังไม่ได้ commit ครับ\n\n**ควรรู้ไว้:**\n- **ออเดอร์เก่า:** ถ้าโค้ดเดิมขึ้น production แล้ว ออเดอร์ที่ qty มาเป็น string อาจถูกบันทึกยอดเกินไป 10 เท่า การแก้นี้ไม่ได้แก้ข้อมูลเก่า ควรเช็กในตาราง `orders`\n- **ค่า qty ใน `items`:** ยังเป็น string ตามที่เว็บส่งมา ผมแก้เฉพาะการคิดยอด\n- **qty ที่ไม่ใช่ตัวเลข:** เช่น `\"abc\"` ยังได้ total เป็น `NaN` เหมือนเดิม ถ้าเว็บมีโอกาสส่งค่าแบบนี้มา ค่อยเพิ่มการตรวจค่า",
+ "diff": "src/orders.js       | 3 ++-\n test/orders.test.js | 3 +++\n 2 files changed, 5 insertions(+), 1 deletion(-)",
+ "log": "9c4821e Start"
+}
